@@ -39,12 +39,14 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 .tg{display:inline-block;width:26px;text-align:center;cursor:pointer;color:var(--acc);user-select:none}
 .bar{height:8px;background:var(--acc);border-radius:4px;margin-top:4px}
 .pick{position:relative}.dd{position:absolute;left:0;right:0;z-index:4;background:var(--card);border:1px solid var(--bd);border-radius:10px;max-height:260px;overflow:auto}
+.seg{display:flex;gap:4px;margin:4px 0 8px 26px;flex-wrap:wrap}.seg button{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:14px;padding:4px 10px;font:inherit;font-size:13px}.seg button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.cn{padding:4px 0}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header><h1>🌳 કણસાગરા પરિવાર વંશ વૃક્ષ</h1>
-<nav><button data-t="search">શોધ</button><button data-t="tree">વૃક્ષ</button><button data-t="gen">પેઢી</button><button data-t="rel">સંબંધ</button><button data-t="miss">ખૂટતું</button></nav></header>
+<nav><button data-t="search">શોધ</button><button data-t="tree">વૃક્ષ</button><button data-t="gen">પેઢી</button><button data-t="rel">સંબંધ</button><button data-t="cust">કસ્ટમ આંબો</button><button data-t="miss">ખૂટતું</button></nav></header>
 <main>
 <div id="status" class="card" style="text-align:center">ડેટા લોડ થઈ રહ્યો છે…</div>
 <section id="person" class="card dyn" hidden></section>
@@ -60,6 +62,15 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 <div class="pick"><input type="text" id="ra" placeholder="પહેલી વ્યક્તિ (ગુજરાતીમાં લખો)"><div class="dd dyn" id="da" hidden></div></div><div style="height:8px"></div>
 <div class="pick"><input type="text" id="rb" placeholder="બીજી વ્યક્તિ (ગુજરાતીમાં લખો)"><div class="dd dyn" id="db" hidden></div></div>
 <div id="relOut" class="dyn"></div></section>
+<section id="t-cust" hidden>
+<div class="card"><b>કસ્ટમ આંબો બનાવો</b><p class="mut" style="margin:6px 0 0">વ્યક્તિ પસંદ કરો. પછી તેના દીકરા (અને ટેપ કરીને ખોલેલા તેમના દીકરા, કોઈ પણ પેઢી સુધી) માટે પસંદ કરો: <b>વંશ સાથે</b> = તે અને તેના બધા વંશજો, <b>ફક્ત આ વ્યક્તિ</b> = તે જ, વંશજો નહીં, <b>બાદ</b> = તે અને તેનો વંશ બંને નહીં. પછી PDF ડાઉનલોડ કરો.</p></div>
+<div class="pick"><input type="text" id="cq" placeholder="વ્યક્તિનું નામ ગુજરાતીમાં લખો"><div class="dd dyn" id="cd" hidden></div></div>
+<div id="cSel" hidden>
+<div class="card"><div id="cHead" class="dyn"></div><div id="cCnt" style="margin-top:8px;font-weight:600"></div>
+<button class="btn" id="cB" type="button" style="margin-top:8px">📄 આંબો PDF ડાઉનલોડ</button><div class="mut" id="cM" style="font-size:13px"></div></div>
+<div id="cQuick" class="card"><span class="mut">બધા દીકરા માટે:</span><br><button class="btn alt" type="button" data-s="0">બધા વંશ સાથે</button><button class="btn alt" type="button" data-s="1">બધા ફક્ત વ્યક્તિ</button><button class="btn alt" type="button" data-s="2">બધા બાદ</button></div>
+<p id="cEmpty" class="mut" hidden>આ વ્યક્તિના સંતાન આંબામાં નોંધાયાં નથી.</p>
+<div id="cKids" class="dyn"></div></div></section>
 <section id="t-miss" hidden>
 <div class="card"><b>ખૂટતી માહિતી શોધો</b><p class="mut" style="margin:6px 0 0">અહીં એવા લોકોની યાદી છે જેમના સંતાન આંબામાં નોંધાયાં નથી. બધાને સંતાન ખૂટે છે એવું નથી: કેટલાક નાની ઉંમરના કે નિઃસંતાન હોઈ શકે. પેઢી કે વડીલની શાખા પસંદ કરો, તમારા જાણીતા નામ પર ટેપ કરો અને "✏️ સુધારો સૂચવો" થી સંતાનનાં નામ મોકલો. સંદેશ ચંદ્રકાંતભાઈ રતિલાલ કણસાગરાને જશે.</p></div>
 <select id="mg" style="width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit"></select>
@@ -122,7 +133,7 @@ ${x.w.length?`<p><b>જીવનસાથી:</b> ${L(x.w)}</p>`:""}
 <p><b>કુલ વંશજ:</b> ${N(x.d-1)}</p>
 
 <p><b>વંશાવળી (મૂળથી):</b><br>${a.map((k,j)=>`<span class="chip">${j+1}. ${link(k)}</span>`).join("")}</p>
-<div style="margin:10px 0"><button class="btn" id="pdfB" type="button">📄 આંબો PDF ડાઉનલોડ</button><div class="mut" id="pdfM" style="font-size:13px"></div></div>
+<div style="margin:10px 0"><button class="btn" id="pdfB" type="button">📄 આંબો PDF ડાઉનલોડ</button><div class="mut" id="pdfM" style="font-size:13px"></div><div class="mut" style="font-size:13px;margin-top:6px">ચોક્કસ દીકરા કે વંશ પસંદ કરીને કસ્ટમ આંબો બનાવવો હોય તો <a id="toCust" style="color:var(--acc);text-decoration:underline;cursor:pointer">કસ્ટમ આંબો ટેબ</a> પર જાઓ.</div></div>
 <div style="border-top:1px solid var(--bd);margin-top:10px;padding-top:10px"><b>વિગતમાં સુધારો કે ઉમેરો સૂચવો</b>
 <input type="text" id="v_me" placeholder="તમારું નામ" style="margin:8px 0">
 <a class="btn alt" id="sgTog" style="display:inline-block;cursor:pointer">✏️ સુધારો સૂચવો</a>
@@ -137,7 +148,7 @@ ${x.w.length?`<p><b>જીવનસાથી:</b> ${L(x.w)}</p>`:""}
 <label style="display:block;padding:6px 0"><input type="checkbox" id="k_o"> બીજી ભૂલ કે માહિતી</label>
 <div id="k_o_f" hidden><input type="text" id="v_o" placeholder="શું સુધારવું છે?"></div>
 <a class="btn" id="sgW" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-top:8px">WhatsApp પર મોકલો</a><div class="mut" id="sgH" style="font-size:13px"></div></div></div>`;
-$("#pc").onclick=()=>{el.hidden=true};$("#pdfB").onclick=()=>amboPDF(i);sugInit(i);scrollTo(0,0)}
+$("#pc").onclick=()=>{el.hidden=true};$("#pdfB").onclick=()=>amboPDF(i);$("#toCust").onclick=()=>{el.hidden=true;tab("cust");custPick(i);scrollTo(0,0)};sugInit(i);scrollTo(0,0)}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-p]");if(a){person(+a.dataset.p)}});
 /* search */
 const NM=[[/[\u200b-\u200d\u0abc]/g,""],[/ી/g,"િ"],[/ૂ/g,"ુ"],[/ઈ/g,"ઇ"],[/ઊ/g,"ઉ"],[/[શષ]/g,"સ"],[/ણ/g,"ન"],[/ળ/g,"લ"],[/ૅ/g,"ે"],[/ૉ/g,"ો"],[/[ઁંઃ]/g,""],[/[નમઙઞ]્/g,""],[/્/g,""],[/([\u0a80-\u0aff])\1+/g,"$1"]];
@@ -197,8 +208,9 @@ picker($("#ra"),$("#da"),"a");picker($("#rb"),$("#db"),"b");
 /* આંબો PDF: પસંદ કરેલ વ્યક્તિની શાખા (છત્રી) + સીધા પિતૃ-પૂર્વજો થડ પર. ડિઝાઇન Ambo_design_v8 મુજબ.
    ચિત્ર નાના ટુકડા (ટાઇલ) માં દોરાય છે અને PDF માં જોડાય છે, એટલે ઘણા મોટા વૃક્ષ (હજારો વ્યક્તિ) માટે પણ ચાલે. */
 let _pdfUrl=null;
-async function amboPDF(R0){
-const m=$("#pdfM"),btn=$("#pdfB"),yl=()=>new Promise(r=>setTimeout(r,0));
+function amboTitle(n){const w=String(n).split("(")[0].trim().split(/\s+/)[0]||String(n);return w.endsWith("બાપા")?w+"નો આંબો":w+"બાપાનો આંબો"}
+async function amboPDF(R0,O){
+const m=$(O&&O.m||"#pdfM"),btn=$(O&&O.b||"#pdfB"),KD=O&&O.kids?O.kids:(i=>P[i].k),yl=()=>new Promise(r=>setTimeout(r,0));
 btn.disabled=true;m.textContent="ગોઠવણી થઈ રહી છે…";
 try{
 await yl();
@@ -209,7 +221,7 @@ const twB=(s,z)=>{mc.font="bold 200px "+FF;return mc.measureText(s).width/200*z}
 const twR=(s,z)=>{mc.font="200px "+FF;return mc.measureText(s).width/200*z};
 /* ---- શાખા (વંશજ) ---- */
 const gen=new Map([[R0,1]]),rings=[null,[]],pre=[],stk=[R0];
-while(stk.length){const x=stk.pop(),g=gen.get(x);pre.push(x);(rings[g]=rings[g]||[]).push(x);const k=P[x].k;for(let j=k.length-1;j>=0;j--){if(gen.has(k[j]))continue;gen.set(k[j],g+1);stk.push(k[j])}}
+while(stk.length){const x=stk.pop(),g=gen.get(x);pre.push(x);(rings[g]=rings[g]||[]).push(x);const k=KD(x);for(let j=k.length-1;j>=0;j--){if(gen.has(k[j]))continue;gen.set(k[j],g+1);stk.push(k[j])}}
 const NG=rings.length-1,NP=pre.length;
 /* ---- નામના ખાના ---- */
 const MAXLINE=4.6*F,LH=1.3*F,FS2=.62*F;
@@ -233,11 +245,11 @@ return fit.map((v,k)=>Math.min(Math.max(v,lo),hi)+gaps[k])};
 const al=new Float64Array(P.length);
 const setRing=(g,des)=>{const o=rings[g],v=resolve(o,des,g);o.forEach((i,j)=>al[i]=v[j])};
 if(SMALL){const lc=new Float64Array(P.length),st0=new Float64Array(P.length),a0=new Float64Array(P.length);
-for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=P[x].k;let s=0;for(const c of k)s+=lc[c];lc[x]=k.length?s:1}
-st0[R0]=LO;for(const x of pre){const span=lc[x]/lc[R0]*AVAIL;a0[x]=st0[x]+span/2;let xx=st0[x];for(const c of P[x].k){st0[c]=xx;xx+=lc[c]/lc[R0]*AVAIL}}
+for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x);let s=0;for(const c of k)s+=lc[c];lc[x]=k.length?s:1}
+st0[R0]=LO;for(const x of pre){const span=lc[x]/lc[R0]*AVAIL;a0[x]=st0[x]+span/2;let xx=st0[x];for(const c of KD(x)){st0[c]=xx;xx+=lc[c]/lc[R0]*AVAIL}}
 for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>a0[i]))}
 else{for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>al[P[i].f]));
-for(let it=0;it<8;it++){for(let g=NG-1;g>=2;g--)setRing(g,rings[g].map(i=>P[i].k.length?P[i].k.reduce((a,c)=>a+al[c],0)/P[i].k.length:al[i]));
+for(let it=0;it<8;it++){for(let g=NG-1;g>=2;g--)setRing(g,rings[g].map(i=>{const k=KD(i);return k.length?k.reduce((a,c)=>a+al[c],0)/k.length:al[i]}));
 for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>al[P[i].f]))}}
 const RAD=new Float64Array(P.length);let RM=box[R0][1]/2;
 for(let g=2;g<=NG;g++)for(const i of rings[g]){RAD[i]=r[g];RM=Math.max(RM,r[g]+box[i][1]/2)}
@@ -246,7 +258,7 @@ await yl();
 const tr=[];for(let x=P[R0].f;x>=0&&tr.length<200;x=P[x].f)tr.push(x);
 /* ---- પાનાનું માપ ---- */
 const PADX=700,TOP=420,GROUND_EXTRA=250,Wc=2*(RM+PADX),cx=Wc/2,cy=TOP+RM;
-const TITLE=P[R0].n+" નો આંબો",T2="સંકલન : કણસાગરા પરિવાર દેવભૂવન સમિતિ",CREDIT="Designed by Naimish Chandrakant Kansagara";
+const TITLE=amboTitle(P[R0].n),T2="સંકલન : કણસાગરા પરિવાર દેવભૂવન સમિતિ",CREDIT="Designed by Naimish Chandrakant Kansagara";
 const fitSz=(t,z,mx)=>{const w=twB(t,z);return w<=mx?z:z*mx/w};
 const pw=Wc*.62,mw=pw*.9,S1=fitSz(TITLE,Wc*.033,mw),S2=fitSz(T2,Wc*.0185,mw),S3=S2*.6,H1=1.15*S1,H2=1.25*S2,PAD=170,GAP=130,PLATE_TOP=330,PLATE_H=PAD*2+H1+H2+GAP;
 const CW=twB(CREDIT,S3),CPX=.7*S3,CPH=1.9*S3,CPW=CW+2*CPX,BOTTOM=Math.floor(PLATE_TOP+PLATE_H+120+CPH+220);
@@ -293,9 +305,9 @@ c.beginPath();c.ellipse(cx,groundY-6,hb,95,0,PI,0,true);c.strokeStyle="#3D2610";
 c.strokeStyle="rgba(61,38,16,.4)";c.lineWidth=5;for(const fr of[-.7,-.35,0,.35,.7]){c.beginPath();c.moveTo(cx+fr*hb,groundY-60);c.quadraticCurveTo(cx+fr*hb*1.02,groundY+20,cx+fr*hb*.97,groundY+60*(1-fr*fr)+10);c.stroke()}})}
 /* ડાળીઓ (બધી કથ્થાઈ) */
 const Wg=g=>F*(.16+.78*Math.pow((NG-g)/(NG-1),1.25));
-for(const p of pre){if(!P[p].k.length)continue;const r0=RAD[p]+box[p][1]/2-.45*F,q=Pt(r0,al[p]),rd=Wg(gen.get(p))/2*1.06;
+for(const p of pre){if(!KD(p).length)continue;const r0=RAD[p]+box[p][1]/2-.45*F,q=Pt(r0,al[p]),rd=Wg(gen.get(p))/2*1.06;
 add(q[0]-rd-4,q[1]-rd-4,q[0]+rd+4,q[1]+rd+4,c=>{c.beginPath();c.arc(q[0],q[1],rd,0,2*PI);c.fillStyle="#7B4F27";c.fill();c.strokeStyle="#4E3014";c.lineWidth=2.4;c.stroke()})}
-for(const p of pre)for(const ch of P[p].k){
+for(const p of pre)for(const ch of KD(p)){
 const rg=mul(p*7919+ch*104729+1),U=(a,b)=>a+(b-a)*rg();
 const r0=RAD[p]+box[p][1]/2-.45*F,r3=RAD[ch]-box[ch][1]/2+.55*F;
 const p0=Pt(r0,al[p]);let p1=Pt(r0+(r3-r0)*U(.35,.6),al[p]),p2=Pt(r0+(r3-r0)*U(.4,.65),al[ch]);const p3=Pt(r3,al[ch]);
@@ -394,10 +406,35 @@ r.sort((a,b)=>P[a].g-P[b].g);MR=r;mShown=0;$("#mList").innerHTML="";
 $("#mCnt").textContent=r.length?`${N(r.length)} વ્યક્તિના સંતાન નોંધાયાં નથી`:"આ પસંદગીમાં કોઈ નથી.";missMore()}
 function missMore(){const n=MR.slice(mShown,mShown+100);mShown+=n.length;$("#mList").insertAdjacentHTML("beforeend",rows(n));
 const left=MR.length-mShown;$("#mMore").innerHTML=left>0?`<button class="btn alt" id="mm">વધુ બતાવો (બાકી ${N(left)})</button>`:"";if(left>0)$("#mm").onclick=missMore}
+/* કસ્ટમ આંબો */
+let cRoot=null;const cSt=new Map();
+const cState=i=>cSt.get(i)||0;
+const cKids=x=>(x===cRoot||cState(x)===0)?P[x].k.filter(c=>cState(c)!==2):[];
+function cCount(){let n=0;const s=[cRoot];while(s.length){const x=s.pop();n++;for(const c of cKids(x))s.push(c)}return n}
+function cUpd(){$("#cCnt").textContent="આ આંબામાં કુલ "+N(cCount())+" વ્યક્તિ"}
+function cRow(c){const x=P[c],d=document.createElement("div");d.className="cn";
+const top=document.createElement("div");top.style.cssText="display:flex;align-items:center";
+const tg=document.createElement("span");tg.className="tg";const nm=document.createElement("span");nm.style.flex="1";nm.textContent=x.n;top.append(tg,nm);
+const inf=document.createElement("small");inf.className="mut";inf.style.marginLeft="26px";inf.textContent=(x.k.length?N(x.k.length)+" સંતાન · ":"")+"કુલ વંશજ "+N(Math.max(0,x.d-1));
+const seg=document.createElement("div");seg.className="seg";let box=null;
+const paint=()=>{const s=cState(c);bs.forEach((b,j)=>b.classList.toggle("on",j===s));d.style.opacity=s===2?.45:1;nm.style.textDecoration=s===2?"line-through":"";
+tg.textContent=x.k.length&&s===0?(box&&box._open?"▾":"▸"):"·";if(box)box.hidden=!(box._open&&s===0)};
+const bs=["વંશ સાથે","ફક્ત આ વ્યક્તિ","બાદ"].map((t,s)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{cSt.set(c,s);paint();cUpd()};seg.append(b);return b});
+tg.onclick=()=>{if(!x.k.length||cState(c)!==0)return;if(!box){box=document.createElement("div");box.className="nd";x.k.forEach(k=>box.append(cRow(k)));d.append(box)}box._open=!box._open;paint()};
+d.append(top,inf,seg);paint();return d}
+function cKidsList(){const b=$("#cKids");b.innerHTML="";P[cRoot].k.forEach(c=>b.append(cRow(c)))}
+function custPick(i){cRoot=i;cSt.clear();const x=P[i];$("#cSel").hidden=false;
+$("#cHead").innerHTML=`<b>${esc(x.n)}</b><br><span class="mut">કુલ વંશજ: ${N(Math.max(0,x.d-1))} · સંતાન: ${N(x.k.length)}</span>`;
+$("#cQuick").hidden=!x.k.length;$("#cEmpty").hidden=!!x.k.length;cKidsList();cUpd();$("#cM").textContent=""}
+function buildCust(){const inp=$("#cq"),dd=$("#cd");
+inp.oninput=()=>{const r=find(inp.value,8);dd.hidden=!r.length;dd.innerHTML=r.map(i=>`<div class="row" data-i="${i}">${esc(P[i].n)} <span class="chip">કુલ વંશજ ${N(Math.max(0,P[i].d-1))}</span><br><small>${sub(i)}</small></div>`).join("")};
+dd.onclick=e=>{const r=e.target.closest("[data-i]");if(!r)return;dd.hidden=true;inp.value="";custPick(+r.dataset.i)};
+$$("#cQuick button").forEach(b=>b.onclick=()=>{P[cRoot].k.forEach(c=>cSt.set(c,+b.dataset.s));cKidsList();cUpd()});
+$("#cB").onclick=()=>{if(cRoot!==null)amboPDF(cRoot,{m:"#cM",b:"#cB",kids:cKids})}}
 /* tabs */
 const built={};
-function tab(t){["search","tree","gen","rel","miss"].forEach(k=>{$("#t-"+k).hidden=k!==t});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-if(t==="tree"&&!built.tree){buildTree();built.tree=1}if(t==="gen"&&!built.gen){buildGen();built.gen=1}if(t==="miss"&&!built.miss){buildMiss();built.miss=1}}
+function tab(t){["search","tree","gen","rel","cust","miss"].forEach(k=>{$("#t-"+k).hidden=k!==t});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+if(t==="tree"&&!built.tree){buildTree();built.tree=1}if(t==="gen"&&!built.gen){buildGen();built.gen=1}if(t==="cust"&&!built.cust){buildCust();built.cust=1}if(t==="miss"&&!built.miss){buildMiss();built.miss=1}}
 $$("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $("#person").hidden=true;tab("search");
 </script>
