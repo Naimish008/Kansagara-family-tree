@@ -215,7 +215,7 @@ btn.disabled=true;m.textContent="ગોઠવણી થઈ રહી છે…";
 try{
 await yl();
 if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-const F=36,PI=Math.PI,FF='"Noto Sans Gujarati","Gujarati Sangam MN","Shruti","Nirmala UI",system-ui,sans-serif';
+let SCL=(O&&O.scale)||1,MODE=(O&&O.mode)||"R",F=36;const PI=Math.PI,FF='"Noto Sans Gujarati","Gujarati Sangam MN","Shruti","Nirmala UI",system-ui,sans-serif';
 const mc=document.createElement("canvas").getContext("2d");
 const twB=(s,z)=>{mc.font="bold 200px "+FF;return mc.measureText(s).width/200*z};
 const twR=(s,z)=>{mc.font="200px "+FF;return mc.measureText(s).width/200*z};
@@ -223,6 +223,8 @@ const twR=(s,z)=>{mc.font="200px "+FF;return mc.measureText(s).width/200*z};
 const gen=new Map([[R0,1]]),rings=[null,[]],pre=[],stk=[R0];
 while(stk.length){const x=stk.pop(),g=gen.get(x);pre.push(x);(rings[g]=rings[g]||[]).push(x);const k=KD(x);for(let j=k.length-1;j>=0;j--){if(gen.has(k[j]))continue;gen.set(k[j],g+1);stk.push(k[j])}}
 const NG=rings.length-1,NP=pre.length;
+if(!(O&&O.mode)&&NP<=60){let L=0;for(const x of pre)if(!KD(x).length)L++;if(L<=3*NG+6){MODE="A";SCL=1.6}}
+F=36*SCL;
 /* ---- નામના ખાના ---- */
 const MAXLINE=4.6*F,LH=1.3*F,FS2=.62*F;
 const wrap=name=>{if(twB(name,F)<=MAXLINE)return[name];const ws=name.split(" "),ls=[];let cur="";for(const w of ws){const t=(cur+" "+w).trim();if(cur&&twB(t,F)>MAXLINE){ls.push(cur);cur=w}else cur=t}if(cur)ls.push(cur);return ls};
@@ -234,7 +236,7 @@ const bw=b0+2.2*F,bh=ls.length*LH+(fl?FS2*1.35:0)+.65*F;box[i]=[ls,bw,bh,fl];tan
 const GH=11.5*PI/180,LO=-(PI-GH),HI=PI-GH,AVAIL=HI-LO,UTIL=.97,MINGAP=F,SMALL=NP<600;
 const rw=g=>ringW[g]||0,r=[0,0],E=[0,rw(1)/2];
 const tsum=g=>rings[g].reduce((a,i)=>a+tang[i],0);
-if(NG>=2){r[2]=Math.max(SMALL?450:600,rw(2)/2+rw(1)/2+.9*F+(SMALL?120:150),tsum(2)/(AVAIL*UTIL));E[2]=rw(2)/2}
+if(NG>=2){r[2]=Math.max((SMALL?450:600)*SCL,rw(2)/2+rw(1)/2+.9*F+(SMALL?120:150)*SCL,tsum(2)/(AVAIL*UTIL));E[2]=rw(2)/2}
 for(let g=3;g<=NG;g++){const Ep=rw(g)/2;r[g]=Math.max(r[g-1]+E[g-1]+Ep+MINGAP,tsum(g)/(AVAIL*UTIL));E[g]=Ep}
 const resolve=(o,des,g)=>{const n=o.length,re=r[g],gaps=new Array(n).fill(0);
 for(let k=1;k<n;k++)gaps[k]=gaps[k-1]+(tang[o[k-1]]+tang[o[k]])/2/re;
@@ -244,7 +246,7 @@ let lo=LO+tang[o[0]]/2/re,hi=HI-gaps[n-1]-tang[o[n-1]]/2/re;if(hi<lo)lo=hi=(lo+h
 return fit.map((v,k)=>Math.min(Math.max(v,lo),hi)+gaps[k])};
 const al=new Float64Array(P.length);
 const setRing=(g,des)=>{const o=rings[g],v=resolve(o,des,g);o.forEach((i,j)=>al[i]=v[j])};
-if(SMALL){const lc=new Float64Array(P.length),st0=new Float64Array(P.length),a0=new Float64Array(P.length);
+if(MODE==="A"){}else if(SMALL){const lc=new Float64Array(P.length),st0=new Float64Array(P.length),a0=new Float64Array(P.length);
 for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x);let s=0;for(const c of k)s+=lc[c];lc[x]=k.length?s:1}
 st0[R0]=LO;for(const x of pre){const span=lc[x]/lc[R0]*AVAIL;a0[x]=st0[x]+span/2;let xx=st0[x];for(const c of KD(x)){st0[c]=xx;xx+=lc[c]/lc[R0]*AVAIL}}
 for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>a0[i]))}
@@ -257,12 +259,24 @@ await yl();
 /* ---- થડ પર સીધા પૂર્વજો (પિતા ઉપર, સૌથી જૂના નીચે) ---- */
 const tr=[];for(let x=P[R0].f;x>=0&&tr.length<200;x=P[x].f)tr.push(x);
 /* ---- પાનાનું માપ ---- */
-const PADX=700,TOP=420,GROUND_EXTRA=250,Wc=2*(RM+PADX),cx=Wc/2,cy=TOP+RM;
+const PADX=MODE==="R"?700:420,TOP=420,GROUND_EXTRA=250,TSC=MODE==="A"?.65:1;
+const X=new Float64Array(P.length),Y=new Float64Array(P.length),ROT=new Float64Array(P.length);let Wc,cx,cy,dcx,dcy,dR;
+if(MODE==="A"){let mb=0,mh=0;for(const i of pre){mb=Math.max(mb,box[i][1]);mh=Math.max(mh,box[i][2])}
+const SW=mb+.7*F,LV=mh*2.2,xr=new Float64Array(P.length);let li=0;
+for(const i of pre)if(!KD(i).length)xr[i]=li++*SW;
+for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x);if(k.length)xr[x]=(xr[k[0]]+xr[k[k.length-1]])/2}
+let mn=1e18,mx=-1e18;for(const i of pre){mn=Math.min(mn,xr[i]-box[i][1]/2);mx=Math.max(mx,xr[i]+box[i][1]/2)}
+const tw=mx-mn,th=(NG-1)*LV+mh,half=Math.max(xr[R0]-mn,mx-xr[R0]);Wc=Math.max(2*half+2*PADX,2800);cx=Wc/2;cy=TOP+th-mh/2;const mid=xr[R0];
+for(const i of pre){X[i]=cx+xr[i]-mid;Y[i]=cy-(gen.get(i)-1)*LV;ROT[i]=0}
+RM=Math.max(500,th*.5);dcx=cx;dcy=cy-th/2+mh/2;dR=Math.min(Math.hypot(half,th/2)+260,Wc/2-20)}
+else{Wc=2*(RM+PADX);cx=Wc/2;cy=TOP+RM;
+for(const i of pre){const a=al[i],rd=RAD[i];X[i]=cx+rd*Math.sin(a);Y[i]=cy-rd*Math.cos(a);const dg=a*180/PI;ROT[i]=i===R0?0:(a>=0?dg-90:dg+90)}
+dcx=cx;dcy=cy;dR=RM+250}
 const TITLE=amboTitle(P[R0].n),T2="સંકલન : કણસાગરા પરિવાર દેવભૂવન સમિતિ",CREDIT="Designed by Naimish Chandrakant Kansagara";
 const fitSz=(t,z,mx)=>{const w=twB(t,z);return w<=mx?z:z*mx/w};
-const pw=Wc*.62,mw=pw*.9,S1=fitSz(TITLE,Wc*.033,mw),S2=fitSz(T2,Wc*.0185,mw),S3=S2*.6,H1=1.15*S1,H2=1.25*S2,PAD=170,GAP=130,PLATE_TOP=330,PLATE_H=PAD*2+H1+H2+GAP;
-const CW=twB(CREDIT,S3),CPX=.7*S3,CPH=1.9*S3,CPW=CW+2*CPX,BOTTOM=Math.floor(PLATE_TOP+PLATE_H+120+CPH+220);
-const PHP=F*2.1,PSP=F*3.2,PFS=F*1.2;
+const pw=Wc*.62,mw=pw*.9,S1=fitSz(TITLE,Wc*.033,mw),S2=fitSz(T2,Wc*.0185,mw),S3=fitSz(CREDIT,S2*.72,mw),H1=1.15*S1,H2=1.25*S2,H3=1.25*S3,PAD=170,GAP=130,GAP2=GAP*.55,PLATE_TOP=330,PLATE_H=PAD*2+H1+H2+H3+GAP+GAP2;
+const BOTTOM=Math.floor(PLATE_TOP+PLATE_H+260);
+const FP=36*Math.sqrt(SCL),PHP=FP*2.1,PSP=FP*3.2,PFS=FP*1.2;
 const ytop=cy+Math.max(.62*RM,box[R0][2]/2+PHP/2+1.2*F);
 let groundY=cy+RM+GROUND_EXTRA;
 if(tr.length)groundY=Math.max(groundY,ytop+(tr.length-1)*PSP+PHP/2+170);
@@ -277,18 +291,18 @@ const bz=(p0,p1,p2,p3,t)=>{const u=1-t;return[u**3*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p
 const poly=(c,pts)=>{c.beginPath();pts.forEach((p,j)=>j?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]))};
 /* આકાશ, છત્રીની પૃષ્ઠભૂમિ, ટેકરી, વર્તુળ રેખાઓ */
 add(0,0,Wc,Hc,c=>{const g=c.createLinearGradient(0,0,0,Hc);g.addColorStop(0,"#EAF4FB");g.addColorStop(.75,"#FBFDF6");g.addColorStop(1,"#FFFFFF");c.fillStyle=g;c.fillRect(0,0,Wc,Hc)});
-add(cx-RM-260,cy-RM-260,cx+RM+260,cy+RM+260,c=>{c.beginPath();c.arc(cx,cy,RM+250,0,2*PI);c.fillStyle="#F1F8E8";c.fill();c.strokeStyle="#DCE9CB";c.lineWidth=10;c.stroke()});
+add(dcx-dR-10,dcy-dR-10,dcx+dR+10,dcy+dR+10,c=>{c.beginPath();c.arc(dcx,dcy,dR,0,2*PI);c.fillStyle="#F1F8E8";c.fill();c.strokeStyle="#DCE9CB";c.lineWidth=10;c.stroke()});
 const RY=(BOTTOM+400)*.75,ecy=groundY-400+RY;
 add(cx-Wc*.62,ecy-RY,cx+Wc*.62,ecy+RY,c=>{const g=c.createLinearGradient(0,ecy-RY,0,ecy+RY);g.addColorStop(0,"#8FC269");g.addColorStop(1,"#5E9441");c.beginPath();c.ellipse(cx,ecy,Wc*.62,RY,0,0,2*PI);c.fillStyle=g;c.fill()});
-for(let g=2;g<=NG;g++)add(cx-r[g]-10,cy-r[g]-10,cx+r[g]+10,cy+r[g]+10,c=>{c.beginPath();c.arc(cx,cy,r[g],-(PI-GH)-PI/2,(PI-GH)-PI/2,false);c.strokeStyle="#C9D8B6";c.lineWidth=4;c.setLineDash([26,18]);c.stroke();c.setLineDash([])});
+for(let g=2;g<=NG&&MODE!=="A";g++)add(cx-r[g]-10,cy-r[g]-10,cx+r[g]+10,cy+r[g]+10,c=>{c.beginPath();c.arc(cx,cy,r[g],-(PI-GH)-PI/2,(PI-GH)-PI/2,false);c.strokeStyle="#C9D8B6";c.lineWidth=4;c.setLineDash([26,18]);c.stroke();c.setLineDash([])});
 /* મૂળ */
 for(const[sx,ex,ey,w0]of[[-1,1300,50,240],[1,1300,50,240],[-1,950,190,190],[1,950,190,190],[-1,600,300,140],[1,600,300,140]]){
-const p0=[cx+sx*380,groundY-160],p3=[cx+sx*ex,groundY+ey+60],p1=[cx+sx*520,groundY+10],p2=[cx+sx*(ex*.6),groundY+ey*.5+80],Lp=[],Rp=[];
-for(let k=0;k<=20;k++){const t=k/20,a=bz(p0,p1,p2,p3,t),b=bz(p0,p1,p2,p3,Math.min(1,t+.02));let dx=b[0]-a[0],dy=b[1]-a[1];const n=Math.hypot(dx,dy)||1,wv=(w0*(1-t)**1.3+7)/2;Lp.push([a[0]-dy/n*wv,a[1]+dx/n*wv]);Rp.push([a[0]+dy/n*wv,a[1]-dx/n*wv])}
+const p0=[cx+sx*380*TSC,groundY-160*TSC],p3=[cx+sx*ex*TSC,groundY+ey*TSC+60],p1=[cx+sx*520*TSC,groundY+10],p2=[cx+sx*(ex*.6)*TSC,groundY+ey*.5*TSC+80],Lp=[],Rp=[];
+for(let k=0;k<=20;k++){const t=k/20,a=bz(p0,p1,p2,p3,t),b=bz(p0,p1,p2,p3,Math.min(1,t+.02));let dx=b[0]-a[0],dy=b[1]-a[1];const n=Math.hypot(dx,dy)||1,wv=(w0*TSC*(1-t)**1.3+7)/2;Lp.push([a[0]-dy/n*wv,a[1]+dx/n*wv]);Rp.push([a[0]+dy/n*wv,a[1]-dx/n*wv])}
 const pts=Lp.concat(Rp.reverse()),b=bb(pts,6);
 add(b[0],b[1],b[2],b[3],c=>{poly(c,pts);c.closePath();c.fillStyle="#6B4626";c.fill();c.strokeStyle="#3D2610";c.lineWidth=3;c.lineJoin="round";c.stroke()})}
 /* થડ */
-{const rnd=mul(7),Ttop=cy,Tn=90,hwid=t=>22+.115*(t*(groundY-Ttop))+260*t**9,wob=(t,ph)=>7*Math.sin(t*41+ph)+4*Math.sin(t*97+ph*2)+2.5*Math.sin(t*173+ph*3),hb=hwid(1);
+{const rnd=mul(7),Ttop=cy,Tn=90,hwid=t=>TSC*(22+.115*(t*(groundY-Ttop))+260*t**9),wob=(t,ph)=>7*Math.sin(t*41+ph)+4*Math.sin(t*97+ph*2)+2.5*Math.sin(t*173+ph*3),hb=hwid(1);
 const Lp=[],Rp=[];for(let k=0;k<=Tn;k++){const t=k/Tn,y=Ttop+(groundY-Ttop)*t,h=hwid(t);Lp.push([cx-h+wob(t,0),y]);Rp.push([cx+h+wob(t,2.1),y])}
 const body=Lp.concat(Rp.slice().reverse()),furr=[];
 for(const fr of[-.78,-.52,-.26,0,.24,.5,.76]){const ph=rnd()*6,pp=[];for(let k=0;k<=Tn;k+=2){const t=k/Tn,y=Ttop+(groundY-Ttop)*t,h=hwid(t);pp.push([cx+fr*h+3.5*Math.sin(t*55+ph)+2*Math.sin(t*131+ph),y])}
@@ -305,12 +319,12 @@ c.beginPath();c.ellipse(cx,groundY-6,hb,95,0,PI,0,true);c.strokeStyle="#3D2610";
 c.strokeStyle="rgba(61,38,16,.4)";c.lineWidth=5;for(const fr of[-.7,-.35,0,.35,.7]){c.beginPath();c.moveTo(cx+fr*hb,groundY-60);c.quadraticCurveTo(cx+fr*hb*1.02,groundY+20,cx+fr*hb*.97,groundY+60*(1-fr*fr)+10);c.stroke()}})}
 /* ડાળીઓ (બધી કથ્થાઈ) */
 const Wg=g=>F*(.16+.78*Math.pow((NG-g)/(NG-1),1.25));
-for(const p of pre){if(!KD(p).length)continue;const r0=RAD[p]+box[p][1]/2-.45*F,q=Pt(r0,al[p]),rd=Wg(gen.get(p))/2*1.06;
+for(const p of pre){if(!KD(p).length)continue;const q=MODE==="A"?[X[p],Y[p]-box[p][2]*.38]:Pt(RAD[p]+box[p][1]/2-.45*F,al[p]),rd=Wg(gen.get(p))/2*1.06;
 add(q[0]-rd-4,q[1]-rd-4,q[0]+rd+4,q[1]+rd+4,c=>{c.beginPath();c.arc(q[0],q[1],rd,0,2*PI);c.fillStyle="#7B4F27";c.fill();c.strokeStyle="#4E3014";c.lineWidth=2.4;c.stroke()})}
 for(const p of pre)for(const ch of KD(p)){
 const rg=mul(p*7919+ch*104729+1),U=(a,b)=>a+(b-a)*rg();
-const r0=RAD[p]+box[p][1]/2-.45*F,r3=RAD[ch]-box[ch][1]/2+.55*F;
-const p0=Pt(r0,al[p]);let p1=Pt(r0+(r3-r0)*U(.35,.6),al[p]),p2=Pt(r0+(r3-r0)*U(.4,.65),al[ch]);const p3=Pt(r3,al[ch]);
+const r0=RAD[p]+box[p][1]/2-.45*F,r3=RAD[ch]-box[ch][1]/2+.55*F,AA=MODE==="A";
+const p0=AA?[X[p],Y[p]-box[p][2]*.38]:Pt(r0,al[p]),p3=AA?[X[ch],Y[ch]+box[ch][2]*.38]:Pt(r3,al[ch]);let p1=AA?[p0[0],p0[1]+(p3[1]-p0[1])*U(.35,.6)]:Pt(r0+(r3-r0)*U(.35,.6),al[p]),p2=AA?[p3[0],p0[1]+(p3[1]-p0[1])*U(.4,.65)]:Pt(r0+(r3-r0)*U(.4,.65),al[ch]);
 const dist=Math.hypot(p3[0]-p0[0],p3[1]-p0[1]),cdx=p3[0]-p0[0],cdy=p3[1]-p0[1],cn=Math.hypot(cdx,cdy)||1,cnx=-cdy/cn,cny=cdx/cn;
 const o1=U(-.1,.1)*dist,o2=U(-.1,.1)*dist;p1=[p1[0]+cnx*o1,p1[1]+cny*o1];p2=[p2[0]+cnx*o2,p2[1]+cny*o2];
 const ph1=U(0,6.28),ph2=U(0,6.28),amp=.02*dist,ws=Wg(gen.get(p)),we=Wg(gen.get(ch)),Lq=[],Rq=[],Hq=[];let mw2=0;
@@ -327,20 +341,17 @@ c.textAlign="center";c.textBaseline="middle";c.fillStyle="#FAFFF5";c.font="bold 
 const n=ls.length,content=n*LH+(fl?FS2*1.35:0),y0=-content/2+LH/2;
 ls.forEach((l,k)=>c.fillText(l,0,y0+k*LH-(fl?.09*F:0)));
 if(fl){c.fillStyle="#D9EBCB";c.font=FS2+"px "+FF;c.fillText(fl,0,y0+(n-1)*LH+LH/2+FS2*.8+.08*F)}c.restore()};
-for(const i of pre){const a=al[i],q=Pt(RAD[i],a),deg=a*180/PI;let rot=a>=0?deg-90:deg+90;if(i===R0)rot=0;const R=Math.hypot(box[i][1],box[i][2])/2+8;
+for(const i of pre){const q=[X[i],Y[i]],rot=ROT[i];const R=Math.hypot(box[i][1],box[i][2])/2+8;
 add(q[0]-R,q[1]-R,q[0]+R,q[1]+R,c=>leaf(c,i,q[0],q[1],rot))}
 /* થડ પર પૂર્વજો (ક્રીમ પટ્ટી) */
-tr.forEach((a,k)=>{const y=ytop+k*PSP,hwT=22+.115*(y-cy)+260*Math.pow((y-cy)/(groundY-cy),9),nm=P[a].n,avail=2*hwT*1.05-60,nw=twB(nm,PFS),fs=nw<=avail?PFS:Math.max(F*.7,PFS*avail/nw),wp=twB(nm,fs)+60;
+tr.forEach((a,k)=>{const y=ytop+k*PSP,hwT=TSC*(22+.115*(y-cy)+260*Math.pow((y-cy)/(groundY-cy),9)),nm=P[a].n,avail=2*hwT*1.05-60,nw=twB(nm,PFS),fs=nw<=avail?PFS:Math.max(F*.7,PFS*avail/nw),wp=twB(nm,fs)+60;
 add(cx-wp/2-6,y-PHP/2-6,cx+wp/2+6,y+PHP/2+6,c=>{rr(c,cx-wp/2,y-PHP/2,wp,PHP,PHP/2);c.fillStyle="#FFF6DC";c.fill();c.strokeStyle="#8a6d3b";c.lineWidth=4;c.stroke();
 c.textAlign="center";c.textBaseline="middle";c.fillStyle="#4a3216";c.font="bold "+fs+"px "+FF;c.fillText(nm,cx,y)})});
 /* શીર્ષક પટ્ટી અને ક્રેડિટ */
 const py=groundY+PLATE_TOP;
 add(cx-pw/2-20,py-20,cx+pw/2+20,py+PLATE_H+20,c=>{rr(c,cx-pw/2,py,pw,PLATE_H,120);c.fillStyle="#FFF6DC";c.fill();c.strokeStyle="#6b4626";c.lineWidth=16;c.stroke();
 c.textAlign="center";c.textBaseline="middle";c.fillStyle="#3a2a14";let y=py+PAD;
-for(const[t,z,h]of[[TITLE,S1,H1],[T2,S2,H2]]){c.font="bold "+z+"px "+FF;c.fillText(t,cx,y+h/2);y+=h+GAP}});
-const cx1=Wc-300,cy0=py+PLATE_H+120;
-add(cx1-CPW-10,cy0-10,cx1+10,cy0+CPH+10,c=>{rr(c,cx1-CPW,cy0,CPW,CPH,CPH/2);c.fillStyle="#FFF6DC";c.fill();c.strokeStyle="#6b4626";c.lineWidth=10;c.stroke();
-c.textAlign="center";c.textBaseline="middle";c.fillStyle="#3a2a14";c.font="bold "+S3+"px "+FF;c.fillText(CREDIT,cx1-CPW/2,cy0+CPH/2)});
+for(const[t,z,h,g,bd]of[[TITLE,S1,H1,GAP,1],[T2,S2,H2,GAP2,1],[CREDIT,S3,H3,0,0]]){c.font=(bd?"bold ":"")+z+"px "+FF;c.fillStyle=bd?"#3a2a14":"#6b4a25";c.fillText(t,cx,y+h/2);y+=h+g}});
 /* ---- ટાઇલમાં દોરવું ---- */
 const TS=2048,nx=Math.ceil(PW/TS),ny=Math.ceil(PH/TS),tot=nx*ny,sx=PW/Wc,sy=PH/Hc,imgs=[],cv=document.createElement("canvas");let done=0;
 for(let ty=0;ty<ny;ty++)for(let tx=0;tx<nx;tx++){
