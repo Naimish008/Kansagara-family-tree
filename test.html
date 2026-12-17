@@ -245,7 +245,13 @@ let lo=LO+tang[o[0]]/2/re,hi=HI-gaps[n-1]-tang[o[n-1]]/2/re;if(hi<lo)lo=hi=(lo+h
 return fit.map((v,k)=>Math.min(Math.max(v,lo),hi)+gaps[k])};
 const al=new Float64Array(P.length);
 const setRing=(g,des)=>{const o=rings[g],v=resolve(o,des,g);o.forEach((i,j)=>al[i]=v[j])};
-if(MODE==="A"){}else if(SMALL){const lc=new Float64Array(P.length),st0=new Float64Array(P.length),a0=new Float64Array(P.length);
+if(MODE==="A"){}else if(NP<1500){const wid=new Float64Array(P.length),S=new Float64Array(P.length),CAP=AVAIL*UTIL;
+const spf=new Float64Array(P.length).fill(1);for(const x of pre){const k=KD(x);if(k.length>=3)for(const c of k)spf[c]=1.5}
+const need=()=>{for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x),g=gen.get(x);let sm=0;for(const c of k)sm+=wid[c];wid[x]=g>=2?Math.max(tang[x]*spf[x]/r[g],sm):sm}return wid[R0]};
+let tot=need(),it=0;while(tot>CAP&&it++<80){const s=tot/CAP*1.04;for(let g=2;g<=NG;g++)r[g]*=s;tot=need()}
+S[R0]=Math.min(CAP,tot*1.6);al[R0]=0;
+for(const x of pre){const k=KD(x);if(!k.length)continue;let sm=0;for(const c of k)sm+=wid[c];const f=S[x]/sm;let s=al[x]-S[x]/2;for(const c of k){S[c]=wid[c]*f;al[c]=s+S[c]/2;s+=S[c]}}}
+else if(SMALL){const lc=new Float64Array(P.length),st0=new Float64Array(P.length),a0=new Float64Array(P.length);
 for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x);let s=0;for(const c of k)s+=lc[c];lc[x]=k.length?s:1}
 st0[R0]=LO;for(const x of pre){const span=lc[x]/lc[R0]*AVAIL;a0[x]=st0[x]+span/2;let xx=st0[x];for(const c of KD(x)){st0[c]=xx;xx+=lc[c]/lc[R0]*AVAIL}}
 for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>a0[i]))}
