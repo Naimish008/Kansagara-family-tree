@@ -243,12 +243,22 @@ const bl=[];for(let k=0;k<n;k++){bl.push([des[k]-gaps[k],1]);while(bl.length>1&&
 const fit=[];for(const b of bl)for(let j=0;j<b[1];j++)fit.push(b[0]/b[1]);
 let lo=LO+tang[o[0]]/2/re,hi=HI-gaps[n-1]-tang[o[n-1]]/2/re;if(hi<lo)lo=hi=(lo+hi)/2;
 return fit.map((v,k)=>Math.min(Math.max(v,lo),hi)+gaps[k])};
-const al=new Float64Array(P.length);
+const al=new Float64Array(P.length),NL=new Array(NG+2).fill(1);
 const setRing=(g,des)=>{const o=rings[g],v=resolve(o,des,g);o.forEach((i,j)=>al[i]=v[j])};
-if(MODE==="A"){}else if(NP<1500){const wid=new Float64Array(P.length),S=new Float64Array(P.length),CAP=AVAIL*UTIL;
+if(MODE==="A"){}else if(NP<1500){const wid=new Float64Array(P.length),S=new Float64Array(P.length),flg=new Uint8Array(P.length),CAP=AVAIL*UTIL,LWf=1.08;
 const spf=new Float64Array(P.length).fill(1);for(const x of pre){const k=KD(x);if(k.length>=3)for(const c of k)spf[c]=1.5}
-const need=()=>{for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x),g=gen.get(x);let sm=0;for(const c of k)sm+=wid[c];wid[x]=g>=2?Math.max(tang[x]*spf[x]/r[g],sm):sm}return wid[R0]};
-let tot=need(),it=0;while(tot>CAP&&it++<80){const s=tot/CAP*1.04;for(let g=2;g<=NG;g++)r[g]*=s;tot=need()}
+const EE=g=>g===1?rw(1)/2:rw(g)/2+(NL[g]-1)*rw(g)*LWf/2;
+const need=()=>{for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x),g=gen.get(x);let sm=0;for(const c of k)sm+=wid[c];const ow=g>=2?tang[x]*spf[x]/(r[g]*NL[g]):0;flg[x]=ow>=sm?1:0;wid[x]=Math.max(ow,sm)}return wid[R0]};
+const crit=()=>{const C=new Float64Array(NG+2),st=[R0];while(st.length){const x=st.pop();if(x!==R0&&flg[x]){C[gen.get(x)]+=wid[x];continue}for(const c of KD(x))st.push(c)}return C};
+const fix=g0=>{for(let g=g0;g<=NG;g++)r[g]=Math.max(r[g],r[g-1]+EE(g-1)+EE(g)+MINGAP)};
+r[2]=Math.max(r[2],rw(1)/2+EE(2)+MINGAP);for(let g=3;g<=NG;g++)r[g]=r[g-1]+EE(g-1)+EE(g)+MINGAP;
+let tot=need(),it=0;
+while(tot>CAP&&it++<1500){const C=crit();let bg=2;for(let g=3;g<=NG;g++)if(C[g]>C[bg])bg=g;
+const minr=bg===2?rw(1)/2+EE(2)+MINGAP:r[bg-1]+EE(bg-1)+EE(bg)+MINGAP;
+if(NL[bg]<3&&r[bg]>minr*1.3){NL[bg]++;fix(bg)}
+else{const d=tot-CAP,f=Math.min(1.6,1/(1-Math.min(d/Math.max(C[bg],1e-9),.5)));r[bg]*=Math.max(f,1.02);fix(bg+1)}
+tot=need()}
+for(let q=0;tot>CAP&&q<80;q++){const s=tot/CAP*1.05;for(let g=2;g<=NG;g++)r[g]*=s;tot=need()}
 S[R0]=Math.min(CAP,tot*1.6);al[R0]=0;
 for(const x of pre){const k=KD(x);if(!k.length)continue;let sm=0;for(const c of k)sm+=wid[c];const f=S[x]/sm;let s=al[x]-S[x]/2;for(const c of k){S[c]=wid[c]*f;al[c]=s+S[c]/2;s+=S[c]}}}
 else if(SMALL){const lc=new Float64Array(P.length),st0=new Float64Array(P.length),a0=new Float64Array(P.length);
@@ -259,7 +269,7 @@ else{for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>al[P[i].f]));
 for(let it=0;it<8;it++){for(let g=NG-1;g>=2;g--)setRing(g,rings[g].map(i=>{const k=KD(i);return k.length?k.reduce((a,c)=>a+al[c],0)/k.length:al[i]}));
 for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>al[P[i].f]))}}
 const RAD=new Float64Array(P.length);let RM=box[R0][1]/2;
-for(let g=2;g<=NG;g++)for(const i of rings[g]){RAD[i]=r[g];RM=Math.max(RM,r[g]+box[i][1]/2)}
+for(let g=2;g<=NG;g++)rings[g].forEach((i,q)=>{const off=NL[g]>1?((q%NL[g])-(NL[g]-1)/2)*rw(g)*1.08:0;RAD[i]=r[g]+off;RM=Math.max(RM,RAD[i]+box[i][1]/2)});
 await yl();
 /* ---- થડ પર સીધા પૂર્વજો (પિતા ઉપર, સૌથી જૂના નીચે) ---- */
 let tr=[];if(O&&O.trunk)tr=O.trunk.slice();else for(let x=P[R0].f;x>=0&&tr.length<200;x=P[x].f)tr.push(x);
