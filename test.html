@@ -78,7 +78,7 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 <p id="mCnt" class="mut dyn"></p><div id="mList" class="dyn"></div><div id="mMore" class="dyn"></div></section>
 
 </main>
-<footer style="text-align:center;padding:6px 14px 28px;font-size:13px;color:var(--mut)">સંકલન : કણસાગરા પરિવાર દેવભૂવન સમિતિ<br>Designed by Naimish Chandrakant Kansagara</footer>
+<footer style="text-align:center;padding:6px 14px 28px;font-size:13px;color:var(--mut)">સંકલન : કણસાગરા પરિવાર દેવભૂવન સમિતિ<br>Designed by Naimish Chandrakant Kansagara<br><span id="gdate"></span></footer>
 <script type="module">
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -101,13 +101,13 @@ for(let h=q.length-1;h>=0;h--){const i=q[h];p[i].d=1+p[i].k.reduce((a,c)=>a+p[c]
 return{p,roots,g:Math.max(0,...p.map(x=>x.g)),date:((t.slice(0,800).match(/^1 DATE (.*)$/m)||[])[1]||"").trim()}}
 /* GEDCOM ફાઇલ અલગથી data/family.ged માંથી લોડ થાય છે. GitHub પર એ ફાઇલ બદલો એટલે ડેટા અપડેટ. */
 const GED_URL="data/family.ged";
-let D;
+let D,LM=null;
 try{
 const r=await fetch(GED_URL,{cache:"no-cache"});
 if(!r.ok)throw new Error("HTTP "+r.status);
 const RAW=(await r.text()).replace(/^\uFEFF/,"");
 if(!/^0 HEAD/m.test(RAW))throw new Error("GEDCOM ફાઇલ માન્ય નથી");
-D=parse(RAW);
+D=parse(RAW);LM=r.headers.get("last-modified");
 if(!D.p.length)throw new Error("ફાઇલમાં કોઈ વ્યક્તિ મળી નહીં");
 }catch(e){
 const st=$("#status");st.hidden=false;
@@ -115,7 +115,18 @@ st.innerHTML="<b>ડેટા લોડ થઈ શક્યો નહીં.</b>
 throw e}
 $("#status").hidden=true;
 P=D.p;G=D.g;ROOTS=D.roots;
-if(D.date)$("footer").insertAdjacentHTML("beforeend","<br>માહિતી તારીખ: "+esc(D.date));
+const gjD=s=>String(s).replace(/\d/g,d=>"૦૧૨૩૪૫૬૭૮૯"[d]);
+const fmtD=t=>{const d=new Date(t);if(isNaN(d))return null;const p=n=>String(n).padStart(2,"0");return gjD(p(d.getDate())+"-"+p(d.getMonth()+1)+"-"+d.getFullYear())};
+const showD=s=>{if(s)$("#gdate").textContent="માહિતી તારીખ: "+s};
+(async()=>{let cs=null;try{cs=localStorage.getItem("ambo_gdate")}catch(e){}
+if(cs)showD(cs);
+let repo=new URLSearchParams(location.search).get("gh");
+if(!repo&&/\.github\.io$/.test(location.hostname)){const o=location.hostname.split(".")[0],pp=location.pathname.split("/")[1];repo=pp?o+"/"+pp:o+"/"+o+".github.io"}
+let got=null;
+if(repo){try{const rr=await fetch("https://api.github.com/repos/"+repo+"/commits?path=data/family.ged&per_page=1");if(rr.ok){const j=await rr.json(),t=j&&j[0]&&j[0].commit&&((j[0].commit.committer&&j[0].commit.committer.date)||(j[0].commit.author&&j[0].commit.author.date));got=t?fmtD(t):null}}catch(e){}}
+if(!got&&LM)got=fmtD(LM);
+if(!got&&D.date)got=fmtD(D.date)||D.date;
+if(got){showD(got);try{localStorage.setItem("ambo_gdate",got)}catch(e){}}})();
 const inTree=i=>P[i].g>0;
 const link=i=>`<a data-p="${i}">${esc(P[i].n)}</a>`;
 const sub=i=>{const f=P[i].f;return (f>=0?"પિતા: "+esc(P[f].n)+" · ":"")+(P[i].g?"પેઢી "+P[i].g:"")};
@@ -195,12 +206,17 @@ const box=(i,j)=>{const role=j===0?"પહેલી વ્યક્તિ":j===l
 return`<div style="padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card)">${link(i)}${i===l.c?' <span class="chip">સામાન્ય પૂર્વજ</span>':""}<br><small class="mut">${role} · પેઢી ${P[i].g||"?"}</small></div>`};
 const arr=j=>j<l.a?`↑ ${esc(P[nodes[j]].n)} ના પિતા`:`↓ ${esc(P[nodes[j]].n)} ના ${sx(nodes[j+1],"પુત્ર","પુત્રી")}`;
 o.innerHTML=`<div class="card">${s1}<br>${s2}<p class="mut">સામાન્ય પૂર્વજ: ${link(l.c)} · ${esc(P[a].n)} થી ${l.a} પેઢી, ${esc(P[b].n)} થી ${l.b} પેઢી</p></div>
-<p class="mut">સંબંધની કડીઓ (દરેક વ્યક્તિનો સંબંધ પહેલી વ્યક્તિ સાથે):</p>`+nodes.map((i,j)=>box(i,j)+(j<last?`<div style="padding:3px 18px;color:var(--acc);font-size:14px">${arr(j)}</div>`:"")).join("");}
+<div class="card"><label style="display:block;margin-bottom:8px"><input type="checkbox" id="rOnly"> ફક્ત આ બે વ્યક્તિનો માર્ગ બતાવો (બાકીનો વંશ નહીં)</label><button class="btn" id="rB" type="button">📄 આંબો PDF ડાઉનલોડ</button><div class="mut" id="rM" style="font-size:13px"></div></div>
+<p class="mut">સંબંધની કડીઓ (દરેક વ્યક્તિનો સંબંધ પહેલી વ્યક્તિ સાથે):</p>`+nodes.map((i,j)=>box(i,j)+(j<last?`<div style="padding:3px 18px;color:var(--acc);font-size:14px">${arr(j)}</div>`:"")).join("");$("#rB").onclick=()=>relAmbo(a,b,l)}
 function relPDF(a,b,l){const ua=anc(a).slice(0,l.a+1).reverse(),ub=anc(b).slice(0,l.b+1).reverse(),km=new Map();
 for(const u of[ua,ub])for(let j=0;j<u.length-1;j++){const t=km.get(u[j])||[];if(!t.includes(u[j+1]))t.push(u[j+1]);km.set(u[j],t)}
 const hl={};hl[l.c]="#fff3b0";hl[a]="#ffd6a5";hl[b]="#b9d9f5";
 branchPDF(l.c,{kids:i=>km.get(i)||[],hl,minW:1500,m:"#relM",b:"#relPdf",file:"Aambo_Sagpan.pdf",title:"સંબંધનો આંબો: "+P[a].n+" અને "+P[b].n,
 lines:[`${P[a].n}, ${P[b].n} ના ${term(a,b)} છે`,`${P[b].n}, ${P[a].n} ના ${term(b,a)} છે`,`સામાન્ય પૂર્વજ: ${P[l.c].n} · ${P[a].n} થી ${l.a} પેઢી, ${P[b].n} થી ${l.b} પેઢી`,"પીળું = સામાન્ય પૂર્વજ · નારંગી = પહેલી વ્યક્તિ · વાદળી = બીજી વ્યક્તિ"]})}
+function relAmbo(a,b,l){const ca=anc(a).slice(0,l.a+1),cb=anc(b).slice(0,l.b+1),HE=new Set(),PS=new Set([...ca,...cb]);
+for(const ch of[ca,cb])for(let j=0;j<ch.length-1;j++)HE.add(ch[j+1]+">"+ch[j]);
+const only=$("#rOnly").checked;
+amboPDF(l.c,{m:"#rM",b:"#rB",hlLeaves:new Set([a,b]),hlEdges:HE,kids:only?(x=>P[x].k.filter(c=>PS.has(c))):undefined})}
 function picker(inp,dd,key){inp.oninput=()=>{sel[key]=null;const r=find(inp.value,8);dd.hidden=!r.length;dd.innerHTML=r.map(i=>`<div class="row" data-i="${i}">${esc(P[i].n)}<br><small>${sub(i)}</small></div>`).join("")};
 dd.onclick=e=>{const r=e.target.closest("[data-i]");if(!r)return;sel[key]=+r.dataset.i;inp.value=P[sel[key]].n;dd.hidden=true;showRel()}}
 picker($("#ra"),$("#da"),"a");picker($("#rb"),$("#db"),"b");
@@ -274,7 +290,7 @@ await yl();
 /* ---- થડ પર સીધા પૂર્વજો (પિતા ઉપર, સૌથી જૂના નીચે) ---- */
 let tr=[];if(O&&O.trunk)tr=O.trunk.slice();else for(let x=P[R0].f;x>=0&&tr.length<200;x=P[x].f)tr.push(x);
 /* ---- પાનાનું માપ ---- */
-const PADX=MODE==="R"?700:420,TOP=420,GROUND_EXTRA=250,TSC=MODE==="A"?.65:1;
+const PADX=MODE==="R"?700:420,TOP=420,GROUND_EXTRA=250,TSC=MODE==="A"?(tr.length?.9:.65):1;
 const X=new Float64Array(P.length),Y=new Float64Array(P.length),ROT=new Float64Array(P.length);let Wc,cx,cy,dcx,dcy,dR;
 if(MODE==="A"){let mb=0,mh=0;for(const i of pre){mb=Math.max(mb,box[i][1]);mh=Math.max(mh,box[i][2])}
 const SW=mb+.7*F,LV=mh*2.2,xr=new Float64Array(P.length);let li=0;
@@ -291,10 +307,13 @@ const TITLE=amboTitle(P[R0].n),T2="સંકલન : કણસાગરા પ�
 const fitSz=(t,z,mx)=>{const w=twB(t,z);return w<=mx?z:z*mx/w};
 const pw=Wc*.62,mw=pw*.9,S1=fitSz(TITLE,Wc*.033,mw),S2=fitSz(T2,Wc*.0185,mw),S3=fitSz(CREDIT,S2*.72,mw),H1=1.15*S1,H2=1.25*S2,H3=1.25*S3,PAD=170,GAP=130,GAP2=GAP*.55,PLATE_TOP=330,PLATE_H=PAD*2+H1+H2+H3+GAP+GAP2;
 const BOTTOM=Math.floor(PLATE_TOP+PLATE_H+260);
-const FP=36*Math.sqrt(SCL),PHP=FP*2.1,PSP=FP*3.2,PFS=FP*1.2;
-const ytop=cy+Math.max(.62*RM,box[R0][2]/2+PHP/2+1.2*F);
+const FP=36*Math.sqrt(SCL),PHP=FP*2.1,PSP=FP*3.2,FT=FP*1.15,PADP=30;
+let maxNW=0;for(const a of tr)maxNW=Math.max(maxNW,twB(P[a].n,FT));
+const rrNeed=tr.length?Math.min(2500,Math.max(0,((maxNW+2*PADP)/1.7/TSC-22)/.115)):0;
+const ytop=cy+Math.max(.62*RM,box[R0][2]/2+PHP/2+1.2*F,rrNeed);
 let groundY=cy+RM+GROUND_EXTRA;
-if(tr.length)groundY=Math.max(groundY,ytop+(tr.length-1)*PSP+PHP/2+170);
+let PSPe=PSP;if(tr.length>1)PSPe=Math.min(PSP*1.8,Math.max(PSP,(groundY-170-PHP/2-ytop)/(tr.length-1)));
+if(tr.length)groundY=Math.max(groundY,ytop+(tr.length-1)*PSPe+PHP/2+170);
 const Hc=groundY+BOTTOM;
 const k0=Math.min(16000/Wc,16000/Hc,2),PW=Math.round(Wc*k0),PH=Math.round(Hc*k0);
 const Pt=(rad,a)=>[cx+rad*Math.sin(a),cy-rad*Math.cos(a)];
@@ -333,35 +352,38 @@ c.beginPath();c.ellipse(cx,groundY-6,hb,95,0,PI,0,true);c.closePath();c.fillStyl
 c.beginPath();c.ellipse(cx,groundY-6,hb,95,0,PI,0,true);c.strokeStyle="#3D2610";c.lineWidth=5;c.stroke();
 c.strokeStyle="rgba(61,38,16,.4)";c.lineWidth=5;for(const fr of[-.7,-.35,0,.35,.7]){c.beginPath();c.moveTo(cx+fr*hb,groundY-60);c.quadraticCurveTo(cx+fr*hb*1.02,groundY+20,cx+fr*hb*.97,groundY+60*(1-fr*fr)+10);c.stroke()}})}
 /* ડાળીઓ (બધી કથ્થાઈ) */
-const Wg=g=>F*(.16+.78*Math.pow((NG-g)/(NG-1),1.25));
+const Wg=g=>F*(.16+.78*Math.pow((NG-g)/(NG-1),1.25));const HB=[];
 for(const p of pre){if(!KD(p).length)continue;const q=MODE==="A"?[X[p],Y[p]-box[p][2]*.38]:Pt(RAD[p]+box[p][1]/2-.45*F,al[p]),rd=Wg(gen.get(p))/2*1.06;
 add(q[0]-rd-4,q[1]-rd-4,q[0]+rd+4,q[1]+rd+4,c=>{c.beginPath();c.arc(q[0],q[1],rd,0,2*PI);c.fillStyle="#7B4F27";c.fill();c.strokeStyle="#4E3014";c.lineWidth=2.4;c.stroke()})}
 for(const p of pre)for(const ch of KD(p)){
-const rg=mul(p*7919+ch*104729+1),U=(a,b)=>a+(b-a)*rg();
+const rg=mul(p*7919+ch*104729+1),U=(a,b)=>a+(b-a)*rg(),hi=!!(O&&O.hlEdges&&O.hlEdges.has(p+">"+ch));
 const r0=RAD[p]+box[p][1]/2-.45*F,r3=RAD[ch]-box[ch][1]/2+.55*F,AA=MODE==="A";
 const p0=AA?[X[p],Y[p]-box[p][2]*.38]:Pt(r0,al[p]),p3=AA?[X[ch],Y[ch]+box[ch][2]*.38]:Pt(r3,al[ch]);let p1=AA?[p0[0],p0[1]+(p3[1]-p0[1])*U(.35,.6)]:Pt(r0+(r3-r0)*U(.35,.6),al[p]),p2=AA?[p3[0],p0[1]+(p3[1]-p0[1])*U(.4,.65)]:Pt(r0+(r3-r0)*U(.4,.65),al[ch]);
 const dist=Math.hypot(p3[0]-p0[0],p3[1]-p0[1]),cdx=p3[0]-p0[0],cdy=p3[1]-p0[1],cn=Math.hypot(cdx,cdy)||1,cnx=-cdy/cn,cny=cdx/cn;
 const o1=U(-.1,.1)*dist*(AA?0:1),o2=U(-.1,.1)*dist*(AA?0:1);p1=[p1[0]+cnx*o1,p1[1]+cny*o1];p2=[p2[0]+cnx*o2,p2[1]+cny*o2];
-const ph1=U(0,6.28),ph2=U(0,6.28),amp=.02*dist,ws=Wg(gen.get(p)),we=Wg(gen.get(ch)),Lq=[],Rq=[],Hq=[];let mw2=0;
+const ph1=U(0,6.28),ph2=U(0,6.28),amp=.02*dist,ws=Wg(gen.get(p))*(hi?1.6:1)+(hi?8:0),we=Wg(gen.get(ch))*(hi?1.6:1)+(hi?8:0),Lq=[],Rq=[],Hq=[];let mw2=0;
 for(let k=0;k<=36;k++){const t=k/36,a=bz(p0,p1,p2,p3,t),n=Math.hypot(a[2],a[3])||1,nx=-a[3]/n,ny=a[2]/n,lat=amp*Math.sin(PI*t)*(Math.sin(t*7+ph1)+.25*Math.sin(t*15+ph2));
 const x=a[0]+nx*lat,y=a[1]+ny*lat,ts=t*t*(3-2*t),w=(ws+(we-ws)*ts)/2*(1+.07*Math.sin(t*15+ph1));mw2=Math.max(mw2,w);
 Lq.push([x+nx*w,y+ny*w]);Rq.push([x-nx*w,y-ny*w]);Hq.push([x+nx*w*.38,y+ny*w*.38])}
 const pts=Lq.concat(Rq.reverse()),b=bb(pts,8),hs=Hq.slice(3,-3),hw=Math.max(1.6,(ws+we)/2*.16);
-add(b[0],b[1],b[2],b[3],c=>{poly(c,pts);c.closePath();c.fillStyle="#7B4F27";c.fill();c.strokeStyle="#4E3014";c.lineWidth=2.4;c.lineJoin="round";c.stroke();
-if(mw2*1>2.5){poly(c,hs);c.strokeStyle="rgba(184,137,88,.5)";c.lineWidth=hw;c.lineCap="round";c.stroke()}})}
+(hi?HB:IT).push({x0:b[0],y0:b[1],x1:b[2],y1:b[3],d:c=>{poly(c,pts);c.closePath();c.fillStyle=hi?"#EBA91A":"#7B4F27";c.fill();c.strokeStyle=hi?"#7A4E00":"#4E3014";c.lineWidth=2.4;c.lineJoin="round";c.stroke();
+if(mw2*1>2.5){poly(c,hs);c.strokeStyle=hi?"rgba(255,236,160,.75)":"rgba(184,137,88,.5)";c.lineWidth=hw;c.lineCap="round";c.stroke()}}})}
+for(const t of HB)IT.push(t);
 /* પાંદડાં */
 const leaf=(c,i,x,y,rot)=>{const[ls,bw,bh,fl]=box[i],hw=bw/2,cc=bh/2/.75;c.save();c.translate(x,y);c.rotate(rot*PI/180);
-c.beginPath();c.moveTo(-hw,0);c.bezierCurveTo(-.38*hw,-cc,.38*hw,-cc,hw,0);c.bezierCurveTo(.38*hw,cc,-.38*hw,cc,-hw,0);c.closePath();c.fillStyle="#1E6B30";c.fill();c.strokeStyle="#0F4A1F";c.lineWidth=4;c.lineJoin="round";c.stroke();
-c.textAlign="center";c.textBaseline="middle";c.fillStyle="#FAFFF5";c.font="bold "+F+"px "+FF;
+c.beginPath();c.moveTo(-hw,0);c.bezierCurveTo(-.38*hw,-cc,.38*hw,-cc,hw,0);c.bezierCurveTo(.38*hw,cc,-.38*hw,cc,-hw,0);c.closePath();const H1=!!(O&&O.hlLeaves&&O.hlLeaves.has(i));c.fillStyle=H1?"#F3B71E":"#1E6B30";c.fill();c.strokeStyle=H1?"#7A4E00":"#0F4A1F";c.lineWidth=H1?6:4;c.lineJoin="round";c.stroke();
+c.textAlign="center";c.textBaseline="middle";c.fillStyle=H1?"#3A2410":"#FAFFF5";c.font="bold "+F+"px "+FF;
 const n=ls.length,content=n*LH+(fl?FS2*1.35:0),y0=-content/2+LH/2;
 ls.forEach((l,k)=>c.fillText(l,0,y0+k*LH-(fl?.09*F:0)));
-if(fl){c.fillStyle="#D9EBCB";c.font=FS2+"px "+FF;c.fillText(fl,0,y0+(n-1)*LH+LH/2+FS2*.8+.08*F)}c.restore()};
+if(fl){c.fillStyle=H1?"#5A3B12":"#D9EBCB";c.font=FS2+"px "+FF;c.fillText(fl,0,y0+(n-1)*LH+LH/2+FS2*.8+.08*F)}c.restore()};
 for(const i of pre){const q=[X[i],Y[i]],rot=ROT[i];const R=Math.hypot(box[i][1],box[i][2])/2+8;
 add(q[0]-R,q[1]-R,q[0]+R,q[1]+R,c=>leaf(c,i,q[0],q[1],rot))}
 /* થડ પર પૂર્વજો (ક્રીમ પટ્ટી) */
-tr.forEach((a,k)=>{const y=ytop+k*PSP,hwT=TSC*(22+.115*(y-cy)+260*Math.pow((y-cy)/(groundY-cy),9)),nm=P[a].n,avail=2*hwT*1.05-60,nw=twB(nm,PFS),fs=nw<=avail?PFS:Math.max(F*.7,PFS*avail/nw),wp=twB(nm,fs)+60;
+const hwAt=y=>TSC*(22+.115*(y-cy)+260*Math.pow((y-cy)/(groundY-cy),9));
+let pfs=FT;tr.forEach((a,k)=>{const y=ytop+k*PSPe,av=1.7*hwAt(y)-2*PADP,w1=twB(P[a].n,1);if(w1>0)pfs=Math.min(pfs,av/w1)});pfs=Math.max(pfs,F*.4);
+tr.forEach((a,k)=>{const y=ytop+k*PSPe,wp=1.7*hwAt(y),nm=P[a].n;
 add(cx-wp/2-6,y-PHP/2-6,cx+wp/2+6,y+PHP/2+6,c=>{rr(c,cx-wp/2,y-PHP/2,wp,PHP,PHP/2);c.fillStyle="#FFF6DC";c.fill();c.strokeStyle="#8a6d3b";c.lineWidth=4;c.stroke();
-c.textAlign="center";c.textBaseline="middle";c.fillStyle="#4a3216";c.font="bold "+fs+"px "+FF;c.fillText(nm,cx,y)})});
+c.textAlign="center";c.textBaseline="middle";c.fillStyle="#4a3216";c.font="bold "+pfs+"px "+FF;c.fillText(nm,cx,y)})});
 /* શીર્ષક પટ્ટી અને ક્રેડિટ */
 const py=groundY+PLATE_TOP;
 add(cx-pw/2-20,py-20,cx+pw/2+20,py+PLATE_H+20,c=>{rr(c,cx-pw/2,py,pw,PLATE_H,120);c.fillStyle="#FFF6DC";c.fill();c.strokeStyle="#6b4626";c.lineWidth=16;c.stroke();
