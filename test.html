@@ -225,10 +225,16 @@ picker($("#ra"),$("#da"),"a");picker($("#rb"),$("#db"),"b");
 let _pdfUrl=null;
 function amboTitle(n){const w=String(n).split("(")[0].trim().split(/\s+/)[0]||String(n);return w.endsWith("બાપા")?w+"નો આંબો":w+"બાપાનો આંબો"}
 async function amboPDF(R0,O){
-const m=$(O&&O.m||"#pdfM"),btn=$(O&&O.b||"#pdfB"),KD=O&&O.kids?O.kids:(i=>P[i].k),yl=()=>new Promise(r=>setTimeout(r,0));
+const m=$(O&&O.m||"#pdfM"),btn=$(O&&O.b||"#pdfB"),KD0=O&&O.kids?O.kids:(i=>P[i].k),yl=()=>new Promise(r=>setTimeout(r,0));
 btn.disabled=true;m.textContent="ગોઠવણી થઈ રહી છે…";
 try{
 await yl();
+if(!(O&&(O.dry||O.nolane))){const rs=await amboPDF(R0,Object.assign({},O,{dry:true}));if(rs&&(rs.np<200||(rs.bad>0&&rs.lanes&&rs.np<1000)))O=Object.assign({},O,{nolane:true})}
+const sizeMap=new Map();{const ord=[],st0=[R0];while(st0.length){const x=st0.pop();ord.push(x);for(const c of KD0(x))st0.push(c)}for(let j=ord.length-1;j>=0;j--){const x=ord[j];let s=1;for(const c of KD0(x))s+=sizeMap.get(c);sizeMap.set(x,s)}}
+const kdC=new Map();
+const KD=x=>{let v=kdC.get(x);if(v)return v;const k=KD0(x).slice();
+if(k.length>2){k.sort((a,b)=>sizeMap.get(b)-sizeMap.get(a));const out=new Array(k.length),mid=Math.floor((k.length-1)/2);out[mid]=k[0];let Lq=mid-1,Rq=mid+1;for(let i=1;i<k.length;i++){if(i%2===1)out[Rq++]=k[i];else out[Lq--]=k[i]}v=out}else v=k;
+kdC.set(x,v);return v};
 if(document.fonts&&document.fonts.ready)await document.fonts.ready;
 let SCL=(O&&O.scale)||1,MODE=(O&&O.mode)||"R",F=36;const PI=Math.PI,FF='"Noto Sans Gujarati","Gujarati Sangam MN","Shruti","Nirmala UI",system-ui,sans-serif';
 const mc=document.createElement("canvas").getContext("2d");
@@ -238,6 +244,7 @@ const twR=(s,z)=>{mc.font="200px "+FF;return mc.measureText(s).width/200*z};
 const gen=new Map([[R0,1]]),rings=[null,[]],pre=[],stk=[R0];
 while(stk.length){const x=stk.pop(),g=gen.get(x);pre.push(x);(rings[g]=rings[g]||[]).push(x);const k=KD(x);for(let j=k.length-1;j>=0;j--){if(gen.has(k[j]))continue;gen.set(k[j],g+1);stk.push(k[j])}}
 const NG=rings.length-1,NP=pre.length;
+if(O&&O.dry&&NP>=1500)return{bad:0,lanes:false,np:NP};
 if(!(O&&O.mode)&&NP<=60){let L=0;for(const x of pre)if(!KD(x).length)L++;if(L<=3*NG+6){MODE="A";SCL=1.6}}
 F=36*SCL;
 /* ---- નામના ખાના ---- */
@@ -271,7 +278,7 @@ r[2]=Math.max(r[2],rw(1)/2+EE(2)+MINGAP);for(let g=3;g<=NG;g++)r[g]=r[g-1]+EE(g-
 let tot=need(),it=0;
 while(tot>CAP&&it++<1500){const C=crit();let bg=2;for(let g=3;g<=NG;g++)if(C[g]>C[bg])bg=g;
 const minr=bg===2?rw(1)/2+EE(2)+MINGAP:r[bg-1]+EE(bg-1)+EE(bg)+MINGAP;
-if(NL[bg]<3&&r[bg]>minr*1.3){NL[bg]++;fix(bg)}
+if(NL[bg]<3&&r[bg]>minr*1.3&&!(O&&O.nolane)){NL[bg]++;fix(bg)}
 else{const d=tot-CAP,f=Math.min(1.6,1/(1-Math.min(d/Math.max(C[bg],1e-9),.5)));r[bg]*=Math.max(f,1.02);fix(bg+1)}
 tot=need()}
 for(let q=0;tot>CAP&&q<80;q++){const s=tot/CAP*1.05;for(let g=2;g<=NG;g++)r[g]*=s;tot=need()}
@@ -352,20 +359,20 @@ c.beginPath();c.ellipse(cx,groundY-6,hb,95,0,PI,0,true);c.closePath();c.fillStyl
 c.beginPath();c.ellipse(cx,groundY-6,hb,95,0,PI,0,true);c.strokeStyle="#3D2610";c.lineWidth=5;c.stroke();
 c.strokeStyle="rgba(61,38,16,.4)";c.lineWidth=5;for(const fr of[-.7,-.35,0,.35,.7]){c.beginPath();c.moveTo(cx+fr*hb,groundY-60);c.quadraticCurveTo(cx+fr*hb*1.02,groundY+20,cx+fr*hb*.97,groundY+60*(1-fr*fr)+10);c.stroke()}})}
 /* ડાળીઓ (બધી કથ્થાઈ) */
-const Wg=g=>F*(.16+.78*Math.pow((NG-g)/(NG-1),1.25));const HB=[];
+const Wg=g=>F*(.16+.78*Math.pow((NG-g)/(NG-1),1.25));const HB=[],EDG=[],R3M=new Map();for(const p of pre){const k=KD(p);if(!k.length)continue;let m=1e18;for(const c of k)m=Math.min(m,RAD[c]-box[c][1]/2+.55*F);R3M.set(p,m)}
 for(const p of pre){if(!KD(p).length)continue;const q=MODE==="A"?[X[p],Y[p]-box[p][2]*.38]:Pt(RAD[p]+box[p][1]/2-.45*F,al[p]),rd=Wg(gen.get(p))/2*1.06;
 add(q[0]-rd-4,q[1]-rd-4,q[0]+rd+4,q[1]+rd+4,c=>{c.beginPath();c.arc(q[0],q[1],rd,0,2*PI);c.fillStyle="#7B4F27";c.fill();c.strokeStyle="#4E3014";c.lineWidth=2.4;c.stroke()})}
 for(const p of pre)for(const ch of KD(p)){
 const rg=mul(p*7919+ch*104729+1),U=(a,b)=>a+(b-a)*rg(),hi=!!(O&&O.hlEdges&&O.hlEdges.has(p+">"+ch));
 const r0=RAD[p]+box[p][1]/2-.45*F,r3=RAD[ch]-box[ch][1]/2+.55*F,AA=MODE==="A";
-const p0=AA?[X[p],Y[p]-box[p][2]*.38]:Pt(r0,al[p]),p3=AA?[X[ch],Y[ch]+box[ch][2]*.38]:Pt(r3,al[ch]);let p1=AA?[p0[0],p0[1]+(p3[1]-p0[1])*U(.35,.6)]:Pt(r0+(r3-r0)*U(.35,.6),al[p]),p2=AA?[p3[0],p0[1]+(p3[1]-p0[1])*U(.4,.65)]:Pt(r0+(r3-r0)*U(.4,.65),al[ch]);
+const p0=AA?[X[p],Y[p]-box[p][2]*.38]:Pt(r0,al[p]),p3=AA?[X[ch],Y[ch]+box[ch][2]*.38]:Pt(r3,al[ch]);let p1=AA?[p0[0],p0[1]+(p3[1]-p0[1])*.45]:Pt(r0+(R3M.get(p)-r0)*.45,al[p]),p2=AA?[p3[0],p0[1]+(p3[1]-p0[1])*.55]:Pt(r0+(R3M.get(p)-r0)*.8,al[ch]);
 const dist=Math.hypot(p3[0]-p0[0],p3[1]-p0[1]),cdx=p3[0]-p0[0],cdy=p3[1]-p0[1],cn=Math.hypot(cdx,cdy)||1,cnx=-cdy/cn,cny=cdx/cn;
-const o1=U(-.1,.1)*dist*(AA?0:1),o2=U(-.1,.1)*dist*(AA?0:1);p1=[p1[0]+cnx*o1,p1[1]+cny*o1];p2=[p2[0]+cnx*o2,p2[1]+cny*o2];
-const ph1=U(0,6.28),ph2=U(0,6.28),amp=.02*dist,ws=Wg(gen.get(p))*(hi?1.6:1)+(hi?8:0),we=Wg(gen.get(ch))*(hi?1.6:1)+(hi?8:0),Lq=[],Rq=[],Hq=[];let mw2=0;
+const o1=0,o2=0;p1=[p1[0]+cnx*o1,p1[1]+cny*o1];p2=[p2[0]+cnx*o2,p2[1]+cny*o2];
+const ph1=U(0,6.28),ph2=U(0,6.28),amp=0,ws=Wg(gen.get(p))*(hi?1.6:1)+(hi?8:0),we=Wg(gen.get(ch))*(hi?1.6:1)+(hi?8:0),Lq=[],Rq=[],Hq=[];let mw2=0;const CL=[];
 for(let k=0;k<=36;k++){const t=k/36,a=bz(p0,p1,p2,p3,t),n=Math.hypot(a[2],a[3])||1,nx=-a[3]/n,ny=a[2]/n,lat=amp*Math.sin(PI*t)*(Math.sin(t*7+ph1)+.25*Math.sin(t*15+ph2));
 const x=a[0]+nx*lat,y=a[1]+ny*lat,ts=t*t*(3-2*t),w=(ws+(we-ws)*ts)/2*(1+.07*Math.sin(t*15+ph1));mw2=Math.max(mw2,w);
-Lq.push([x+nx*w,y+ny*w]);Rq.push([x-nx*w,y-ny*w]);Hq.push([x+nx*w*.38,y+ny*w*.38])}
-const pts=Lq.concat(Rq.reverse()),b=bb(pts,8),hs=Hq.slice(3,-3),hw=Math.max(1.6,(ws+we)/2*.16);
+CL.push([x,y]);Lq.push([x+nx*w,y+ny*w]);Rq.push([x-nx*w,y-ny*w]);Hq.push([x+nx*w*.38,y+ny*w*.38])}
+EDG.push({p,ch,pl:CL});const pts=Lq.concat(Rq.reverse()),b=bb(pts,8),hs=Hq.slice(3,-3),hw=Math.max(1.6,(ws+we)/2*.16);
 (hi?HB:IT).push({x0:b[0],y0:b[1],x1:b[2],y1:b[3],d:c=>{poly(c,pts);c.closePath();c.fillStyle=hi?"#EBA91A":"#7B4F27";c.fill();c.strokeStyle=hi?"#7A4E00":"#4E3014";c.lineWidth=2.4;c.lineJoin="round";c.stroke();
 if(mw2*1>2.5){poly(c,hs);c.strokeStyle=hi?"rgba(255,236,160,.75)":"rgba(184,137,88,.5)";c.lineWidth=hw;c.lineCap="round";c.stroke()}}})}
 for(const t of HB)IT.push(t);
@@ -389,6 +396,21 @@ const py=groundY+PLATE_TOP;
 add(cx-pw/2-20,py-20,cx+pw/2+20,py+PLATE_H+20,c=>{rr(c,cx-pw/2,py,pw,PLATE_H,120);c.fillStyle="#FFF6DC";c.fill();c.strokeStyle="#6b4626";c.lineWidth=16;c.stroke();
 c.textAlign="center";c.textBaseline="middle";c.fillStyle="#3a2a14";let y=py+PAD;
 for(const[t,z,h,g,bd]of[[TITLE,S1,H1,GAP,1],[T2,S2,H2,GAP2,1],[CREDIT,S3,H3,0,0]]){c.font=(bd?"bold ":"")+z+"px "+FF;c.fillStyle=bd?"#3a2a14":"#6b4a25";c.fillText(t,cx,y+h/2);y+=h+g}});
+let CHK=0;
+if(NP<1500){const o3=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+const segX=(a,b,c,d)=>o3(a,b,c)*o3(a,b,d)<0&&o3(c,d,a)*o3(c,d,b)<0;
+for(const e of EDG){let a=1e18,b=1e18,c2=-1e18,d2=-1e18;for(const q of e.pl){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c2=Math.max(c2,q[0]);d2=Math.max(d2,q[1])}e.bb=[a,b,c2,d2]}
+for(let i=0;i<EDG.length;i++)for(let j=i+1;j<EDG.length;j++){const e=EDG[i],f=EDG[j];if(e.bb[2]<f.bb[0]||f.bb[2]<e.bb[0]||e.bb[3]<f.bb[1]||f.bb[3]<e.bb[1])continue;
+const sh=e.p===f.p||e.ch===f.p||f.ch===e.p||e.ch===f.ch,s=sh?4:0,en=sh?32:36;let hit=false;
+for(let u=s;u<en&&!hit;u++)for(let v=s;v<en;v++)if(segX(e.pl[u],e.pl[u+1],f.pl[v],f.pl[v+1])){hit=true;break}
+if(hit)CHK++}
+const rects=pre.map(i=>{const rt=ROT[i]*PI/180;return{i,c:[X[i],Y[i]],hw:box[i][1]/2*.92,hh:box[i][2]/2*.92,ca:Math.cos(rt),sa:Math.sin(rt),R:Math.hypot(box[i][1],box[i][2])/2}});
+const corners=r=>[[-r.hw,-r.hh],[r.hw,-r.hh],[r.hw,r.hh],[-r.hw,r.hh]].map(([x,y])=>[r.c[0]+x*r.ca-y*r.sa,r.c[1]+x*r.sa+y*r.ca]);
+const sat=(A,B)=>{const ca=corners(A),cb=corners(B);for(const R of[A,B])for(const ax of[[R.ca,R.sa],[-R.sa,R.ca]]){const pa=ca.map(q=>q[0]*ax[0]+q[1]*ax[1]),pb=cb.map(q=>q[0]*ax[0]+q[1]*ax[1]);if(Math.max(...pa)<Math.min(...pb)||Math.max(...pb)<Math.min(...pa))return false}return true};
+for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){const A=rects[i],B=rects[j];if(Math.hypot(A.c[0]-B.c[0],A.c[1]-B.c[1])>A.R+B.R)continue;if(sat(A,B))CHK++}
+const inR=(q,r)=>{const x=q[0]-r.c[0],y=q[1]-r.c[1],u=x*r.ca+y*r.sa,v=-x*r.sa+y*r.ca;return Math.abs(u)<r.hw*.8&&Math.abs(v)<r.hh*.8};
+for(const e of EDG)for(const r of rects){if(r.i===e.p||r.i===e.ch)continue;if(r.c[0]<e.bb[0]-r.R||r.c[0]>e.bb[2]+r.R||r.c[1]<e.bb[1]-r.R||r.c[1]>e.bb[3]+r.R)continue;for(let t=3;t<=33;t++)if(inR(e.pl[t],r)){CHK++;break}}}
+if(O&&O.dry)return{bad:CHK,lanes:NL.some(v=>v>1),np:NP};
 /* ---- ટાઇલમાં દોરવું ---- */
 const TS=2048,nx=Math.ceil(PW/TS),ny=Math.ceil(PH/TS),tot=nx*ny,sx=PW/Wc,sy=PH/Hc,imgs=[],cv=document.createElement("canvas");let done=0;
 for(let ty=0;ty<ny;ty++)for(let tx=0;tx<nx;tx++){
