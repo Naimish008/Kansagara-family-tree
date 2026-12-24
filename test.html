@@ -67,7 +67,7 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 <div class="pick"><input type="text" id="cq" placeholder="તમારું (કે વ્યક્તિનું) નામ ગુજરાતીમાં લખો"><div class="dd dyn" id="cd" hidden></div></div>
 <div id="cSel" hidden>
 <div class="card"><div id="cHead" class="dyn"></div><div id="cCnt" style="margin-top:8px;font-weight:600"></div><div id="cInfo" class="mut dyn" style="font-size:13px"></div>
-<button class="btn" id="cB" type="button" style="margin-top:8px">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="cBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="cM" style="font-size:13px"></div></div>
+<div style="margin:6px 0"><label>ડાળીઓ: <select class="bm" style="max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px"><option value="1">૧) સ્પષ્ટ (ક્રોસ/સ્પર્શ વગર)</option><option value="2">૨) કુદરતી વળાંક (પિતાના નામ સાથે)</option></select></label></div><button class="btn" id="cB" type="button" style="margin-top:8px">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="cBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="cM" style="font-size:13px"></div></div>
 <p class="mut" style="margin:8px 2px">પૂર્વજો (મૂળથી પિતા સુધી):</p>
 <div id="cAnc" class="dyn"></div></div></section>
 <section id="t-frame" hidden>
@@ -76,7 +76,7 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 <div id="fSel" hidden>
 <div class="card"><div id="fHead" class="dyn"></div><div id="fCnt" style="margin-top:8px;font-weight:600"></div><div id="fInfo" class="mut dyn" style="font-size:13px"></div></div>
 <div class="card"><b>Print Advice</b><div id="fAdvBody" class="dyn" style="margin-top:6px"></div>
-<button class="btn" id="fB" type="button" style="margin-top:8px">📄 PDF ડાઉનલોડ</button> <button class="btn alt" id="fBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="fM" style="font-size:13px"></div>
+<div style="margin:6px 0"><label>ડાળીઓ: <select class="bm" style="max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px"><option value="1">૧) સ્પષ્ટ (ક્રોસ/સ્પર્શ વગર)</option><option value="2">૨) કુદરતી વળાંક (પિતાના નામ સાથે)</option></select></label></div><button class="btn" id="fB" type="button" style="margin-top:8px">📄 PDF ડાઉનલોડ</button> <button class="btn alt" id="fBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="fM" style="font-size:13px"></div>
 <div class="mut" style="font-size:12px;margin-top:6px">JPEG ફોનની મેમરી પ્રમાણે મહત્તમ લગભગ ૨૫ મેગાપિક્સેલની બને છે. સ્ટુડિયોને PDF (વધુ વિગત) આપવી વધુ સારી.</div></div>
 <p class="mut" style="margin:8px 2px">પૂર્વજો (મૂળથી પિતા સુધી):</p>
 <div id="fAnc" class="dyn"></div></div></section>
@@ -153,7 +153,7 @@ ${x.w.length?`<p><b>જીવનસાથી:</b> ${L(x.w)}</p>`:""}
 <p><b>કુલ વંશજ:</b> ${N(x.d-1)}</p>
 
 <p><b>વંશાવળી (મૂળથી):</b><br>${a.map((k,j)=>`<span class="chip">${j+1}. ${link(k)}</span>`).join("")}</p>
-<div style="margin:10px 0"><button class="btn" id="pdfB" type="button">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="pdfBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="pdfM" style="font-size:13px"></div><div class="mut" style="font-size:13px;margin-top:6px">ચોક્કસ દીકરા કે વંશ પસંદ કરીને કસ્ટમ આંબો બનાવવો હોય તો <a id="toCust" style="color:var(--acc);text-decoration:underline;cursor:pointer">કસ્ટમ આંબો ટેબ</a> પર જાઓ. ફ્રેમમાં છાપવો હોય તો <a id="toFrame" style="color:var(--acc);text-decoration:underline;cursor:pointer">ફોટો ફ્રેમ ટેબ</a> પર.</div></div>
+<div style="margin:10px 0"><div style="margin:6px 0"><label>ડાળીઓ: <select class="bm" style="max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px"><option value="1">૧) સ્પષ્ટ (ક્રોસ/સ્પર્શ વગર)</option><option value="2">૨) કુદરતી વળાંક (પિતાના નામ સાથે)</option></select></label></div><button class="btn" id="pdfB" type="button">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="pdfBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="pdfM" style="font-size:13px"></div><div class="mut" style="font-size:13px;margin-top:6px">ચોક્કસ દીકરા કે વંશ પસંદ કરીને કસ્ટમ આંબો બનાવવો હોય તો <a id="toCust" style="color:var(--acc);text-decoration:underline;cursor:pointer">કસ્ટમ આંબો ટેબ</a> પર જાઓ. ફ્રેમમાં છાપવો હોય તો <a id="toFrame" style="color:var(--acc);text-decoration:underline;cursor:pointer">ફોટો ફ્રેમ ટેબ</a> પર.</div></div>
 <div style="border-top:1px solid var(--bd);margin-top:10px;padding-top:10px"><b>વિગતમાં સુધારો કે ઉમેરો સૂચવો</b>
 <input type="text" id="v_me" placeholder="તમારું નામ" style="margin:8px 0">
 <a class="btn alt" id="sgTog" style="display:inline-block;cursor:pointer">✏️ સુધારો સૂચવો</a>
@@ -168,7 +168,7 @@ ${x.w.length?`<p><b>જીવનસાથી:</b> ${L(x.w)}</p>`:""}
 <label style="display:block;padding:6px 0"><input type="checkbox" id="k_o"> બીજી ભૂલ કે માહિતી</label>
 <div id="k_o_f" hidden><input type="text" id="v_o" placeholder="શું સુધારવું છે?"></div>
 <a class="btn" id="sgW" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-top:8px">WhatsApp પર મોકલો</a><div class="mut" id="sgH" style="font-size:13px"></div></div></div>`;
-$("#pc").onclick=()=>{el.hidden=true};$("#pdfB").onclick=()=>amboPDF(i,{b:"#pdfB,#pdfBj"});$("#pdfBj").onclick=()=>amboPDF(i,{b:"#pdfB,#pdfBj",fmt:"jpg"});$("#toCust").onclick=()=>{el.hidden=true;tab("cust");custPick(i);scrollTo(0,0)};$("#toFrame").onclick=()=>{el.hidden=true;tab("frame");SF.pick(i);scrollTo(0,0)};sugInit(i);scrollTo(0,0)}
+$$("select.bm").forEach(x=>x.value=BMODE);$("#pc").onclick=()=>{el.hidden=true};$("#pdfB").onclick=()=>amboPDF(i,{b:"#pdfB,#pdfBj"});$("#pdfBj").onclick=()=>amboPDF(i,{b:"#pdfB,#pdfBj",fmt:"jpg"});$("#toCust").onclick=()=>{el.hidden=true;tab("cust");custPick(i);scrollTo(0,0)};$("#toFrame").onclick=()=>{el.hidden=true;tab("frame");SF.pick(i);scrollTo(0,0)};sugInit(i);scrollTo(0,0)}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-p]");if(a){person(+a.dataset.p)}});
 /* search */
 const NM=[[/[\u200b-\u200d\u0abc]/g,""],[/ી/g,"િ"],[/ૂ/g,"ુ"],[/ઈ/g,"ઇ"],[/ઊ/g,"ઉ"],[/[શષ]/g,"સ"],[/ણ/g,"ન"],[/ળ/g,"લ"],[/ૅ/g,"ે"],[/ૉ/g,"ો"],[/[ઁંઃ]/g,""],[/[નમઙઞ]્/g,""],[/્/g,""],[/([\u0a80-\u0aff])\1+/g,"$1"]];
@@ -216,8 +216,8 @@ const box=(i,j)=>{const role=j===0?"પહેલી વ્યક્તિ":j===l
 return`<div style="padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card)">${link(i)}${i===l.c?' <span class="chip">સામાન્ય પૂર્વજ</span>':""}<br><small class="mut">${role} · પેઢી ${P[i].g||"?"}</small></div>`};
 const arr=j=>j<l.a?`↑ ${esc(P[nodes[j]].n)} ના પિતા`:`↓ ${esc(P[nodes[j]].n)} ના ${sx(nodes[j+1],"પુત્ર","પુત્રી")}`;
 o.innerHTML=`<div class="card">${s1}<br>${s2}<p class="mut">સામાન્ય પૂર્વજ: ${link(l.c)} · ${esc(P[a].n)} થી ${l.a} પેઢી, ${esc(P[b].n)} થી ${l.b} પેઢી</p></div>
-<div class="card"><label style="display:block;margin-bottom:8px"><input type="checkbox" id="rOnly"> ફક્ત આ બે વ્યક્તિનો માર્ગ બતાવો (બાકીનો વંશ નહીં)</label><button class="btn" id="rB" type="button">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="rBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="rM" style="font-size:13px"></div></div>
-<p class="mut">સંબંધની કડીઓ (દરેક વ્યક્તિનો સંબંધ પહેલી વ્યક્તિ સાથે):</p>`+nodes.map((i,j)=>box(i,j)+(j<last?`<div style="padding:3px 18px;color:var(--acc);font-size:14px">${arr(j)}</div>`:"")).join("");$("#rB").onclick=()=>relAmbo(a,b,l,"pdf");$("#rBj").onclick=()=>relAmbo(a,b,l,"jpg")}
+<div class="card"><label style="display:block;margin-bottom:8px"><input type="checkbox" id="rOnly"> ફક્ત આ બે વ્યક્તિનો માર્ગ બતાવો (બાકીનો વંશ નહીં)</label><div style="margin:6px 0"><label>ડાળીઓ: <select class="bm" style="max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px"><option value="1">૧) સ્પષ્ટ (ક્રોસ/સ્પર્શ વગર)</option><option value="2">૨) કુદરતી વળાંક (પિતાના નામ સાથે)</option></select></label></div><button class="btn" id="rB" type="button">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="rBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="rM" style="font-size:13px"></div></div>
+<p class="mut">સંબંધની કડીઓ (દરેક વ્યક્તિનો સંબંધ પહેલી વ્યક્તિ સાથે):</p>`+nodes.map((i,j)=>box(i,j)+(j<last?`<div style="padding:3px 18px;color:var(--acc);font-size:14px">${arr(j)}</div>`:"")).join("");$$("select.bm").forEach(x=>x.value=BMODE);$("#rB").onclick=()=>relAmbo(a,b,l,"pdf");$("#rBj").onclick=()=>relAmbo(a,b,l,"jpg")}
 function relPDF(a,b,l){const ua=anc(a).slice(0,l.a+1).reverse(),ub=anc(b).slice(0,l.b+1).reverse(),km=new Map();
 for(const u of[ua,ub])for(let j=0;j<u.length-1;j++){const t=km.get(u[j])||[];if(!t.includes(u[j+1]))t.push(u[j+1]);km.set(u[j],t)}
 const hl={};hl[l.c]="#fff3b0";hl[a]="#ffd6a5";hl[b]="#b9d9f5";
@@ -232,7 +232,8 @@ dd.onclick=e=>{const r=e.target.closest("[data-i]");if(!r)return;sel[key]=+r.dat
 picker($("#ra"),$("#da"),"a");picker($("#rb"),$("#db"),"b");
 /* આંબો PDF: પસંદ કરેલ વ્યક્તિની શાખા (છત્રી) + સીધા પિતૃ-પૂર્વજો થડ પર. ડિઝાઇન Ambo_design_v8 મુજબ.
    ચિત્ર નાના ટુકડા (ટાઇલ) માં દોરાય છે અને PDF માં જોડાય છે, એટલે ઘણા મોટા વૃક્ષ (હજારો વ્યક્તિ) માટે પણ ચાલે. */
-let _pdfUrl=null;
+let _pdfUrl=null,BMODE="1";
+document.addEventListener("change",e=>{if(!e.target.matches("select.bm"))return;BMODE=e.target.value;$$("select.bm").forEach(x=>x.value=BMODE);if(SF&&!$("#fSel").hidden)fAdvise()});
 function setJfifDpi(b,dpi){const hi=(dpi>>8)&255,lo=dpi&255;
 if(b[2]===0xFF&&b[3]===0xE0&&b[6]===0x4A&&b[7]===0x46){b[13]=1;b[14]=hi;b[15]=lo;b[16]=hi;b[17]=lo;return b}
 const seg=[0xFF,0xE0,0,16,0x4A,0x46,0x49,0x46,0,1,1,1,hi,lo,hi,lo,0,0],o=new Uint8Array(b.length+seg.length);o.set(b.subarray(0,2),0);o.set(seg,2);o.set(b.subarray(2),2+seg.length);return o}
@@ -242,6 +243,9 @@ m.innerHTML=label+" તૈયાર ("+(blob.size/1048576).toFixed(1)+" MB"+(ext
 function amboTitle(n){const w=String(n).split("(")[0].trim().split(/\s+/)[0]||String(n);return w.endsWith("બાપા")?w+"નો આંબો":w+"બાપાનો આંબો"}
 async function amboPDF(R0,O){
 const qt=!!(O&&O.measure),m=$(O&&O.m||"#pdfM")||document.createElement("div"),btns=$$(O&&O.b||"#pdfB"),setB=v=>{if(!qt)btns.forEach(b=>b.disabled=v)},KD0=O&&O.kids?O.kids:(i=>P[i].k),yl=()=>new Promise(r=>setTimeout(r,0));
+const strict=BMODE==="1";
+if(!strict&&!(O&&O._v)){let best=null;for(const v of[{amp:.5},{amp:.5,lanes:true},{amp:0},{amp:.35,mode:"R",scale:1.25}]){const r=await amboPDF(R0,Object.assign({},O,v,{_v:1,measure:true}));if(r&&(!best||r.bad<best.bad))best={v,bad:r.bad};if((best&&!best.bad)||(r&&r.np>=600))break}
+return amboPDF(R0,Object.assign({},O,best?best.v:{},{_v:1}))}
 setB(true);if(!qt)m.textContent="ગોઠવણી થઈ રહી છે…";
 try{
 await yl();
@@ -259,12 +263,12 @@ const twR=(s,z)=>{mc.font="200px "+FF;return mc.measureText(s).width/200*z};
 const gen=new Map([[R0,1]]),rings=[null,[]],pre=[],stk=[R0];
 while(stk.length){const x=stk.pop(),g=gen.get(x);pre.push(x);(rings[g]=rings[g]||[]).push(x);const k=KD(x);for(let j=k.length-1;j>=0;j--){if(gen.has(k[j]))continue;gen.set(k[j],g+1);stk.push(k[j])}}
 const NG=rings.length-1,NP=pre.length;
-if(!(O&&O.mode)&&NP<=60){let L=0;for(const x of pre)if(!KD(x).length)L++;if(L<=3*NG+6){MODE="A";SCL=1.6}}
+if(!strict&&!(O&&O.mode)&&NP<=60){let L=0;for(const x of pre)if(!KD(x).length)L++;if(L<=3*NG+6){MODE="A";SCL=1.6}}
 F=36*SCL;
 /* ---- નામના ખાના ---- */
 const MAXLINE=NP>=200?1e9:4.6*F,LH=1.3*F,FS2=.62*F;
 const wrap=name=>{if(twB(name,F)<=MAXLINE)return[name];const ws=name.split(" "),ls=[];let cur="";for(const w of ws){const t=(cur+" "+w).trim();if(cur&&twB(t,F)>MAXLINE){ls.push(cur);cur=w}else cur=t}if(cur)ls.push(cur);return ls};
-const fnm=i=>(!(O&&O.father)&&NP<1500)?null:P[i].f>=0?"પિતા: "+P[P[i].f].n.split("(")[0].trim():null;
+const fnm=i=>strict?null:P[i].f>=0?"પિતા: "+P[P[i].f].n.split("(")[0].trim():null;
 const box=new Array(P.length),tang=new Float64Array(P.length),ringW=[];
 for(const i of pre){const ls=wrap(P[i].n),fl=fnm(i);let b0=0;for(const l of ls)b0=Math.max(b0,twB(l,F));if(fl)b0=Math.max(b0,twR(fl,FS2));
 const bw=b0+2.2*F,bh=ls.length*LH+(fl?FS2*1.35:0)+.65*F;box[i]=[ls,bw,bh,fl];tang[i]=bh+.24*F;const g=gen.get(i);ringW[g]=Math.max(ringW[g]||0,bw)}
@@ -282,7 +286,18 @@ let lo=LO+tang[o[0]]/2/re,hi=HI-gaps[n-1]-tang[o[n-1]]/2/re;if(hi<lo)lo=hi=(lo+h
 return fit.map((v,k)=>Math.min(Math.max(v,lo),hi)+gaps[k])};
 const al=new Float64Array(P.length),NL=new Array(NG+2).fill(1);
 const setRing=(g,des)=>{const o=rings[g],v=resolve(o,des,g);o.forEach((i,j)=>al[i]=v[j])};
-if(MODE==="A"){}else if(NP<1500){const wid=new Float64Array(P.length),S=new Float64Array(P.length),flg=new Uint8Array(P.length),CAP=AVAIL*UTIL,LWf=1.08;
+if(strict){
+/* સ્પષ્ટ ગોઠવણ: દરેક શાખાને પોતાનો અલગ ખૂણો, ક્રમ જળવાય એટલે ડાળીઓ ક્રોસ ન થાય */
+const CAP=AVAIL*.97,wid=new Float64Array(P.length),S=new Float64Array(P.length),half=g=>(rw(g-1)+rw(g))/2+2*F;
+for(let g=2;g<=NG;g++)r[g]=r[g-1]+half(g);
+const need=()=>{for(let j=pre.length-1;j>=0;j--){const x=pre[j];let sm=0;for(const c of KD(x))sm+=wid[c];wid[x]=Math.max(x===R0?0:tang[x]*1.2/r[gen.get(x)],sm)}return wid[R0]};
+const fit=()=>{for(let it=0;it<300;it++){const t=need();if(t<=CAP)break;const k=Math.min(1.25,t/CAP*1.01);for(let g=2;g<=NG;g++)r[g]=Math.max(r[g]*k,r[g-1]+half(g))}};
+const spread=()=>{S[R0]=Math.min(CAP,need()*1.6);al[R0]=0;for(const x of pre){const k=KD(x);if(!k.length)continue;let sm=0;for(const c of k)sm+=wid[c];let a=al[x]-S[x]/2;for(const c of k){S[c]=S[x]*wid[c]/sm;al[c]=a+S[c]/2;a+=S[c]}}};
+fit();spread();
+const dm=new Float64Array(NG+2);for(const x of pre)for(const c of KD(x)){const g=gen.get(c);dm[g]=Math.max(dm[g],Math.abs(al[c]-al[x]))}
+let add0=0;for(let g=3;g<=NG;g++){const old=r[g]+add0,want=r[g-1]+half(g)+Math.min(.3*dm[g]*r[g-1],60*F);r[g]=Math.max(old,want);add0=r[g]-(old-add0)}
+spread()}
+else if(MODE==="A"){}else if(NP<1500){const wid=new Float64Array(P.length),S=new Float64Array(P.length),flg=new Uint8Array(P.length),CAP=AVAIL*UTIL,LWf=1.08;
 const spf=new Float64Array(P.length).fill(1);for(const x of pre){const k=KD(x);if(k.length>=3)for(const c of k)spf[c]=NP>=200?1.0:1.5}
 const EE=g=>g===1?rw(1)/2:rw(g)/2+(NL[g]-1)*rw(g)*LWf/2;
 const need=()=>{for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x),g=gen.get(x);let sm=0;for(const c of k)sm+=wid[c];const ow=g>=2?tang[x]*spf[x]/(r[g]*NL[g]):0;flg[x]=ow>=sm?1:0;wid[x]=Math.max(ow,sm)}return wid[R0]};
@@ -381,8 +396,9 @@ c.beginPath();c.ellipse(cx,groundY-6,hb,95,0,PI,0,true);c.closePath();c.fillStyl
 c.beginPath();c.ellipse(cx,groundY-6,hb,95,0,PI,0,true);c.strokeStyle="#3D2610";c.lineWidth=5;c.stroke();
 c.strokeStyle="rgba(61,38,16,.4)";c.lineWidth=5;for(const fr of[-.7,-.35,0,.35,.7]){c.beginPath();c.moveTo(cx+fr*hb,groundY-60);c.quadraticCurveTo(cx+fr*hb*1.02,groundY+20,cx+fr*hb*.97,groundY+60*(1-fr*fr)+10);c.stroke()}})}
 /* ડાળીઓ (બધી કથ્થાઈ) */
-const Wg=g=>F*(.16+.78*Math.pow((NG-g)/(NG-1),1.25));const HB=[],EDG=[],R3M=new Map();for(const p of pre){const k=KD(p);if(!k.length)continue;let m=1e18;for(const c of k)m=Math.min(m,RAD[c]-box[c][1]/2+.55*F);R3M.set(p,m)}
-for(const p of pre){if(!KD(p).length)continue;const q=MODE==="A"?[X[p],Y[p]-box[p][2]*.38]:Pt(RAD[p]+box[p][1]/2-.45*F,al[p]),rd=Wg(gen.get(p))/2*1.06;
+const Wg=g=>F*(.16+.78*Math.pow((NG-g)/Math.max(1,NG-1),1.25));
+const nb=new Float64Array(P.length).fill(1);if(strict)for(let g=2;g<=NG;g++){const o=rings[g].slice().sort((a,b)=>al[a]-al[b]);o.forEach((i,j)=>{nb[i]=Math.min(1,j?al[i]-al[o[j-1]]:1,j<o.length-1?al[o[j+1]]-al[i]:1)})}const HB=[],EDG=[],R3M=new Map();for(const p of pre){const k=KD(p);if(!k.length)continue;let m=1e18;for(const c of k)m=Math.min(m,RAD[c]-box[c][1]/2+.55*F);R3M.set(p,m)}
+for(const p of pre){if(!KD(p).length)continue;const q=MODE==="A"?[X[p],Y[p]-box[p][2]*.38]:Pt(RAD[p]+box[p][1]/2-.45*F,al[p]),rd=strict&&p!==R0?Math.min(Wg(gen.get(p))/2,Math.max(3,.3*RAD[p]*nb[p])):Wg(gen.get(p))/2*1.06;
 add(q[0]-rd-4,q[1]-rd-4,q[0]+rd+4,q[1]+rd+4,c=>{c.beginPath();c.arc(q[0],q[1],rd,0,2*PI);c.fillStyle="#7B4F27";c.fill();c.strokeStyle="#4E3014";c.lineWidth=2.4;c.stroke()})}
 for(const p of pre)for(const ch of KD(p)){
 const rg=mul(p*7919+ch*104729+1),U=(a,b)=>a+(b-a)*rg(),hi=!!(O&&O.hlEdges&&O.hlEdges.has(p+">"+ch));
@@ -390,8 +406,13 @@ const r0=RAD[p]+box[p][1]/2-.45*F,r3=RAD[ch]-box[ch][1]/2+.55*F,AA=MODE==="A";
 const p0=AA?[X[p],Y[p]-box[p][2]*.38]:Pt(r0,al[p]),p3=AA?[X[ch],Y[ch]+box[ch][2]*.38]:Pt(r3,al[ch]);let p1=AA?[p0[0],p0[1]+(p3[1]-p0[1])*.45]:Pt(r0+(R3M.get(p)-r0)*.45,al[p]),p2=AA?[p3[0],p0[1]+(p3[1]-p0[1])*.55]:Pt(r0+(R3M.get(p)-r0)*.8,al[ch]);
 const dist=Math.hypot(p3[0]-p0[0],p3[1]-p0[1]),cdx=p3[0]-p0[0],cdy=p3[1]-p0[1],cn=Math.hypot(cdx,cdy)||1,cnx=-cdy/cn,cny=cdx/cn;
 const o1=0,o2=0;p1=[p1[0]+cnx*o1,p1[1]+cny*o1];p2=[p2[0]+cnx*o2,p2[1]+cny*o2];
-const ph1=U(0,6.28),ph2=U(0,6.28),amp=0,ws=Wg(gen.get(p))*(hi?1.6:1)+(hi?8:0),we=Wg(gen.get(ch))*(hi?1.6:1)+(hi?8:0),Lq=[],Rq=[],Hq=[];let mw2=0;const CL=[];
-for(let k=0;k<=36;k++){const t=k/36,a=bz(p0,p1,p2,p3,t),n=Math.hypot(a[2],a[3])||1,nx=-a[3]/n,ny=a[2]/n,lat=amp*Math.sin(PI*t)*(Math.sin(t*7+ph1)+.25*Math.sin(t*15+ph2));
+const ph1=U(0,6.28),ph2=U(0,6.28),amp=strict?0:((O&&O.amp)||0)*F*(rg()<.5?-1:1),Lq=[],Rq=[],Hq=[];let mw2=0;const CL=[];
+let ws=Wg(gen.get(p))*(hi?1.6:1)+(hi?8:0),we=Wg(gen.get(ch))*(hi?1.6:1)+(hi?8:0),curve=t=>bz(p0,p1,p2,p3,t),N=36;
+if(strict){const a0=al[p],a1=al[ch],rs=r0,re=r3,g=gen.get(p),q0=Math.max(rs,g>1?r[g]+rw(g)/2:rw(1)/2),q1=Math.max(q0+1,Math.min(re,r[g+1]-rw(g+1)/2));
+const pt=t=>{const rd=rs+(re-rs)*t,u=Math.max(0,Math.min(1,(rd-q0)/(q1-q0)));return Pt(rd,a0+(a1-a0)*u*u*(3-2*u))};
+curve=t=>{const a=pt(t),b=pt(Math.max(0,t-.004)),c=pt(Math.min(1,t+.004));return[a[0],a[1],c[0]-b[0],c[1]-b[1]]};N=90;
+const sl=q1*1.5*Math.abs(a1-a0)/(q1-q0),cap=Math.max(3,.3*q0*Math.min(nb[p],nb[ch])/Math.sqrt(1+sl*sl));ws=Math.min(ws,cap);we=Math.min(we,cap)}
+for(let k=0;k<=N;k++){const t=k/N,a=curve(t),n=Math.hypot(a[2],a[3])||1,nx=-a[3]/n,ny=a[2]/n,lat=amp*Math.sin(PI*t)*(Math.sin(t*7+ph1)+.25*Math.sin(t*15+ph2));
 const x=a[0]+nx*lat,y=a[1]+ny*lat,ts=t*t*(3-2*t),w=(ws+(we-ws)*ts)/2*(1+.07*Math.sin(t*15+ph1));mw2=Math.max(mw2,w);
 CL.push([x,y]);Lq.push([x+nx*w,y+ny*w]);Rq.push([x-nx*w,y-ny*w]);Hq.push([x+nx*w*.38,y+ny*w*.38])}
 EDG.push({p,ch,pl:CL});const pts=Lq.concat(Rq.reverse()),b=bb(pts,8),hs=Hq.slice(3,-3),hw=Math.max(1.6,(ws+we)/2*.16);
@@ -423,17 +444,16 @@ if(NP<1500){const o3=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
 const segX=(a,b,c,d)=>o3(a,b,c)*o3(a,b,d)<0&&o3(c,d,a)*o3(c,d,b)<0;
 for(const e of EDG){let a=1e18,b=1e18,c2=-1e18,d2=-1e18;for(const q of e.pl){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c2=Math.max(c2,q[0]);d2=Math.max(d2,q[1])}e.bb=[a,b,c2,d2]}
 for(let i=0;i<EDG.length;i++)for(let j=i+1;j<EDG.length;j++){const e=EDG[i],f=EDG[j];if(e.bb[2]<f.bb[0]||f.bb[2]<e.bb[0]||e.bb[3]<f.bb[1]||f.bb[3]<e.bb[1])continue;
-const sh=e.p===f.p||e.ch===f.p||f.ch===e.p||e.ch===f.ch,s=sh?4:0,en=sh?32:36;let hit=false;
-for(let u=s;u<en&&!hit;u++)for(let v=s;v<en;v++)if(segX(e.pl[u],e.pl[u+1],f.pl[v],f.pl[v+1])){hit=true;break}
+const sh=e.p===f.p||e.ch===f.p||f.ch===e.p||e.ch===f.ch,Le=e.pl.length-1,Lf=f.pl.length-1,s=sh?Math.ceil(Math.min(Le,Lf)/9):0;let hit=false;
+for(let u=s;u<(sh?Le-4:Le)&&!hit;u++)for(let v=s;v<(sh?Lf-4:Lf);v++)if(segX(e.pl[u],e.pl[u+1],f.pl[v],f.pl[v+1])){hit=true;break}
 if(hit)CHK++}
 const rects=pre.map(i=>{const rt=ROT[i]*PI/180;return{i,c:[X[i],Y[i]],hw:box[i][1]/2*.92,hh:box[i][2]/2*.92,ca:Math.cos(rt),sa:Math.sin(rt),R:Math.hypot(box[i][1],box[i][2])/2}});
 const corners=r=>[[-r.hw,-r.hh],[r.hw,-r.hh],[r.hw,r.hh],[-r.hw,r.hh]].map(([x,y])=>[r.c[0]+x*r.ca-y*r.sa,r.c[1]+x*r.sa+y*r.ca]);
 const sat=(A,B)=>{const ca=corners(A),cb=corners(B);for(const R of[A,B])for(const ax of[[R.ca,R.sa],[-R.sa,R.ca]]){const pa=ca.map(q=>q[0]*ax[0]+q[1]*ax[1]),pb=cb.map(q=>q[0]*ax[0]+q[1]*ax[1]);if(Math.max(...pa)<Math.min(...pb)||Math.max(...pb)<Math.min(...pa))return false}return true};
 for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){const A=rects[i],B=rects[j];if(Math.hypot(A.c[0]-B.c[0],A.c[1]-B.c[1])>A.R+B.R)continue;if(sat(A,B))CHK++}
 const inR=(q,r)=>{const x=q[0]-r.c[0],y=q[1]-r.c[1],u=x*r.ca+y*r.sa,v=-x*r.sa+y*r.ca;return Math.abs(u)<r.hw*.8&&Math.abs(v)<r.hh*.8};
-for(const e of EDG)for(const r of rects){if(r.i===e.p||r.i===e.ch)continue;if(r.c[0]<e.bb[0]-r.R||r.c[0]>e.bb[2]+r.R||r.c[1]<e.bb[1]-r.R||r.c[1]>e.bb[3]+r.R)continue;for(let t=3;t<=33;t++)if(inR(e.pl[t],r)){CHK++;break}}}
-if(NP<1500&&CHK>0&&!(O&&O.father))return amboPDF(R0,Object.assign({},O,{father:true}));
-if(qt)return{nW:Wc,nH:Hc,F,np:NP,bad:CHK,father:!!(O&&O.father)||NP>=1500};
+for(const e of EDG)for(const r of rects){if(r.i===e.p||r.i===e.ch)continue;if(r.c[0]<e.bb[0]-r.R||r.c[0]>e.bb[2]+r.R||r.c[1]<e.bb[1]-r.R||r.c[1]>e.bb[3]+r.R)continue;for(let t=3;t<=e.pl.length-4;t++)if(inR(e.pl[t],r)){CHK++;break}}}
+if(qt)return{nW:Wc,nH:Hc,F,np:NP,bad:CHK,father:!strict};
 if(O&&O.fmt==="jpg"){let cvj=null,pwj=0,phj=0;
 for(const A of[25e6,16e6,9e6,4e6]){const kk=Math.min(k0,Math.sqrt(A/(FW*FH))),w=Math.max(1,Math.round(FW*kk)),hh=Math.max(1,Math.round(FH*kk)),c0=document.createElement("canvas");c0.width=w;c0.height=hh;const g0=c0.getContext("2d");if(!g0)continue;g0.fillStyle="#ff0000";g0.fillRect(0,0,1,1);let ok=false;try{ok=g0.getImageData(0,0,1,1).data[0]===255}catch(e){}if(ok){cvj=c0;pwj=w;phj=hh;break}}
 if(!cvj)throw new Error("JPEG માટે મેમરી પૂરતી નથી");
