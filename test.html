@@ -407,12 +407,12 @@ const p0=AA?[X[p],Y[p]-box[p][2]*.38]:Pt(r0,al[p]),p3=AA?[X[ch],Y[ch]+box[ch][2]
 const dist=Math.hypot(p3[0]-p0[0],p3[1]-p0[1]),cdx=p3[0]-p0[0],cdy=p3[1]-p0[1],cn=Math.hypot(cdx,cdy)||1,cnx=-cdy/cn,cny=cdx/cn;
 const o1=0,o2=0;p1=[p1[0]+cnx*o1,p1[1]+cny*o1];p2=[p2[0]+cnx*o2,p2[1]+cny*o2];
 const ph1=U(0,6.28),ph2=U(0,6.28),amp=strict?0:((O&&O.amp)||0)*F*(rg()<.5?-1:1),Lq=[],Rq=[],Hq=[];let mw2=0;const CL=[];
-let ws=Wg(gen.get(p))*(hi?1.6:1)+(hi?8:0),we=Wg(gen.get(ch))*(hi?1.6:1)+(hi?8:0),curve=t=>bz(p0,p1,p2,p3,t),N=36;
+let ws=Wg(gen.get(p))*(hi?1.6:1)+(hi?8:0),we=Wg(gen.get(ch))*(hi?1.6:1)+(hi?8:0),curve=t=>bz(p0,p1,p2,p3,t),N=36,q=null;
 if(strict){const a0=al[p],a1=al[ch],rs=r0,re=r3,g=gen.get(p),q0=Math.max(rs,g>1?r[g]+rw(g)/2:rw(1)/2),q1=Math.max(q0+1,Math.min(re,r[g+1]-rw(g+1)/2));
 const pt=t=>{const rd=rs+(re-rs)*t,u=Math.max(0,Math.min(1,(rd-q0)/(q1-q0)));return Pt(rd,a0+(a1-a0)*u*u*(3-2*u))};
-curve=t=>{const a=pt(t),b=pt(Math.max(0,t-.004)),c=pt(Math.min(1,t+.004));return[a[0],a[1],c[0]-b[0],c[1]-b[1]]};N=90;
+q=[q0,q1];curve=t=>{const a=pt(t),b=pt(Math.max(0,t-.004)),c=pt(Math.min(1,t+.004));return[a[0],a[1],c[0]-b[0],c[1]-b[1]]};N=140;
 const sl=q1*1.5*Math.abs(a1-a0)/(q1-q0),cap=Math.max(3,.3*q0*Math.min(nb[p],nb[ch])/Math.sqrt(1+sl*sl));ws=Math.min(ws,cap);we=Math.min(we,cap)}
-for(let k=0;k<=N;k++){const t=k/N,a=curve(t),n=Math.hypot(a[2],a[3])||1,nx=-a[3]/n,ny=a[2]/n,lat=amp*Math.sin(PI*t)*(Math.sin(t*7+ph1)+.25*Math.sin(t*15+ph2));
+for(let k=0;k<=N;k++){let t=k/N;if(strict){const rd=k===0?r0:k===N?r3:q[0]+(q[1]-q[0])*(k-1)/(N-2);t=(rd-r0)/(r3-r0)}const a=curve(t),n=Math.hypot(a[2],a[3])||1,nx=-a[3]/n,ny=a[2]/n,lat=amp*Math.sin(PI*t)*(Math.sin(t*7+ph1)+.25*Math.sin(t*15+ph2));
 const x=a[0]+nx*lat,y=a[1]+ny*lat,ts=t*t*(3-2*t),w=(ws+(we-ws)*ts)/2*(1+.07*Math.sin(t*15+ph1));mw2=Math.max(mw2,w);
 CL.push([x,y]);Lq.push([x+nx*w,y+ny*w]);Rq.push([x-nx*w,y-ny*w]);Hq.push([x+nx*w*.38,y+ny*w*.38])}
 EDG.push({p,ch,pl:CL});const pts=Lq.concat(Rq.reverse()),b=bb(pts,8),hs=Hq.slice(3,-3),hw=Math.max(1.6,(ws+we)/2*.16);
@@ -441,7 +441,7 @@ c.textAlign="center";c.textBaseline="middle";c.fillStyle="#3a2a14";let y=py+PAD;
 for(const[t,z,h,g,bd]of[[TITLE,S1,H1,GAP,1],[T2,S2,H2,GAP2,1],[CREDIT,S3,H3,0,0]]){c.font=(bd?"bold ":"")+z+"px "+FF;c.fillStyle=bd?"#3a2a14":"#6b4a25";c.fillText(t,cx,y+h/2);y+=h+g}});
 let CHK=0;
 if(NP<1500){const o3=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
-const segX=(a,b,c,d)=>o3(a,b,c)*o3(a,b,d)<0&&o3(c,d,a)*o3(c,d,b)<0;
+const segX=(a,b,c,d)=>o3(a,b,c)*o3(a,b,d)<-1e-6&&o3(c,d,a)*o3(c,d,b)<-1e-6;
 for(const e of EDG){let a=1e18,b=1e18,c2=-1e18,d2=-1e18;for(const q of e.pl){a=Math.min(a,q[0]);b=Math.min(b,q[1]);c2=Math.max(c2,q[0]);d2=Math.max(d2,q[1])}e.bb=[a,b,c2,d2]}
 for(let i=0;i<EDG.length;i++)for(let j=i+1;j<EDG.length;j++){const e=EDG[i],f=EDG[j];if(e.bb[2]<f.bb[0]||f.bb[2]<e.bb[0]||e.bb[3]<f.bb[1]||f.bb[3]<e.bb[1])continue;
 const sh=e.p===f.p||e.ch===f.p||f.ch===e.p||e.ch===f.ch,Le=e.pl.length-1,Lf=f.pl.length-1,s=sh?Math.ceil(Math.min(Le,Lf)/9):0;let hit=false;
