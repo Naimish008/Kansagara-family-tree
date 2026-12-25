@@ -46,7 +46,7 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 </head>
 <body>
 <header><h1>🌳 કણસાગરા પરિવાર વંશ વૃક્ષ</h1>
-<nav><button data-t="search">શોધ</button><button data-t="tree">વૃક્ષ</button><button data-t="gen">પેઢી</button><button data-t="rel">સંબંધ</button><button data-t="cust">કસ્ટમ આંબો</button><button data-t="frame">ફોટો ફ્રેમ</button><button data-t="miss">ખૂટતું</button></nav></header>
+<nav><button data-t="search">શોધ</button><button data-t="tree">વૃક્ષ</button><button data-t="gen">પેઢી</button><button data-t="rel">સંબંધ</button><button data-t="frame">ફોટો ફ્રેમ</button></nav></header>
 <main>
 <div id="status" class="card" style="text-align:center">ડેટા લોડ થઈ રહ્યો છે…</div>
 <section id="person" class="card dyn" hidden></section>
@@ -62,16 +62,8 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 <div class="pick"><input type="text" id="ra" placeholder="પહેલી વ્યક્તિ (ગુજરાતીમાં લખો)"><div class="dd dyn" id="da" hidden></div></div><div style="height:8px"></div>
 <div class="pick"><input type="text" id="rb" placeholder="બીજી વ્યક્તિ (ગુજરાતીમાં લખો)"><div class="dd dyn" id="db" hidden></div></div>
 <div id="relOut" class="dyn"></div></section>
-<section id="t-cust" hidden>
-<div class="card"><b>કસ્ટમ આંબો બનાવો</b><p class="mut" style="margin:6px 0 0">નીચે તમારું નામ શોધો. તમારા બધા પૂર્વજો (મૂળથી પિતા સુધી) દેખાશે, દરેકની બાજુમાં તેમના કુલ વંશજ. પૂર્વજના નામ પર ટેપ કરતાં તેમના બધા દીકરા ખૂલશે, દરેકની બાજુમાં તેના કુલ વંશજ. દીકરા માટે પસંદ કરો: <b>વંશ સાથે</b> = તે અને તેના બધા વંશજો, <b>ફક્ત આ વ્યક્તિ</b> = તે જ, <b>બાદ</b> = તે અને તેનો વંશ નહીં. તમારી શાખા આપોઆપ આવશે. "અહીંથી શરૂ" થી નક્કી કરો કે ઉપર કયા પૂર્વજ સુધીનો આંબો જોઈએ.</p></div>
-<div class="pick"><input type="text" id="cq" placeholder="તમારું (કે વ્યક્તિનું) નામ ગુજરાતીમાં લખો"><div class="dd dyn" id="cd" hidden></div></div>
-<div id="cSel" hidden>
-<div class="card"><div id="cHead" class="dyn"></div><div id="cCnt" style="margin-top:8px;font-weight:600"></div><div id="cInfo" class="mut dyn" style="font-size:13px"></div>
-<div style="margin:6px 0"><label>ડાળીઓ: <select class="bm" style="max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px"><option value="1">૧) સ્પષ્ટ (ક્રોસ/સ્પર્શ વગર)</option><option value="2">૨) કુદરતી વળાંક (પિતાના નામ સાથે)</option></select></label></div><button class="btn" id="cB" type="button" style="margin-top:8px">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="cBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="cM" style="font-size:13px"></div></div>
-<p class="mut" style="margin:8px 2px">પૂર્વજો (મૂળથી પિતા સુધી):</p>
-<div id="cAnc" class="dyn"></div></div></section>
 <section id="t-frame" hidden>
-<div class="card"><b>ફોટો ફ્રેમ માટે આંબો</b><p class="mut" style="margin:6px 0 0">નામ શોધો અને પૂર્વજો/દીકરા કસ્ટમ ટેબની જેમ પસંદ કરો. તમે જેટલા લોકો પસંદ કરશો તે મુજબ નીચે Print Advice માં ફ્રેમની અંદાજિત સાઇઝ દેખાશે, અને એ જ માપના કાગળમાં PDF કે JPEG ડાઉનલોડ થશે.</p></div>
+<div class="card"><b>ફોટો ફ્રેમ માટે આંબો</b><p class="mut" style="margin:6px 0 0">નામ શોધો અને પૂર્વજો/દીકરા પસંદ કરો. તમે જેટલા લોકો પસંદ કરશો તે મુજબ નીચે Print Advice માં ફ્રેમની અંદાજિત સાઇઝ દેખાશે, અને એ જ માપના કાગળમાં PDF કે JPEG ડાઉનલોડ થશે.</p></div>
 <div class="pick"><input type="text" id="fq" placeholder="તમારું (કે વ્યક્તિનું) નામ ગુજરાતીમાં લખો"><div class="dd dyn" id="fd" hidden></div></div>
 <div id="fSel" hidden>
 <div class="card"><div id="fHead" class="dyn"></div><div id="fCnt" style="margin-top:8px;font-weight:600"></div><div id="fInfo" class="mut dyn" style="font-size:13px"></div></div>
@@ -80,12 +72,6 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 <div class="mut" style="font-size:12px;margin-top:6px">JPEG ફોનની મેમરી પ્રમાણે મહત્તમ લગભગ ૨૫ મેગાપિક્સેલની બને છે. સ્ટુડિયોને PDF (વધુ વિગત) આપવી વધુ સારી.</div></div>
 <p class="mut" style="margin:8px 2px">પૂર્વજો (મૂળથી પિતા સુધી):</p>
 <div id="fAnc" class="dyn"></div></div></section>
-<section id="t-miss" hidden>
-<div class="card"><b>ખૂટતી માહિતી શોધો</b><p class="mut" style="margin:6px 0 0">અહીં એવા લોકોની યાદી છે જેમના સંતાન આંબામાં નોંધાયાં નથી. બધાને સંતાન ખૂટે છે એવું નથી: કેટલાક નાની ઉંમરના કે નિઃસંતાન હોઈ શકે. પેઢી કે વડીલની શાખા પસંદ કરો, તમારા જાણીતા નામ પર ટેપ કરો અને "✏️ સુધારો સૂચવો" થી સંતાનનાં નામ મોકલો. સંદેશ ચંદ્રકાંતભાઈ રતિલાલ કણસાગરાને જશે.</p></div>
-<select id="mg" style="width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit"></select>
-<div class="pick" style="margin-top:8px"><input type="text" id="mb" placeholder="વડીલની શાખા પસંદ કરો (ગુજરાતીમાં નામ લખો)"><div class="dd dyn" id="mbd" hidden></div></div>
-<div id="mSel" class="dyn" style="margin-top:6px"></div>
-<p id="mCnt" class="mut dyn"></p><div id="mList" class="dyn"></div><div id="mMore" class="dyn"></div></section>
 
 </main>
 <footer style="text-align:center;padding:6px 14px 28px;font-size:13px;color:var(--mut)">સંકલન : કણસાગરા પરિવાર દેવભૂવન સમિતિ<br>Designed by Naimish Chandrakant Kansagara<br><span id="gdate"></span></footer>
@@ -153,7 +139,7 @@ ${x.w.length?`<p><b>જીવનસાથી:</b> ${L(x.w)}</p>`:""}
 <p><b>કુલ વંશજ:</b> ${N(x.d-1)}</p>
 
 <p><b>વંશાવળી (મૂળથી):</b><br>${a.map((k,j)=>`<span class="chip">${j+1}. ${link(k)}</span>`).join("")}</p>
-<div style="margin:10px 0"><div style="margin:6px 0"><label>ડાળીઓ: <select class="bm" style="max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px"><option value="1">૧) સ્પષ્ટ (ક્રોસ/સ્પર્શ વગર)</option><option value="2">૨) કુદરતી વળાંક (પિતાના નામ સાથે)</option></select></label></div><button class="btn" id="pdfB" type="button">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="pdfBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="pdfM" style="font-size:13px"></div><div class="mut" style="font-size:13px;margin-top:6px">ચોક્કસ દીકરા કે વંશ પસંદ કરીને કસ્ટમ આંબો બનાવવો હોય તો <a id="toCust" style="color:var(--acc);text-decoration:underline;cursor:pointer">કસ્ટમ આંબો ટેબ</a> પર જાઓ. ફ્રેમમાં છાપવો હોય તો <a id="toFrame" style="color:var(--acc);text-decoration:underline;cursor:pointer">ફોટો ફ્રેમ ટેબ</a> પર.</div></div>
+<div style="margin:10px 0"><div style="margin:6px 0"><label>ડાળીઓ: <select class="bm" style="max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px"><option value="1">૧) સ્પષ્ટ (ક્રોસ/સ્પર્શ વગર)</option><option value="2">૨) કુદરતી વળાંક (પિતાના નામ સાથે)</option></select></label></div><button class="btn" id="pdfB" type="button">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="pdfBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="pdfM" style="font-size:13px"></div><div class="mut" style="font-size:13px;margin-top:6px">ચોક્કસ દીકરા કે વંશ પસંદ કરવા હોય, અથવા ફ્રેમમાં છાપવો હોય, તો <a id="toFrame" style="color:var(--acc);text-decoration:underline;cursor:pointer">ફોટો ફ્રેમ ટેબ</a> પર જાઓ.</div></div>
 <div style="border-top:1px solid var(--bd);margin-top:10px;padding-top:10px"><b>વિગતમાં સુધારો કે ઉમેરો સૂચવો</b>
 <input type="text" id="v_me" placeholder="તમારું નામ" style="margin:8px 0">
 <a class="btn alt" id="sgTog" style="display:inline-block;cursor:pointer">✏️ સુધારો સૂચવો</a>
@@ -168,7 +154,7 @@ ${x.w.length?`<p><b>જીવનસાથી:</b> ${L(x.w)}</p>`:""}
 <label style="display:block;padding:6px 0"><input type="checkbox" id="k_o"> બીજી ભૂલ કે માહિતી</label>
 <div id="k_o_f" hidden><input type="text" id="v_o" placeholder="શું સુધારવું છે?"></div>
 <a class="btn" id="sgW" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none;margin-top:8px">WhatsApp પર મોકલો</a><div class="mut" id="sgH" style="font-size:13px"></div></div></div>`;
-$$("select.bm").forEach(x=>x.value=BMODE);$("#pc").onclick=()=>{el.hidden=true};$("#pdfB").onclick=()=>amboPDF(i,{b:"#pdfB,#pdfBj"});$("#pdfBj").onclick=()=>amboPDF(i,{b:"#pdfB,#pdfBj",fmt:"jpg"});$("#toCust").onclick=()=>{el.hidden=true;tab("cust");custPick(i);scrollTo(0,0)};$("#toFrame").onclick=()=>{el.hidden=true;tab("frame");SF.pick(i);scrollTo(0,0)};sugInit(i);scrollTo(0,0)}
+$$("select.bm").forEach(x=>x.value=BMODE);$("#pc").onclick=()=>{el.hidden=true};$("#pdfB").onclick=()=>amboPDF(i,{b:"#pdfB,#pdfBj"});$("#pdfBj").onclick=()=>amboPDF(i,{b:"#pdfB,#pdfBj",fmt:"jpg"});$("#toFrame").onclick=()=>{el.hidden=true;tab("frame");SF.pick(i);scrollTo(0,0)};sugInit(i);scrollTo(0,0)}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-p]");if(a){person(+a.dataset.p)}});
 /* search */
 const NM=[[/[\u200b-\u200d\u0abc]/g,""],[/ી/g,"િ"],[/ૂ/g,"ુ"],[/ઈ/g,"ઇ"],[/ઊ/g,"ઉ"],[/[શષ]/g,"સ"],[/ણ/g,"ન"],[/ળ/g,"લ"],[/ૅ/g,"ે"],[/ૉ/g,"ો"],[/[ઁંઃ]/g,""],[/[નમઙઞ]્/g,""],[/્/g,""],[/([\u0a80-\u0aff])\1+/g,"$1"]];
@@ -297,30 +283,23 @@ fit();spread();
 const dm=new Float64Array(NG+2);for(const x of pre)for(const c of KD(x)){const g=gen.get(c);dm[g]=Math.max(dm[g],Math.abs(al[c]-al[x]))}
 let add0=0;for(let g=3;g<=NG;g++){const old=r[g]+add0,want=r[g-1]+half(g)+Math.min(.3*dm[g]*r[g-1],60*F);r[g]=Math.max(old,want);add0=r[g]-(old-add0)}
 spread()}
-else if(MODE==="A"){}else if(NP<1500){const wid=new Float64Array(P.length),S=new Float64Array(P.length),flg=new Uint8Array(P.length),CAP=AVAIL*UTIL,LWf=1.08;
-const spf=new Float64Array(P.length).fill(1);for(const x of pre){const k=KD(x);if(k.length>=3)for(const c of k)spf[c]=NP>=200?1.0:1.5}
-const EE=g=>g===1?rw(1)/2:rw(g)/2+(NL[g]-1)*rw(g)*LWf/2;
-const need=()=>{for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x),g=gen.get(x);let sm=0;for(const c of k)sm+=wid[c];const ow=g>=2?tang[x]*spf[x]/(r[g]*NL[g]):0;flg[x]=ow>=sm?1:0;wid[x]=Math.max(ow,sm)}return wid[R0]};
-const crit=()=>{const C=new Float64Array(NG+2),st=[R0];while(st.length){const x=st.pop();if(x!==R0&&flg[x]){C[gen.get(x)]+=wid[x];continue}for(const c of KD(x))st.push(c)}return C};
-const fix=g0=>{for(let g=g0;g<=NG;g++)r[g]=Math.max(r[g],r[g-1]+EE(g-1)+EE(g)+MINGAP)};
-r[2]=Math.max(r[2],rw(1)/2+EE(2)+MINGAP);for(let g=3;g<=NG;g++)r[g]=r[g-1]+EE(g-1)+EE(g)+MINGAP;
-let tot=need(),it=0;
-while(tot>CAP&&it++<1500){const C=crit();let bg=2;for(let g=3;g<=NG;g++)if(C[g]>C[bg])bg=g;
-const minr=bg===2?rw(1)/2+EE(2)+MINGAP:r[bg-1]+EE(bg-1)+EE(bg)+MINGAP;
-if(O&&O.lanes&&NL[bg]<3&&r[bg]>minr*1.3){NL[bg]++;fix(bg)}
-else{const d=tot-CAP,f=Math.min(1.6,1/(1-Math.min(d/Math.max(C[bg],1e-9),.5)));r[bg]*=Math.max(f,1.02);fix(bg+1)}
-tot=need()}
-if(NG>3){const dl=(r[NG]-r[2])/(NG-2);for(let g=3;g<=NG;g++)r[g]=Math.max(r[g],r[2]+.9*dl*(g-2));fix(3);tot=need()}
-for(let q=0;tot>CAP&&q<80;q++){const s=tot/CAP*1.05;for(let g=2;g<=NG;g++)r[g]*=s;tot=need()}
-S[R0]=Math.min(CAP,tot*1.6);al[R0]=0;
-for(const x of pre){const k=KD(x);if(!k.length)continue;let sm=0;for(const c of k)sm+=wid[c];const f=S[x]/sm;let s=al[x]-S[x]/2;for(const c of k){S[c]=wid[c]*f;al[c]=s+S[c]/2;s+=S[c]}}}
-else if(SMALL){const lc=new Float64Array(P.length),st0=new Float64Array(P.length),a0=new Float64Array(P.length);
-for(let j=pre.length-1;j>=0;j--){const x=pre[j],k=KD(x);let s=0;for(const c of k)s+=lc[c];lc[x]=k.length?s:1}
-st0[R0]=LO;for(const x of pre){const span=lc[x]/lc[R0]*AVAIL;a0[x]=st0[x]+span/2;let xx=st0[x];for(const c of KD(x)){st0[c]=xx;xx+=lc[c]/lc[R0]*AVAIL}}
-for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>a0[i]))}
-else{for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>al[P[i].f]));
-for(let it=0;it<8;it++){for(let g=NG-1;g>=2;g--)setRing(g,rings[g].map(i=>{const k=KD(i);return k.length?k.reduce((a,c)=>a+al[c],0)/k.length:al[i]}));
-for(let g=2;g<=NG;g++)setRing(g,rings[g].map(i=>al[P[i].f]))}}
+else if(MODE==="A"){}else{
+/* વિકલ્પ ૨, સઘન ગોઠવણ: રીંગો નજીક રાખવા ભીડવાળી પેઢીનાં નામ ૧ થી ૫ પેટા-હારમાં; ડાળીઓ ક્રોસ/સ્પર્શ થઈ શકે */
+const LW=1.08,half=(g,n)=>rw(g)/2+(n-1)*rw(g)*LW/2;let edge=rw(1)/2;
+for(let g=2;g<=NG;g++){const sum=tsum(g);let best=null;
+for(let n=1;n<=5;n++){const h=half(g,n),rad=Math.max(edge+h+MINGAP,sum/(n*AVAIL*UTIL)+(n-1)*rw(g)*LW/2,g===2?(SMALL?450:600)*SCL:0);
+if(!best||rad+h<best.rad+best.h-F)best={n,h,rad}}
+NL[g]=best.n;r[g]=best.rad;edge=best.rad+best.h}
+/* દરેક વ્યક્તિનો ઇચ્છિત ખૂણો: શાખાના છેડાની સંખ્યાના પ્રમાણમાં */
+const lc=new Float64Array(P.length),st=new Float64Array(P.length),a0=new Float64Array(P.length);
+for(let j=pre.length-1;j>=0;j--){const x=pre[j];let n=0;for(const c of KD(x))n+=lc[c];lc[x]=n||1}
+st[R0]=LO;for(const x of pre){a0[x]=st[x]+lc[x]/lc[R0]*AVAIL/2;let q=st[x];for(const c of KD(x)){st[c]=q;q+=lc[c]/lc[R0]*AVAIL}}
+/* એક જ રીંગ પર નામ એકબીજા પર ન ચઢે તેવી ગોઠવણ (સૌથી અંદરની હારની ત્રિજ્યા પ્રમાણે) */
+for(let g=2;g<=NG;g++){const o=rings[g],m=o.length,n=NL[g],ri=r[g]-(n-1)*rw(g)*LW/2,gap=[0];
+for(let k=1;k<m;k++)gap[k]=gap[k-1]+(tang[o[k-1]]+tang[o[k]])/2/ri/n;
+const bl=[];for(let k=0;k<m;k++){bl.push([a0[o[k]]-gap[k],1]);while(bl.length>1&&bl[bl.length-2][0]/bl[bl.length-2][1]>bl[bl.length-1][0]/bl[bl.length-1][1]){const q=bl.pop();bl[bl.length-1][0]+=q[0];bl[bl.length-1][1]+=q[1]}}
+const lo=LO+tang[o[0]]/2/ri,hi=Math.max(lo,HI-gap[m-1]-tang[o[m-1]]/2/ri);let k=0;
+for(const c of bl)for(let j=0;j<c[1];j++,k++)al[o[k]]=Math.min(Math.max(c[0]/c[1],lo),hi)+gap[k]}}
 const RAD=new Float64Array(P.length);let RM=box[R0][1]/2;
 for(let g=2;g<=NG;g++)rings[g].forEach((i,q)=>{const off=NL[g]>1?((q%NL[g])-(NL[g]-1)/2)*rw(g)*1.08:0;RAD[i]=r[g]+off;RM=Math.max(RM,RAD[i]+box[i][1]/2)});
 await yl();
@@ -513,25 +492,8 @@ $("#sgTog").onclick=()=>{box.hidden=!box.hidden};
 for(const k of["n","s","p","o"])$("#k_"+k).onchange=()=>{$("#k_"+k+"_f").hidden=!$("#k_"+k).checked;if(k==="n"&&$("#k_n").checked&&!$("#kids").children.length)kid();upd()};
 $("#addKid").onclick=()=>{kid();upd()};
 box.oninput=upd;$("#v_me").oninput=upd;upd()}
-let mRoot=null,MR=[],mShown=0;
-function buildMiss(){const c={};P.forEach(x=>{if(x.g&&!x.k.length)c[x.g]=(c[x.g]||0)+1});
-$("#mg").innerHTML='<option value="0">બધી પેઢી</option>'+Object.keys(c).map(Number).sort((a,b)=>a-b).map(g=>`<option value="${g}">પેઢી ${g} (${N(c[g])})</option>`).join("");
-$("#mg").onchange=missList;
-const inp=$("#mb"),dd=$("#mbd");
-inp.oninput=()=>{const r=find(inp.value,8);dd.hidden=!r.length;dd.innerHTML=r.map(i=>`<div class="row" data-i="${i}">${esc(P[i].n)}<br><small>${sub(i)}</small></div>`).join("")};
-dd.onclick=e=>{const r=e.target.closest("[data-i]");if(!r)return;mRoot=+r.dataset.i;inp.value="";dd.hidden=true;
-$("#mSel").innerHTML=`<span class="chip">શાખા: ${esc(P[mRoot].n)} <a id="mClr" style="cursor:pointer">✕</a></span>`;
-$("#mClr").onclick=()=>{mRoot=null;$("#mSel").innerHTML="";missList()};missList()};
-missList()}
-function missList(){const g=+$("#mg").value,r=[];
-const inB=i=>{if(mRoot===null)return true;for(let k=i;k>=0;k=P[k].f)if(k===mRoot)return true;return false};
-P.forEach((x,i)=>{if(x.g&&!x.k.length&&(!g||x.g===g)&&inB(i))r.push(i)});
-r.sort((a,b)=>P[a].g-P[b].g);MR=r;mShown=0;$("#mList").innerHTML="";
-$("#mCnt").textContent=r.length?`${N(r.length)} વ્યક્તિના સંતાન નોંધાયાં નથી`:"આ પસંદગીમાં કોઈ નથી.";missMore()}
-function missMore(){const n=MR.slice(mShown,mShown+100);mShown+=n.length;$("#mList").insertAdjacentHTML("beforeend",rows(n));
-const left=MR.length-mShown;$("#mMore").innerHTML=left>0?`<button class="btn alt" id="mm">વધુ બતાવો (બાકી ${N(left)})</button>`:"";if(left>0)$("#mm").onclick=missMore}
-/* પસંદગી (નીચેથી ઉપર): કસ્ટમ અને ફોટો ફ્રેમ ટેબ માટે સહિયારું */
-let SC=null,SF=null,fFrame=null,fTimer=null,fSeq=0;
+/* પસંદગી (નીચેથી ઉપર): ફોટો ફ્રેમ ટેબ માટે */
+let SF=null,fFrame=null,fTimer=null,fSeq=0;
 function makeSel(p,onChange){
 let me=null,path=[],top=0,PS=new Set(),open=new Set();const St=new Map(),q=s=>$("#"+p+s);
 const def=i=>{const f=P[i].f;if(f===me)return 0;if(f>=0&&PS.has(f))return 2;return 0};
@@ -578,10 +540,6 @@ return{pick,kids,plan,count}}
 function wireSel(p,S){const inp=$("#"+p+"q"),dd=$("#"+p+"d");
 inp.oninput=()=>{const r=find(inp.value,8);dd.hidden=!r.length;dd.innerHTML=r.map(i=>`<div class="row" data-i="${i}">${esc(P[i].n)} <span class="chip">કુલ વંશજ ${N(Math.max(0,P[i].d-1))}</span><br><small>${sub(i)}</small></div>`).join("")};
 dd.onclick=e=>{const r=e.target.closest("[data-i]");if(!r)return;dd.hidden=true;inp.value="";S.pick(+r.dataset.i)}}
-function custPick(i){if(SC)SC.pick(i)}
-function buildCust(){SC=makeSel("c",null);wireSel("c",SC);
-const go=f=>{const pl=SC.plan();amboPDF(pl.center,{m:"#cM",b:"#cB,#cBj",kids:SC.kids,trunk:pl.trunk,fmt:f})};
-$("#cB").onclick=()=>go("pdf");$("#cBj").onclick=()=>go("jpg")}
 /* ફોટો ફ્રેમ */
 const FRAMES=[[8,10],[10,12],[11,14],[12,12],[12,16],[12,18],[16,16],[16,20],[18,24],[20,20],[20,24],[20,30],[24,24],[24,30],[24,36],[30,30],[30,40],[36,36],[36,48],[40,50],[40,60],[48,60],[48,72]];
 function pickFrame(r,em){const W=r.nW*em/r.F/25.4,H=r.nH*em/r.F/25.4,port=r.nH>=r.nW,sq=Math.abs(Math.log(r.nH/r.nW))<.08;let best=null;
@@ -592,7 +550,7 @@ if(!r){b.textContent="ગણતરી થઈ શકી નહીં. ફરી �
 const cf=pickFrame(r,3),mn=pickFrame(r,2);fFrame=cf?{a:cf.w,b:cf.h}:null;
 const fz=x=>x?"<b>"+gjD(x.w)+" × "+gjD(x.h)+" ઇંચ</b>":"<b>બહુ મોટી (૪૮ × ૭૨ ઇંચથી પણ મોટી)</b>";
 let t='<div>આ આંબામાં કુલ <b>'+gjD(r.np)+'</b> વ્યક્તિ</div><div style="margin-top:6px">આરામદાયક વાંચન (અક્ષર ≈ ૩ મિમી): '+fz(cf)+'</div><div>ઓછામાં ઓછી વંચાય એવી (અક્ષર ≈ ૨ મિમી): '+fz(mn)+'</div>';
-if(!cf)t+='<div class="mut" style="margin-top:6px">આટલા નામ એક ફ્રેમમાં વંચાય એમ નથી. શાખા પ્રમાણે ભાગ કરવો (કસ્ટમ કે ફોટો ફ્રેમ ટેબમાં ઓછા લોકો પસંદ કરો).</div>';
+if(!cf)t+='<div class="mut" style="margin-top:6px">આટલા નામ એક ફ્રેમમાં વંચાય એમ નથી. શાખા પ્રમાણે ભાગ કરવો (ફોટો ફ્રેમ ટેબમાં ઓછા લોકો પસંદ કરો).</div>';
 if(r.father)t+='<div class="mut" style="margin-top:6px">ડાળીઓ ટ્રેસ કરવા પિતાનું નામ પણ જોડાયું છે, તેથી સાઇઝ થોડી મોટી હોઈ શકે.</div>';
 t+='<div class="mut" style="margin-top:6px;font-size:13px">આ અંદાજ છે. નામની લંબાઈ અને આકાર પ્રમાણે ફેર પડી શકે. ફાઇનલ નિર્ણય સ્ટુડિયોની સલાહ લઈને લેવો.</div>';
 b.innerHTML=t}
@@ -603,8 +561,8 @@ const go=f=>{const pl=SF.plan();amboPDF(pl.center,{m:"#fM",b:"#fB,#fBj",kids:SF.
 $("#fB").onclick=()=>go("pdf");$("#fBj").onclick=()=>go("jpg")}
 /* tabs */
 const built={};
-function tab(t){["search","tree","gen","rel","cust","frame","miss"].forEach(k=>{$("#t-"+k).hidden=k!==t});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
-if(t==="tree"&&!built.tree){buildTree();built.tree=1}if(t==="gen"&&!built.gen){buildGen();built.gen=1}if(t==="cust"&&!built.cust){buildCust();built.cust=1}if(t==="frame"&&!built.frame){buildFrame();built.frame=1}if(t==="miss"&&!built.miss){buildMiss();built.miss=1}}
+function tab(t){["search","tree","gen","rel","frame"].forEach(k=>{$("#t-"+k).hidden=k!==t});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+if(t==="tree"&&!built.tree){buildTree();built.tree=1}if(t==="gen"&&!built.gen){buildGen();built.gen=1}if(t==="frame"&&!built.frame){buildFrame();built.frame=1}}
 $$("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $("#person").hidden=true;tab("search");
 </script>
