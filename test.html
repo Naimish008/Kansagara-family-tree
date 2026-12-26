@@ -42,19 +42,32 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 .seg{display:flex;gap:4px;margin:4px 0 8px 26px;flex-wrap:wrap}.seg button{border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:14px;padding:4px 10px;font:inherit;font-size:13px}.seg button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .cn{padding:4px 0}
 [hidden]{display:none!important}
+.go{display:inline-block;cursor:pointer;color:var(--acc);font-weight:600;text-decoration:underline;padding:6px 0}
 </style>
 </head>
 <body>
 <header><h1>🌳 કણસાગરા પરિવાર વંશ વૃક્ષ</h1>
-<nav><button data-t="search">શોધ</button><button data-t="tree">વૃક્ષ</button><button data-t="gen">પેઢી</button><button data-t="rel">સંબંધ</button><button data-t="frame">ફોટો ફ્રેમ</button></nav></header>
+<nav><button data-t="intro" class="on">પરિચય</button><button data-t="search">શોધ</button><button data-t="tree">વૃક્ષ</button><button data-t="gen">પેઢી</button><button data-t="rel">સંબંધ</button><button data-t="frame">ફોટો ફ્રેમ</button><button data-t="fb">પ્રતિભાવ</button></nav></header>
 <main>
 <div id="status" class="card" style="text-align:center">ડેટા લોડ થઈ રહ્યો છે…</div>
 <section id="person" class="card dyn" hidden></section>
-<section id="t-search"><details class="card" id="howto" open><summary style="cursor:pointer"><b>આ સુવિધા કેવી રીતે કામ કરે છે?</b></summary>
+<section id="t-intro">
+<div class="card"><h2 style="margin:0 0 6px">કણસાગરા પરિવારના આંબાના મોડ્યુલમાં આપનું સ્વાગત છે.</h2><p style="margin:0">અહીં તમે તમારું નામ શોધી શકો, વંશાવળી જોઈ શકો, બે વ્યક્તિ વચ્ચેનો સંબંધ જાણી શકો અને આંબો ડાઉનલોડ કરી શકો. કોઈ પણ ટેબ ખોલવા તેના નામ પર અથવા નીચેની લિંક પર ટેપ કરો.</p></div>
+<div class="card"><h3 style="margin:0 0 6px">🔍 શોધ</h3><p style="margin:0 0 4px">આ ટેબના બે ઉપયોગ છે: <b>વિગત ચકાસીને સુધારો સૂચવવો</b> અને <b>આંબો ડાઉનલોડ કરવો</b>.</p><ul style="margin:0;padding-left:20px"><li>ખાનામાં નામ <b>ગુજરાતીમાં</b> લખો. સાથે પિતાનું નામ લખશો તો જલદી મળશે.</li><li>યાદીમાંથી નામ પર ટેપ કરતાં પિતા, ભાઈ-બહેન, સંતાન અને મૂળથી વંશાવળી દેખાશે.</li><li><b>સુધારો કે ઉમેરો:</b> વિગત ખોલી, “તમારું નામ” અને મોબાઇલ નંબર લખો, “✏️ સુધારો સૂચવો” દબાવો અને WhatsApp પર મોકલો. સમિતિ ચકાસ્યા પછી ફેરફાર કરશે.</li><li><b>આંબો ડાઉનલોડ:</b> એ જ વિગતમાં ડાળીઓનો પ્રકાર પસંદ કરી PDF કે JPEG ડાઉનલોડ કરો.</li></ul><div style="margin-top:8px"><a class="go" data-go="search" role="button" tabindex="0">શોધ ટેબ ખોલો →</a></div></div>
+<div class="card"><h3 style="margin:0 0 6px">🌳 વૃક્ષ</h3><ul style="margin:0;padding-left:20px"><li>મૂળ પૂર્વજથી શરૂ કરીને આખો વંશ ક્રમવાર જોઈ શકાય છે.</li><li><b>▸</b> પર ટેપ કરતાં સંતાનોની યાદી ખૂલશે અને <b>▾</b> પર ટેપ કરતાં બંધ થશે.</li><li>કોઈ પણ નામ પર ટેપ કરતાં તેની વિગત ખૂલશે.</li></ul><div style="margin-top:8px"><a class="go" data-go="tree" role="button" tabindex="0">વૃક્ષ ટેબ ખોલો →</a></div></div>
+<div class="card"><h3 style="margin:0 0 6px">👥 પેઢી</h3><ul style="margin:0;padding-left:20px"><li>કુલ કેટલી વ્યક્તિ અને કેટલી પેઢી છે તે દેખાશે.</li><li>કોઈ પેઢી પર ટેપ કરતાં તે પેઢીનાં નામ જોવા મળશે.</li></ul><div style="margin-top:8px"><a class="go" data-go="gen" role="button" tabindex="0">પેઢી ટેબ ખોલો →</a></div></div>
+<div class="card"><h3 style="margin:0 0 6px">🤝 સંબંધ</h3><ul style="margin:0;padding-left:20px"><li>પહેલી અને બીજી વ્યક્તિનું નામ લખીને યાદીમાંથી પસંદ કરો.</li><li>બંનેનો સંબંધ, સામાન્ય પૂર્વજ અને વચ્ચેની કડીઓ દેખાશે.</li><li>તેમનો આંબો ડાઉનલોડ કરી શકાશે. ફક્ત બંને વચ્ચેનો માર્ગ જોઈએ તો તે વિકલ્પ પર ટિક કરો.</li></ul><div style="margin-top:8px"><a class="go" data-go="rel" role="button" tabindex="0">સંબંધ ટેબ ખોલો →</a></div></div>
+<div class="card"><h3 style="margin:0 0 6px">🖼️ ફોટો ફ્રેમ</h3><ol style="margin:0;padding-left:20px"><li>તમારું નામ લખીને પસંદ કરો.</li><li>કયા પૂર્વજથી આંબો શરૂ કરવો તે <b>“અહીંથી શરૂ”</b> દબાવીને નક્કી કરો.</li><li>સંતાનો માટે <b>“વંશ સાથે”</b>, <b>“ફક્ત આ વ્યક્તિ”</b> અથવા <b>“બાદ”</b> પસંદ કરો.</li><li><b>Print Advice</b> માં ફ્રેમની અંદાજિત સાઇઝ જોઈ PDF કે JPEG ડાઉનલોડ કરો.</li></ol><div style="margin-top:8px"><a class="go" data-go="frame" role="button" tabindex="0">ફોટો ફ્રેમ ટેબ ખોલો →</a></div></div>
+<div class="card"><h3 style="margin:0 0 6px">💬 પ્રતિભાવ</h3><p style="margin:0">તમારું સૂચન કે અભિનંદન WhatsApp દ્વારા મોકલો.</p><div style="margin-top:8px"><a class="go" data-go="fb" role="button" tabindex="0">પ્રતિભાવ ટેબ ખોલો →</a></div></div>
+<div class="card"><h3 style="margin:0 0 6px">📥 ડાઉનલોડ વિશે</h3><ul style="margin:0;padding-left:20px"><li><b>ડાળીઓ – સ્પષ્ટ:</b> ડાળીઓ એકબીજાને ક્રોસ કે સ્પર્શ કરતી નથી.</li><li><b>ડાળીઓ – કુદરતી વળાંક:</b> આંબો વધુ સઘન બને છે, અને ડાળીઓ ક્રોસ કે સ્પર્શ કરી શકે છે.</li><li><b>PDF:</b> છાપવા માટે ઉત્તમ. ઝૂમ કરવા છતાં નામ સ્પષ્ટ રહે છે.</li><li><b>JPEG:</b> મોબાઇલમાં જોવા અને મોકલવા માટે સરળ.</li></ul></div>
+</section>
+<section id="t-search" hidden><details class="card" id="howto" open><summary style="cursor:pointer"><b>આ ટેબ કેવી રીતે વાપરવી?</b></summary>
 <p style="margin:8px 0">આ આંબો કણસાગરા પરિવારની અત્યાર સુધી મળેલી માહિતીમાંથી બન્યો છે. કોઈ નામ ખોટું, ખૂટતું કે નવું ઉમેરવાનું હોય તો તમે સીધા સમિતિને સૂચવી શકો છો.</p>
-<b>વિગત ચકાસનારે આ રીતે વાપરવું:</b>
-<ol style="margin:6px 0 0;padding-left:20px"><li>નીચેના ખાનામાં તમારું (કે પિતાનું) નામ <b>ગુજરાતીમાં</b> લખીને શોધો.</li><li>યાદીમાં નામ પર ટેપ કરો. પિતા, ભાઈ-બહેન, સંતાન અને વંશાવળી જોઈ લો.</li><li>બધું સાચું હોય તો કંઈ કરવાની જરૂર નથી.</li><li>કંઈ ખોટું કે ખૂટતું હોય તો પાનાના તળિયે "તમારું નામ" લખો અને "✏️ સુધારો સૂચવો" દબાવો.</li><li>જે લાગુ પડે તે વિકલ્પ (નવો પુત્ર/પૌત્ર, નામ સુધારો, પિતા ખોટા છે, બીજું) ટિક કરીને વિગત ભરો.</li><li>"WhatsApp પર મોકલો" દબાવો અને WhatsAppમાં Send કરો.</li></ol>
-<p class="mut" style="margin:8px 0 0">સંદેશ ચંદ્રકાંતભાઈ રતિલાલ કણસાગરાને જાય છે. સમિતિ ચકાસ્યા પછી જ આંબામાં ફેરફાર કરશે.</p></details><input type="search" id="q" placeholder="નામ ગુજરાતીમાં લખો… (પિતાનું નામ પણ ઉમેરી શકાય)"><div class="mut" style="font-size:13px;margin:6px 2px">ℹ️ કૃપા કરીને નામ <b>ગુજરાતીમાં</b> લખો (અંગ્રેજીમાં લખેલું નામ મળશે નહીં). જોડણી થોડી જુદી હોય તો પણ ચાલશે.</div><div id="res" class="dyn"></div></section>
+<p style="margin:8px 0">આ ટેબના બે ઉપયોગ છે:</p>
+<b>૧) વિગત ચકાસવી અને સુધારો સૂચવવો:</b>
+<ol style="margin:6px 0 0;padding-left:20px"><li>નીચેના ખાનામાં તમારું (કે પિતાનું) નામ <b>ગુજરાતીમાં</b> લખીને શોધો.</li><li>યાદીમાં નામ પર ટેપ કરો. પિતા, ભાઈ-બહેન, સંતાન અને વંશાવળી જોઈ લો.</li><li>બધું સાચું હોય તો કંઈ કરવાની જરૂર નથી.</li><li>કંઈ ખોટું કે ખૂટતું હોય તો વિગતના તળિયે "તમારું નામ" અને મોબાઇલ નંબર લખો અને "✏️ સુધારો સૂચવો" દબાવો.</li><li>જે લાગુ પડે તે વિકલ્પ (નવો પુત્ર/પૌત્ર, નામ સુધારો, પિતા ખોટા છે, બીજું) ટિક કરીને વિગત ભરો.</li><li>"WhatsApp પર મોકલો" દબાવો અને WhatsAppમાં Send કરો.</li></ol>
+<p class="mut" style="margin:8px 0 0">સંદેશ ચંદ્રકાંતભાઈ રતિલાલ કણસાગરાને જાય છે. સમિતિ ચકાસ્યા પછી જ આંબામાં ફેરફાર કરશે.</p>
+<p style="margin:12px 0 0"><b>૨) આંબો ડાઉનલોડ કરવો:</b></p><ol style="margin:6px 0 0;padding-left:20px"><li>નામ શોધીને તેના પર ટેપ કરો. જે વ્યક્તિથી આંબો જોઈએ તેની વિગત ખોલો.</li><li>“ડાળીઓ” માં <b>સ્પષ્ટ</b> કે <b>કુદરતી વળાંક</b> પસંદ કરો.</li><li>“📄 આંબો PDF ડાઉનલોડ” અથવા “🖼 JPEG ડાઉનલોડ” દબાવો.</li></ol></details><input type="search" id="q" placeholder="નામ ગુજરાતીમાં લખો… (પિતાનું નામ પણ ઉમેરી શકાય)"><div class="mut" style="font-size:13px;margin:6px 2px">ℹ️ કૃપા કરીને નામ <b>ગુજરાતીમાં</b> લખો (અંગ્રેજીમાં લખેલું નામ મળશે નહીં). જોડણી થોડી જુદી હોય તો પણ ચાલશે.</div><div id="res" class="dyn"></div></section>
 <section id="t-tree" hidden><div id="treeBox" class="dyn"></div></section>
 <section id="t-gen" hidden><div id="genBox" class="dyn"></div></section>
 <section id="t-rel" hidden>
@@ -72,6 +85,17 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 <div class="mut" style="font-size:12px;margin-top:6px">JPEG ફોનની મેમરી પ્રમાણે મહત્તમ લગભગ ૨૫ મેગાપિક્સેલની બને છે. સ્ટુડિયોને PDF (વધુ વિગત) આપવી વધુ સારી.</div></div>
 <p class="mut" style="margin:8px 2px">પૂર્વજો (મૂળથી પિતા સુધી):</p>
 <div id="fAnc" class="dyn"></div></div></section>
+
+<section id="t-fb" hidden><div class="card"><h3 style="margin:0 0 6px">💬 પ્રતિભાવ</h3><p class="mut" style="margin:0 0 6px">* વાળી વિગત જરૂરી છે.</p>
+<input type="text" id="fbName" placeholder="તમારું નામ *" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit">
+<input type="text" id="fbVil" placeholder="ગામ / શહેર *" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit">
+<input type="tel" id="fbMob" inputmode="tel" maxlength="16" placeholder="મોબાઇલ નંબર *" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit">
+<div style="margin:6px 0"><label style="margin-right:16px"><input type="radio" name="fbType" value="સૂચન" checked> સૂચન</label><label><input type="radio" name="fbType" value="અભિનંદન"> અભિનંદન</label></div>
+<select id="fbRate" aria-label="રેટિંગ" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit"><option value="">રેટિંગ પસંદ કરો</option><option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option><option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option><option value="⭐⭐⭐">⭐⭐⭐</option><option value="⭐⭐">⭐⭐</option><option value="⭐">⭐</option></select>
+<select id="fbTab" aria-label="કઈ ટેબ વિશે" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit"><option value="">કઈ ટેબ વિશે? (સામાન્ય)</option><option value="પરિચય">પરિચય</option><option value="શોધ">શોધ</option><option value="વૃક્ષ">વૃક્ષ</option><option value="પેઢી">પેઢી</option><option value="સંબંધ">સંબંધ</option><option value="ફોટો ફ્રેમ">ફોટો ફ્રેમ</option></select>
+<textarea id="fbMsg" rows="5" placeholder="તમારી વિગત લખો" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit"></textarea>
+<a class="btn" id="fbSend" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">WhatsApp પર મોકલો</a>
+<div class="mut" id="fbHint" style="font-size:13px;margin-top:6px"></div></div></section>
 
 </main>
 <footer style="text-align:center;padding:6px 14px 28px;font-size:13px;color:var(--mut)">સંકલન : કણસાગરા પરિવાર દેવભૂવન સમિતિ<br>Designed by Naimish Chandrakant Kansagara<br><span id="gdate"></span></footer>
@@ -142,6 +166,7 @@ ${x.w.length?`<p><b>જીવનસાથી:</b> ${L(x.w)}</p>`:""}
 <div style="margin:10px 0"><div style="margin:6px 0"><label>ડાળીઓ: <select class="bm" style="max-width:100%;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);font:inherit;font-size:14px"><option value="1">૧) સ્પષ્ટ (ક્રોસ/સ્પર્શ વગર)</option><option value="2">૨) કુદરતી વળાંક (પિતાના નામ સાથે)</option></select></label></div><button class="btn" id="pdfB" type="button">📄 આંબો PDF ડાઉનલોડ</button> <button class="btn alt" id="pdfBj" type="button">🖼 JPEG ડાઉનલોડ</button><div class="mut" id="pdfM" style="font-size:13px"></div><div class="mut" style="font-size:13px;margin-top:6px">ચોક્કસ દીકરા કે વંશ પસંદ કરવા હોય, અથવા ફ્રેમમાં છાપવો હોય, તો <a id="toFrame" style="color:var(--acc);text-decoration:underline;cursor:pointer">ફોટો ફ્રેમ ટેબ</a> પર જાઓ.</div></div>
 <div style="border-top:1px solid var(--bd);margin-top:10px;padding-top:10px"><b>વિગતમાં સુધારો કે ઉમેરો સૂચવો</b>
 <input type="text" id="v_me" placeholder="તમારું નામ" style="margin:8px 0">
+<input type="text" id="v_mob" inputmode="tel" maxlength="16" placeholder="તમારો મોબાઇલ નંબર" style="margin:0 0 8px">
 <a class="btn alt" id="sgTog" style="display:inline-block;cursor:pointer">✏️ સુધારો સૂચવો</a>
 <div class="mut" style="font-size:13px">સંદેશ ચંદ્રકાંતભાઈ રતિલાલ કણસાગરાને જશે. સમિતિ ચકાસીને જ ફેરફાર કરશે.</div>
 <div id="sgBox" hidden style="margin-top:10px;padding:10px;border:1px solid var(--bd);border-radius:10px">
@@ -227,6 +252,73 @@ function amboSave(blob,fn,m,label,extra){if(_pdfUrl)URL.revokeObjectURL(_pdfUrl)
 const a=document.createElement("a");a.href=_pdfUrl;a.download=fn;document.body.append(a);a.click();a.remove();
 m.innerHTML=label+" તૈયાર ("+(blob.size/1048576).toFixed(1)+" MB"+(extra?" · "+extra:"")+"). ડાઉનલોડ ન થાય તો <a href=\""+_pdfUrl+"\" download=\""+esc(fn)+"\" target=\"_blank\" rel=\"noopener\">અહીં ટેપ કરો</a>."}
 function amboTitle(n){const w=String(n).split("(")[0].trim().split(/\s+/)[0]||String(n);return w.endsWith("બાપા")?w+"નો આંબો":w+"બાપાનો આંબો"}
+/* ---- વેક્ટર PDF: કૅન્વસના આદેશો સીધા PDF આકૃતિમાં ---- */
+function glyphMaker(FF){const S=160,cv=document.createElement("canvas"),g=cv.getContext("2d",{willReadFrequently:true});
+/* અક્ષરો બ્રાઉઝર પાસે ગોઠવાવી (માત્રા-જોડાક્ષર સાચા રહે) તેની બહારની રેખા વેક્ટર આકાર રૂપે કાઢવી */
+return(text,bold)=>{const font=(bold?"bold ":"")+S+"px "+FF;g.font=font;const adv=g.measureText(text).width,pad=S*.5,W=Math.ceil(adv+2*pad),H=Math.ceil(S*2);
+cv.width=W;cv.height=H;g.font=font;g.textBaseline="middle";g.fillStyle="#000";g.fillText(text,pad,H/2);
+const d=g.getImageData(0,0,W,H).data,A=(x,y)=>d[(y*W+x)*4+3]-127.5,N2=W*H,pt=new Map(),nx=new Map();
+const H_=(x,y)=>{const k=(y*W+x)*2;if(!pt.has(k)){const a=A(x,y),b=A(x+1,y);pt.set(k,[x+a/(a-b)+.5,y+.5])}return k};
+const V_=(x,y)=>{const k=(y*W+x)*2+1;if(!pt.has(k)){const a=A(x,y),b=A(x,y+1);pt.set(k,[x+.5,y+a/(a-b)+.5])}return k};
+const link=(a,b)=>{(nx.get(a)||nx.set(a,[]).get(a)).push(b);(nx.get(b)||nx.set(b,[]).get(b)).push(a)};
+for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){const a=A(x,y)>0,b=A(x+1,y)>0,c=A(x+1,y+1)>0,e=A(x,y+1)>0;if(a===b&&b===c&&c===e)continue;
+const E=[];if(a!==b)E.push(H_(x,y));if(b!==c)E.push(V_(x+1,y));if(c!==e)E.push(H_(x,y+1));if(e!==a)E.push(V_(x,y));
+if(E.length===2)link(E[0],E[1]);else if(a){link(E[0],E[1]);link(E[2],E[3])}else{link(E[0],E[3]);link(E[1],E[2])}}
+const seen=new Set(),simp=(P,i,j,keep)=>{let m=0,at=-1;const[ax,ay]=P[i],[bx,by]=P[j],L=Math.hypot(bx-ax,by-ay)||1;for(let k=i+1;k<j;k++){const h=Math.abs((bx-ax)*(ay-P[k][1])-(ax-P[k][0])*(by-ay))/L;if(h>m){m=h;at=k}}if(m>.35){simp(P,i,at,keep);keep.push(at);simp(P,at,j,keep)}};
+let out="",x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const f=(x,y)=>{x-=pad;y-=H/2;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);return x.toFixed(1)+" "+y.toFixed(1)};
+for(const s of nx.keys()){if(seen.has(s))continue;const loop=[];let prev=-1,cur=s;while(!seen.has(cur)){seen.add(cur);loop.push(pt.get(cur));const n=nx.get(cur),t=n[0]!==prev?n[0]:n[1];prev=cur;cur=t}
+if(loop.length<3)continue;const h=loop.length>>1;loop.push(loop[0]);const keep=[0];simp(loop,0,h,keep);keep.push(h);simp(loop,h,loop.length-1,keep);
+keep.forEach((k,j)=>out+=f(loop[k][0],loop[k][1])+(j?" l\n":" m\n"));out+="h\n"}
+return{adv,S,out:out?out+"f*\n":"",box:out?[x0-1,y0-1,x1+1,y1+1]:[0,0,1,1]}}}
+function pdfCtx(FF){const make=glyphMaker(FF),forms=new Map(),shades=[],alphas=new Map();let code=[],path="",cur=null;
+let st={fillStyle:"#000",strokeStyle:"#000",lineWidth:1,lineCap:"butt",lineJoin:"miter",dash:[],font:"10px x",textAlign:"left",textBaseline:"middle"};const stack=[];
+const n=v=>+v.toFixed(2),rgb=s=>{if(s[0]==="#"){let h=s.slice(1);if(h.length===3)h=h.replace(/./g,"$&$&");return[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255).concat(1)}const a=s.match(/[\d.]+/g).map(Number);return[a[0]/255,a[1]/255,a[2]/255,a.length>3?a[3]:1]};
+const col=a=>a.slice(0,3).map(n).join(" ");
+const alpha=v=>{if(!alphas.has(v))alphas.set(v,"A"+alphas.size);return"/"+alphas.get(v)+" gs\n"};
+const M=(x,y)=>{path+=n(x)+" "+n(y)+" m\n";cur=[x,y]},L=(x,y)=>{if(!cur)return M(x,y);path+=n(x)+" "+n(y)+" l\n";cur=[x,y]},C=(a,b,c,d,x,y)=>{path+=[a,b,c,d,x,y].map(n).join(" ")+" c\n";cur=[x,y]};
+const ell=(x,y,rx,ry,rot,a0,a1,ccw)=>{let sw=a1-a0;const T=2*Math.PI;if(!ccw){if(sw>=T)sw=T;else sw=((sw%T)+T)%T}else{if(sw<=-T)sw=-T;else sw=-((((a0-a1)%T)+T)%T)}
+const k=Math.max(1,Math.ceil(Math.abs(sw)/(Math.PI/2)-1e-9)),d=sw/k,h=4/3*Math.tan(d/4),cr=Math.cos(rot),sr=Math.sin(rot),P=(u,v)=>[x+u*rx*cr-v*ry*sr,y+u*rx*sr+v*ry*cr];
+let a=a0;L(...P(Math.cos(a),Math.sin(a)));for(let i=0;i<k;i++,a+=d){const b=a+d,p=P(Math.cos(a)-h*Math.sin(a),Math.sin(a)+h*Math.cos(a)),q=P(Math.cos(b)+h*Math.sin(b),Math.sin(b)-h*Math.cos(b)),e=P(Math.cos(b),Math.sin(b));C(...p,...q,...e)}};
+const api={beginPath(){path="";cur=null},moveTo:M,lineTo:L,bezierCurveTo:C,
+quadraticCurveTo(a,b,x,y){const[px,py]=cur||[a,b];C(px+2/3*(a-px),py+2/3*(b-py),x+2/3*(a-x),y+2/3*(b-y),x,y)},
+closePath(){path+="h\n"},
+arc(x,y,r,a,b,ccw){ell(x,y,r,r,0,a,b,ccw)},ellipse:ell,
+arcTo(x1,y1,x2,y2,r){const[x0,y0]=cur||[x1,y1],ax=x0-x1,ay=y0-y1,bx=x2-x1,by=y2-y1,la=Math.hypot(ax,ay),lb=Math.hypot(bx,by);if(!la||!lb||!r)return L(x1,y1);
+const ux=ax/la,uy=ay/la,vx=bx/lb,vy=by/lb,th=Math.acos(Math.max(-1,Math.min(1,ux*vx+uy*vy)));if(th<1e-4||Math.PI-th<1e-4)return L(x1,y1);
+const t=r/Math.tan(th/2),sx=x1+ux*t,sy=y1+uy*t,ex=x1+vx*t,ey=y1+vy*t,h=4/3*Math.tan((Math.PI-th)/4)*r;L(sx,sy);C(sx-ux*h,sy-uy*h,ex-vx*h,ey-vy*h,ex,ey)},
+save(){stack.push({...st});code.push("q\n")},restore(){if(stack.length){st=stack.pop();code.push("Q\n")}},
+translate(x,y){code.push("1 0 0 1 "+n(x)+" "+n(y)+" cm\n")},rotate(a){const c=Math.cos(a).toFixed(6),s=Math.sin(a).toFixed(6);code.push(c+" "+s+" "+(-s)+" "+c+" 0 0 cm\n")},
+setLineDash(d){st.dash=d.slice()},
+createLinearGradient(x0,y0,x1,y1){const s=[];return{p:[x0,y0,x1,y1],s,addColorStop(o,c){s.push([o,rgb(c)])}}},
+fill(){const f=st.fillStyle;if(typeof f==="string"){const c=rgb(f);code.push("q\n"+(c[3]<1?alpha(c[3]):"")+col(c)+" rg\n"+path+"f\nQ\n")}else{shades.push(f);code.push("q\n"+path+"W n\n/S"+(shades.length-1)+" sh\nQ\n")}},
+stroke(){const c=rgb(st.strokeStyle);code.push("q\n"+(c[3]<1?alpha(c[3]):"")+col(c)+" RG\n"+n(st.lineWidth)+" w "+["butt","round","square"].indexOf(st.lineCap)+" J "+["miter","round","bevel"].indexOf(st.lineJoin)+" j ["+st.dash.map(n).join(" ")+"] 0 d\n"+path+"S\nQ\n")},
+fillRect(x,y,w,h){const p=path,c=cur;path=[x,y,w,h].map(n).join(" ")+" re\n";api.fill();path=p;cur=c},
+fillText(t,x,y){const bold=/bold/.test(st.font),size=parseFloat(st.font.match(/([\d.]+)px/)[1]),key=(bold?"b":"r")+t;let g=forms.get(key);if(!g){g=make(t,bold);g.id="T"+forms.size;forms.set(key,g)}
+if(!g.out)return;const k=size/g.S,w=g.adv*k,x0=st.textAlign==="center"?x-w/2:st.textAlign==="right"?x-w:x,c=rgb(st.fillStyle);
+code.push("q\n"+col(c)+" rg\n"+k.toFixed(5)+" 0 0 "+k.toFixed(5)+" "+n(x0)+" "+n(y)+" cm\n/"+g.id+" Do\nQ\n")}};
+for(const key of["fillStyle","strokeStyle","lineWidth","lineCap","lineJoin","font","textAlign","textBaseline"])Object.defineProperty(api,key,{get:()=>st[key],set:v=>{st[key]=v}});
+return{api,forms,shades,alphas,col,take:()=>{const s=code.join("");code=[];return s}}}
+async function vecPDF(IT,Wp,Hp,u,OX,OY,FF,progress){
+const R=pdfCtx(FF),c=R.api,body=[];let done=0;const yl=()=>new Promise(r=>setTimeout(r,0));
+for(const t of IT){c.save();t.d(c);c.restore();if(++done%150===0){body.push(R.take());progress(done/IT.length);await yl()}}
+body.push(R.take());
+const enc=new TextEncoder(),zip=async s=>{if(typeof CompressionStream==="undefined")return{b:enc.encode(s),f:""};return{b:new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer()),f:"/Filter/FlateDecode"}};
+const parts=[],offs=[];let len=0;const put=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
+const obj=(k,s)=>{offs[k]=len;put(k+" 0 obj\n"+s+"\nendobj\n")};
+const stream=async(k,dict,s)=>{const z=await zip(s);offs[k]=len;put(k+" 0 obj\n<<"+dict+z.f+"/Length "+z.b.length+">>\nstream\n");put(z.b);put("\nendstream\nendobj\n")};
+const forms=[...R.forms.values()],first=5,shade0=first+forms.length,total=shade0+R.shades.length;
+const fnc=s=>{s=s.slice();if(s[0][0]>0)s.unshift([0,s[0][1]]);if(s[s.length-1][0]<1)s.push([1,s[s.length-1][1]]);
+const two=(a,b)=>"<</FunctionType 2/Domain[0 1]/C0["+R.col(a)+"]/C1["+R.col(b)+"]/N 1>>",F=s.slice(1).map((q,i)=>two(s[i][1],q[1]));
+return F.length===1?F[0]:"<</FunctionType 3/Domain[0 1]/Functions["+F.join("")+"]/Bounds["+s.slice(1,-1).map(q=>q[0]).join(" ")+"]/Encode["+F.map(()=>"0 1").join(" ")+"]>>"};
+put("%PDF-1.4\n");
+obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 "+Wp.toFixed(2)+" "+Hp.toFixed(2)+"]/Contents 4 0 R/Resources<</XObject<<"+forms.map((g,j)=>"/"+g.id+" "+(first+j)+" 0 R").join("")+">>/Shading<<"+R.shades.map((s,j)=>"/S"+j+" "+(shade0+j)+" 0 R").join("")+">>/ExtGState<<"+[...R.alphas].map(([v,k])=>"/"+k+"<</ca "+v+"/CA "+v+">>").join("")+">>>>>>");
+await stream(4,"",u.toFixed(8)+" 0 0 "+(-u).toFixed(8)+" "+(OX*u).toFixed(3)+" "+(Hp-OY*u).toFixed(3)+" cm\n"+body.join(""));
+for(let j=0;j<forms.length;j++){const g=forms[j];await stream(first+j,"/Type/XObject/Subtype/Form/BBox["+g.box.map(v=>v.toFixed(1)).join(" ")+"]",g.out)}
+R.shades.forEach((s,j)=>obj(shade0+j,"<</ShadingType 2/ColorSpace/DeviceRGB/Coords["+s.p.map(v=>v.toFixed(2)).join(" ")+"]/Extend[true true]/Function "+fnc(s.s)+">>"));
+const xr=len;put("xref\n0 "+total+"\n0000000000 65535 f \n");for(let k=1;k<total;k++)put(String(offs[k]).padStart(10,"0")+" 00000 n \n");
+put("trailer\n<</Size "+total+"/Root 1 0 R>>\nstartxref\n"+xr+"\n%%EOF\n");
+return new Blob(parts,{type:"application/pdf"})}
 async function amboPDF(R0,O){
 const qt=!!(O&&O.measure),m=$(O&&O.m||"#pdfM")||document.createElement("div"),btns=$$(O&&O.b||"#pdfB"),setB=v=>{if(!qt)btns.forEach(b=>b.disabled=v)},KD0=O&&O.kids?O.kids:(i=>P[i].k),yl=()=>new Promise(r=>setTimeout(r,0));
 const strict=BMODE==="1";
@@ -448,35 +540,13 @@ const dpiJ=O.frame?Math.round(pwj/O.frame.a):150,jab=setJfifDpi(new Uint8Array(a
 const fnJ="આંબો_"+P[R0].n.replace(/[\\\/:*?"<>|()]/g,"").trim().replace(/\s+/g,"_")+".jpg";
 amboSave(blobJ,fnJ,m,"JPEG",pwj+"×"+phj+" પિક્સેલ"+(O.frame?" · આશરે "+dpiJ+" dpi ("+O.frame.a+"×"+O.frame.b+" ઇંચ)":""));
 cvj.width=cvj.height=1;setB(false);return}
-/* ---- ટાઇલમાં દોરવું ---- */
-const TS=2048,nx=Math.ceil(PW/TS),ny=Math.ceil(PH/TS),tot=nx*ny,sx=PW/FW,sy=PH/FH,imgs=[],cv=document.createElement("canvas");let done=0;
-for(let ty=0;ty<ny;ty++)for(let tx=0;tx<nx;tx++){
-const px0=tx*TS,py0=ty*TS,w=Math.min(TS,PW-px0),h=Math.min(TS,PH-py0);cv.width=w;cv.height=h;const c=cv.getContext("2d");
-c.setTransform(1,0,0,1,0,0);c.fillStyle="#fff";c.fillRect(0,0,w,h);c.setTransform(sx,0,0,sy,-px0+OX*sx,-py0+OY*sy);
-const vx0=px0/sx-OX,vx1=(px0+w)/sx-OX,vy0=py0/sy-OY,vy1=(py0+h)/sy-OY;
-for(const t of IT){if(t.x1<vx0||t.x0>vx1||t.y1<vy0||t.y0>vy1)continue;c.save();t.d(c);c.restore()}
-const blob=await new Promise(rs=>cv.toBlob(rs,"image/jpeg",.82));if(!blob)throw new Error("ચિત્ર બન્યું નહીં");
-imgs.push({x:px0,y:py0,w,h,u:new Uint8Array(await blob.arrayBuffer())});
-m.textContent="તૈયાર થઈ રહ્યું છે… "+Math.round(++done/tot*100)+"%";await yl()}
-cv.width=cv.height=1;
-/* ---- PDF જોડવી ---- */
-const s=O&&O.frame?O.frame.a*72/PW:.75,enc=new TextEncoder(),parts=[],offs=[];let len=0;
-const put=x=>{const b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length};
-const obj=(k,f)=>{offs[k]=len;put(k+" 0 obj\n");f();put("endobj\n")},n=imgs.length,Wp=(PW*s).toFixed(2),Hp=(PH*s).toFixed(2);
-put("%PDF-1.4\n");
-obj(1,()=>put("<</Type/Catalog/Pages 2 0 R>>\n"));
-obj(2,()=>put("<</Type/Pages/Kids[3 0 R]/Count 1>>\n"));
-obj(3,()=>put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${Wp} ${Hp}]/Contents 4 0 R/Resources<</XObject<<${imgs.map((_,j)=>`/I${j} ${5+j} 0 R`).join("")}>>>>>>\n`));
-const cs=imgs.map((g,j)=>`q ${(g.w*s).toFixed(2)} 0 0 ${(g.h*s).toFixed(2)} ${(g.x*s).toFixed(2)} ${((PH-g.y-g.h)*s).toFixed(2)} cm /I${j} Do Q\n`).join("");
-obj(4,()=>put(`<</Length ${cs.length}>>\nstream\n${cs}endstream\n`));
-imgs.forEach((g,j)=>obj(5+j,()=>{put(`<</Type/XObject/Subtype/Image/Width ${g.w}/Height ${g.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${g.u.length}>>\nstream\n`);put(g.u);put("\nendstream\n")}));
-const xr=len;put(`xref\n0 ${5+n}\n0000000000 65535 f \n`);for(let k=1;k<5+n;k++)put(String(offs[k]).padStart(10,"0")+" 00000 n \n");
-put(`trailer\n<</Size ${5+n}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF\n`);
-const blob=new Blob(parts,{type:"application/pdf"});
+/* ---- વેક્ટર PDF ---- */
+const pt=O&&O.frame?O.frame.a*72/PW:.75,Wp=PW*pt,Hp=PH*pt;
+const blob=await vecPDF(IT,Wp,Hp,Wp/FW,OX,OY,FF,p=>{m.textContent="વેક્ટર PDF તૈયાર થઈ રહી છે… "+Math.round(p*100)+"%"});
 if(_pdfUrl)URL.revokeObjectURL(_pdfUrl);_pdfUrl=URL.createObjectURL(blob);
 const fn="આંબો_"+P[R0].n.replace(/[\\\/:*?"<>|()]/g,"").trim().replace(/\s+/g,"_")+".pdf";
 const a=document.createElement("a");a.href=_pdfUrl;a.download=fn;document.body.append(a);a.click();a.remove();
-m.innerHTML="PDF તૈયાર ("+(blob.size/1048576).toFixed(1)+" MB). ડાઉનલોડ ન થાય તો <a href=\""+_pdfUrl+"\" download=\""+esc(fn)+"\" target=\"_blank\" rel=\"noopener\">અહીં ટેપ કરો</a>.";
+m.innerHTML="વેક્ટર PDF તૈયાર ("+(blob.size/1048576).toFixed(1)+" MB). ડાઉનલોડ ન થાય તો <a href=\""+_pdfUrl+"\" download=\""+esc(fn)+"\" target=\"_blank\" rel=\"noopener\">અહીં ટેપ કરો</a>.";
 }catch(e){m.textContent="PDF બની શકી નહીં ("+(e&&e.message||e)+"). કૃપા કરીને ફરી પ્રયત્ન કરો.";console.error(e)}
 setB(false)}
 const SUG={wa:"919428568991"};
@@ -491,11 +561,12 @@ if($("#k_n").checked){const ks=[...$("#kids").children].map(d=>[d.querySelector(
 if($("#k_s").checked)p.push("✏️ નામ/જોડણી સુધારો, સાચું નામ: "+val("#v_s"));
 if($("#k_p").checked)p.push("✏️ પિતા ખોટા છે, સાચા પિતા: "+val("#v_p"));
 if($("#k_o").checked)p.push("📝 બીજું: "+val("#v_o"));
-const W=$("#sgW");if(p.length){W.href=url(head+"\n\nસૂચન:\n"+p.join("\n\n")+"\n\nમોકલનાર: "+me);W.style.opacity=1;$("#sgH").textContent=""}else{W.removeAttribute("href");W.style.opacity=.5;$("#sgH").textContent="ઉપર ઓછામાં ઓછો એક વિકલ્પ પસંદ કરો."}}
+const mob=$("#v_mob").value.replace(/[૦-૯]/g,d=>d.charCodeAt(0)-0x0AE6).replace(/[\s-]/g,"").replace(/^(\+91|0)/,""),ok=/^[6-9]\d{9}$/.test(mob);
+const W=$("#sgW");if(p.length&&ok){W.href=url(head+"\n\nસૂચન:\n"+p.join("\n\n")+"\n\nમોકલનાર: "+me+"\nમોબાઇલ: "+mob);W.style.opacity=1;$("#sgH").textContent=""}else{W.removeAttribute("href");W.style.opacity=.5;$("#sgH").textContent=p.length?"૧૦ અંકનો મોબાઇલ નંબર લખો.":"ઉપર ઓછામાં ઓછો એક વિકલ્પ પસંદ કરો."}}
 $("#sgTog").onclick=()=>{box.hidden=!box.hidden};
 for(const k of["n","s","p","o"])$("#k_"+k).onchange=()=>{$("#k_"+k+"_f").hidden=!$("#k_"+k).checked;if(k==="n"&&$("#k_n").checked&&!$("#kids").children.length)kid();upd()};
 $("#addKid").onclick=()=>{kid();upd()};
-box.oninput=upd;$("#v_me").oninput=upd;upd()}
+box.oninput=upd;$("#v_me").oninput=upd;$("#v_mob").oninput=upd;upd()}
 /* પસંદગી (નીચેથી ઉપર): ફોટો ફ્રેમ ટેબ માટે */
 let SF=null,fFrame=null,fTimer=null,fSeq=0;
 function makeSel(p,onChange){
@@ -565,10 +636,21 @@ const go=f=>{const pl=SF.plan();amboPDF(pl.center,{m:"#fM",b:"#fB,#fBj",kids:SF.
 $("#fB").onclick=()=>go("pdf");$("#fBj").onclick=()=>go("jpg")}
 /* tabs */
 const built={};
-function tab(t){["search","tree","gen","rel","frame"].forEach(k=>{$("#t-"+k).hidden=k!==t});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+function tab(t){["intro","search","tree","gen","rel","frame","fb"].forEach(k=>{$("#t-"+k).hidden=k!==t});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
 if(t==="tree"&&!built.tree){buildTree();built.tree=1}if(t==="gen"&&!built.gen){buildGen();built.gen=1}if(t==="frame"&&!built.frame){buildFrame();built.frame=1}}
 $$("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
-$("#person").hidden=true;tab("search");
+$("#person").hidden=true;tab("intro");
+/* પ્રતિભાવ */
+function fbUpd(){const v=id=>$(id).value.trim(),type=$('input[name="fbType"]:checked').value,
+mob=v("#fbMob").replace(/[૦-૯]/g,d=>d.charCodeAt(0)-0x0AE6).replace(/[\s-]/g,"").replace(/^(\+91|0)/,""),need=[];
+if(!v("#fbName"))need.push("નામ");if(!v("#fbVil"))need.push("ગામ/શહેર");if(!/^[6-9]\d{9}$/.test(mob))need.push("૧૦ અંકનો મોબાઇલ નંબર");if(type==="સૂચન"&&!v("#fbMsg"))need.push("સૂચનની વિગત");
+const a=$("#fbSend");$("#fbHint").textContent=need.length?"ભરવાનું બાકી: "+need.join(", "):"";a.style.opacity=need.length?.5:1;
+if(need.length){a.removeAttribute("href");return}
+const t=["નમસ્તે, કણસાગરા પરિવાર વંશ વૃક્ષ","","પ્રતિભાવ: "+type,"નામ: "+v("#fbName"),"ગામ/શહેર: "+v("#fbVil"),"મોબાઇલ: "+mob];
+if(v("#fbRate"))t.push("રેટિંગ: "+v("#fbRate"));if(v("#fbTab"))t.push("ટેબ: "+v("#fbTab"));if(v("#fbMsg"))t.push("","વિગત:",v("#fbMsg"));
+a.href="https://wa.me/"+SUG.wa+"?text="+encodeURIComponent(t.join("\n"))}
+$("#t-fb").oninput=fbUpd;$("#t-fb").onchange=fbUpd;fbUpd();
+$$("[data-go]").forEach(a=>{a.onclick=()=>{$("#person").hidden=true;tab(a.dataset.go);scrollTo(0,0)};a.onkeydown=e=>{if(e.key==="Enter")a.click()}});
 </script>
 </body>
 </html>
