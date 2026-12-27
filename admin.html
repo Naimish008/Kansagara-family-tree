@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="gu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>કણસાગરા પરિવાર વંશ વૃક્ષ સુધારા ટૂલ</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf8f4;--sf:#fff;--tx:#1f2328;--mu:#6b7280;--bd:#e3ded4;--ac:#2f6f5e;--ac2:#e8f2ee;--dn:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--sf:#222426;--tx:#ececec;--mu:#9aa0a6;--bd:#383b3f;--ac:#5fb59d;--ac2:#1f3029;--dn:#f08a80}}
+:root[data-theme="dark"]{--bg:#17181a;--sf:#222426;--tx:#ececec;--mu:#9aa0a6;--bd:#383b3f;--ac:#5fb59d;--ac2:#1f3029;--dn:#f08a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,"Noto Sans Gujarati",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:19px;margin:4px 0 12px}
+button,input,select{font:inherit;color:var(--tx)}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--sf)}
+button{padding:8px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);cursor:pointer;white-space:nowrap}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff}
+button.d{color:var(--dn)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.bar input{flex:1;min-width:140px}
+.li,.pi{padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);margin-bottom:6px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.li:hover,.pi:hover{border-color:var(--ac)}
+ul.lg{padding-left:20px;margin:6px 0 12px}ul.lg li{margin-bottom:6px}
+.mu{color:var(--mu);font-size:13px}
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:28px 14px;text-align:center;background:var(--sf)}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.cv{overflow:auto;border:1px solid var(--bd);border-radius:12px;background:var(--sf);max-height:68vh}
+.cv .nd{cursor:pointer}
+.tabs button.on{background:var(--ac2);border-color:var(--ac)}
+.card{border:1px solid var(--bd);border-radius:12px;background:var(--sf);padding:12px;margin-bottom:10px}
+.card b{display:block;margin-bottom:6px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g label{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}
+.chip{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--ac2);margin:2px 4px 2px 0;font-size:14px;cursor:pointer}
+.tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 6px;border-left:2px solid var(--bd);margin-bottom:3px;border-radius:4px}
+.tr.hit{background:var(--ac2);border-left-color:var(--ac)}
+.tr .n{color:var(--ac);font-weight:600}
+.tr .nm{cursor:pointer;flex:0 1 auto}
+.tr .nm:hover{text-decoration:underline}
+.tg{width:30px;height:30px;padding:0;font-size:15px;flex:none}
+.tg0{width:30px;flex:none}
+#st{font-size:13px}
+.ft{margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--bd);text-align:center;font-size:12.5px;color:var(--mu);line-height:1.6}
+#msg{font-size:13px;color:var(--mu);min-height:18px;margin-bottom:6px}
+@media(max-width:480px){.g{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<h1>કણસાગરા પરિવાર વંશ વૃક્ષ સુધારા ટૂલ</h1>
+<div id="st" class="mu" style="margin:-6px 0 8px"></div>
+<div id="msg"></div>
+<div class="bar"><button class="p" id="pubBtn" hidden>🚀 પ્રકાશિત કરો</button></div>
+<div id="app"></div>
+<div class="ft">સંકલન: કણસાગરા પરિવાર દેવભુવન સમિતિ<br>Designed by Naimish Chandrakant Kansagara</div>
+</div>
+<script>
+let hist=[],started=false,recs=[],head=[],trailer=[],fname='family.ged',view='list',sel=null,q='',dirty=false,root='all',armed=false,open=new Set(),treeInit=false,tq='',form={n:'',f:'',g:'',root:false},pend=null,changes=[],orig=new Map(),chartRoot='',chartD=4,chartZ=1,cq='';
+const $=s=>document.querySelector(s),app=$('#app');
+const nz=s=>(s||'').normalize('NFC').toLowerCase().trim();
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const say=t=>{$('#msg').textContent=t||''};
+
+function parse(text){
+  text=text.replace(/^\uFEFF/,'');changes=[];orig=new Map();
+  const out=[];let cur=null;
+  for(const raw of text.split(/\r?\n/)){
+    const m=raw.match(/^\s*(\d+)\s+(?:(@[^@]+@)\s+)?(\S+)(?:\s(.*))?$/);
+    if(!m)continue;
+    const L={l:+m[1],x:m[2]||'',t:m[3],v:m[4]||''};
+    if(L.l===0){cur={id:L.x,type:L.t,v:L.v,lines:[]};out.push(cur)}
+    else if(cur)cur.lines.push(L);
+  }
+  head=[];trailer=[];
+  recs=out.filter(r=>{if(r.type==='HEAD'){head.push(r);return false}if(r.type==='TRLR'){trailer.push(r);return false}return true});
+}
+const CH=150;
+const recText=r=>{let s=`0 ${r.id?r.id+' ':''}${r.type}${r.v?' '+r.v:''}\n`;for(const L of r.lines)s+=`${L.l} ${L.x?L.x+' ':''}${L.t}${L.v!==''?' '+L.v:''}\n`;return s};
+const allRecs=()=>[...head,...recs,...(trailer.length?trailer:[{id:'',type:'TRLR',v:'',lines:[]}])];
+const ser=()=>allRecs().map(recText).join('');
+function chunks(){const rs=allRecs().map(recText),o=[];for(let i=0;i<rs.length;i+=CH)o.push(rs.slice(i,i+CH).join(''));return o}
+let _m=null,_r=null,_n=-1,_fo=null;
+function ix(){if(_r!==recs||_n!==recs.length){_m=new Map();_fo=new Map();recs.forEach(r=>{_m.set(r.id,r)});recs.forEach(f=>{if(f.type!=='FAM')return;for(const L of f.lines)if(L.l===1&&(L.t==='HUSB'||L.t==='WIFE')){if(!_fo.has(L.v))_fo.set(L.v,[]);const a=_fo.get(L.v);if(!a.includes(f))a.push(f)}});_r=recs;_n=recs.length}}
+const byId=id=>{ix();return _m.get(id)};
+const indis=()=>recs.filter(r=>r.type==='INDI');
+const fams=()=>recs.filter(r=>r.type==='FAM');
+const L1=(r,t)=>r.lines.filter(L=>L.l===1&&L.t===t);
+const val=(r,t)=>{const a=L1(r,t)[0];return a?a.v:''};
+function nm(r){const n=val(r,'NAME');const m=n.match(/^(.*?)\s*\/(.*?)\/\s*(.*)$/);return m?{g:(m[1]+' '+m[3]).trim(),s:m[2].trim()}:{g:n.trim(),s:''}}
+const full=r=>nm(r).g||'(નામ નથી)';
+const dad=r=>{const f=famc(r);if(!f)return null;const h=byId(val(f,'HUSB'));return h&&h!==r?h:null};
+const lin=r=>{const p=dad(r);if(!p)return '';const g=dad(p);return 'પિતા: '+full(p)+(g&&g!==r?' • દાદા: '+full(g):'')};
+function setName(r,g,s){
+  g=g.trim();s=s.trim();
+  const v=s?`${g} /${s}/`:g;
+  const i=r.lines.findIndex(L=>L.l===1&&L.t==='NAME');
+  if(i<0){r.lines.unshift({l:1,x:'',t:'NAME',v});return}
+  r.lines[i].v=v;
+  let j=i+1;while(j<r.lines.length&&r.lines[j].l>1){if(r.lines[j].l===2&&(r.lines[j].t==='GIVN'||r.lines[j].t==='SURN'))r.lines.splice(j,1);else j++}
+}
+function nextId(p){let n=1;const s=new Set(recs.map(r=>r.id));while(s.has(`@${p}${n}@`))n++;return `@${p}${n}@`}
+const slot=r=>val(r,'SEX')==='F'?'WIFE':'HUSB';
+const famsOf=r=>{ix();return _fo.get(r.id)||[]};
+const famc=r=>byId(val(r,'FAMC'));
+const kids=r=>famsOf(r).flatMap(f=>L1(f,'CHIL').map(L=>L.v)).filter(id=>byId(id));
+const brothers=r=>{const f=famc(r);return f?L1(f,'CHIL').map(L=>L.v).filter(id=>id!==r.id&&byId(id)):[]};
+function newPerson(name,sex){const id=nextId('I');const p={id,type:'INDI',v:'',lines:[{l:1,x:'',t:'NAME',v:name.trim()}]};if(sex)p.lines.push({l:1,x:'',t:'SEX',v:sex});recs.push(p);changes.push({k:'add',id,t:Date.now()});return p}
+function newFam(){const f={id:nextId('F'),type:'FAM',v:'',lines:[]};recs.push(f);return f}
+function addSon(r,name){
+  let f=famsOf(r)[0];
+  if(!f){f=newFam();f.lines.push({l:1,x:'',t:slot(r),v:r.id});r.lines.push({l:1,x:'',t:'FAMS',v:f.id})}
+  const n=newPerson(name,'M');
+  f.lines.push({l:1,x:'',t:'CHIL',v:n.id});n.lines.push({l:1,x:'',t:'FAMC',v:f.id});touch();return n;
+}
+function addBrother(r,name){
+  let f=famc(r);
+  if(!f){f=newFam();f.lines.push({l:1,x:'',t:'CHIL',v:r.id});r.lines.push({l:1,x:'',t:'FAMC',v:f.id})}
+  const n=newPerson(name,'M');
+  f.lines.push({l:1,x:'',t:'CHIL',v:n.id});n.lines.push({l:1,x:'',t:'FAMC',v:f.id});touch();return n;
+}
+function delPerson(r){
+  const wn=changes.findIndex(c=>c.k==='add'&&c.id===r.id);
+  if(wn>=0)changes.splice(wn,1);else changes.push({k:'del',name:full(r),lin:lin(r),t:Date.now()});
+  orig.delete(r.id);
+  const id=r.id;recs=recs.filter(x=>x!==r);
+  recs.forEach(x=>{x.lines=x.lines.filter(L=>!(L.l===1&&['HUSB','WIFE','CHIL','FAMS','FAMC'].includes(L.t)&&L.v===id))});
+  recs=recs.filter(x=>!(x.type==='FAM'&&!x.lines.some(L=>L.l===1&&['HUSB','WIFE','CHIL'].includes(L.t))));
+  recs.forEach(x=>{if(x.type==='INDI')x.lines=x.lines.filter(L=>!(L.l===1&&(L.t==='FAMS'||L.t==='FAMC')&&!byId(L.v)))});
+  touch();
+}
+
+
+/* ---------- જોડણી-સહિષ્ણુ શોધ (fuzzy search) ---------- */
+const FZ_MAP={'ઇ':'ઈ','ઉ':'ઊ','િ':'ી','ુ':'ૂ','ણ':'ન','ળ':'લ','શ':'સ','ષ':'સ','ઁ':'ં','ૈ':'ે','ૌ':'ો','ૅ':'ે','ૉ':'ો','ઐ':'એ','ઔ':'ઓ',
+  'ખ':'ક','ઘ':'ગ','છ':'ચ','ઝ':'જ','ઠ':'ત','થ':'ત','ટ':'ત','ડ':'દ','ઢ':'દ','ધ':'દ','ફ':'પ','ભ':'બ','ઋ':'ર'};
+const _fzc=new Map();
+function fz(s){
+  s=String(s||'');
+  if(_fzc.has(s))return _fzc.get(s);
+  let t=s.normalize('NFC').toLowerCase().replace(/[\u200b-\u200d\u2060\ufeff]/g,'').replace(/઼/g,'');
+  let o='';for(const ch of t)o+=(ch in FZ_MAP)?FZ_MAP[ch]:ch;
+  o=o.replace(/[ંઃ]/g,'').replace(/્/g,'').replace(/ા/g,'ા').replace(/(.)\1+/g,'$1').replace(/\s+/g,' ').trim();
+  if(_fzc.size>5000)_fzc.clear();
+  _fzc.set(s,o);return o;
+}
+function lev(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const c=[i];let mn=i;
+    for(let j=1;j<=b.length;j++){const v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));c.push(v);if(v<mn)mn=v}
+    if(mn>max)return max+1;p=c;
+  }
+  return p[b.length];
+}
+const lim=n=>n<=2?0:n<=4?1:n<=7?2:3;
+function tokOk(t,words){
+  for(const w of words){
+    if(w.includes(t))return true;
+    const L=lim(t.length);if(!L)continue;
+    if(lev(w,t,L)<=L)return true;
+    if(w.length>t.length&&lev(w.slice(0,t.length),t,Math.min(L,1))<=Math.min(L,1))return true;
+  }
+  return false;
+}
+/* સ્કોર: 3 = સીધું મળ્યું, 2 = જોડણી-સમાન, 1 = થોડું અલગ/ભૂલ સાથે, 0 = મળ્યું નહીં */
+function fsc(r,q,ctx){
+  const qs=nz(q);if(!qs)return 0;
+  const name=full(r);
+  if(nz(name).includes(qs))return 3;
+  const kq=fz(q);if(!kq)return 0;
+  const kn=fz(name);
+  if(kn.includes(kq)||kn.replace(/ /g,'').includes(kq.replace(/ /g,'')))return 2;
+  const qt=kq.split(' ').filter(Boolean);
+  const nw=kn.split(' ').filter(Boolean);
+  if(qt.every(t=>tokOk(t,nw)))return 1;
+  if(ctx){
+    const d=dad(r),g=d?dad(d):null;
+    const aw=[...nw,...(d?fz(full(d)).split(' '):[]),...(g?fz(full(g)).split(' '):[])].filter(Boolean);
+    if(qt.every(t=>tokOk(t,aw)))return 1;
+  }
+  return 0;
+}
+function srch(q,ctx,pred){
+  const o=[];indis().forEach((r,i)=>{if(pred&&!pred(r))return;const k=fsc(r,q,ctx);if(k)o.push([k,i,r])});
+  return o.sort((a,b)=>b[0]-a[0]||a[1]-b[1]).map(x=>x[2]);
+}
+
+const nn_=s=>nz(s).replace(/\s+/g,' ');
+const sameN=(r,x)=>nn_(nm(r).g)===nn_(x);
+const hasN=(r,x)=>fsc(r,x,false)>0;
+function cands(x,gx,exact){
+  const t=exact?sameN:hasN;
+  return indis().filter(r=>{if(val(r,'SEX')==='F'||!t(r,x))return false;const d=dad(r);return gx?(!!d&&t(d,gx)):!d});
+}
+const itemHtml=p=>`<span>${esc(full(p))}${lin(p)?`<br><span class="mu">${esc(lin(p))}</span>`:''}</span><span class="mu">પુત્રો: ${kids(p).length}</span>`;
+function placeUnder(p,n,extra,force){
+  if(!force&&kids(p).some(id=>sameN(byId(id),n))){
+    pend={title:`${full(p)} ના પુત્રોમાં "${n}" નામ પહેલેથી છે. છતાં નવી વ્યક્તિ તરીકે ઉમેરવું?`,items:[{html:'<span>હા, ઉમેરો</span>',act:()=>placeUnder(p,n,extra,true)}]};
+    return render();
+  }
+  addSon(p,n);
+  form={n:'',f:'',g:'',root:false};pend=null;q=n;
+  say(`✓ "${n}" ઉમેરાયું — ${full(p)}${lin(p)?' ('+lin(p)+')':''} ના પુત્ર તરીકે.${extra||''}`);
+  render();
+}
+function choose(list,n,title){
+  pend={title,items:list.map(p=>({html:itemHtml(p),act:()=>placeUnder(p,n)}))};render();
+}
+function addNew(){
+  const n=form.n.trim(),f=form.f.trim(),g=form.g.trim();
+  if(!n)return say('નામ લખો.');
+  if(form.root||!indis().length){
+    newPerson(n,'M');touch();form={n:'',f:'',g:'',root:false};pend=null;q=n;
+    say(`✓ "${n}" મૂળ પુરુષ તરીકે ઉમેરાયું.`);return render();
+  }
+  if(!f)return say('પિતાનું નામ લખો. (મૂળ પુરુષ હોય તો નીચેનું ખાનું ટીક કરો)');
+  const ex=cands(f,g,true);
+  if(ex.length===1)return placeUnder(ex[0],n);
+  if(ex.length>1)return choose(ex,n,`"${f}" નામના એકથી વધુ પિતા મળ્યા. સાચા પિતા પસંદ કરો:`);
+  const lo=cands(f,g,false);
+  if(lo.length)return choose(lo,n,`"${f}" નામ બરાબર મળ્યું નથી. મળતા નામોમાંથી સાચા પિતા પસંદ કરો:`);
+  if(g){
+    let gs=indis().filter(r=>val(r,'SEX')!=='F'&&sameN(r,g));
+    if(!gs.length)gs=indis().filter(r=>val(r,'SEX')!=='F'&&hasN(r,g));
+    if(gs.length){
+      pend={title:`પિતા "${f}" આંબામાં મળ્યા નથી. તેમને કયા દાદા હેઠળ નવા પિતા તરીકે ઉમેરવા? દાદા પસંદ કરો:`,
+        items:gs.map(gp=>({html:itemHtml(gp),act:()=>{const nf=addSon(gp,f);placeUnder(nf,n,` (નવા પિતા "${f}" પણ ${full(gp)} હેઠળ ઉમેરાયા.)`)}}))};
+      return render();
+    }
+    return say('પિતા અને દાદા — બંનેમાંથી એકેય નામ આંબામાં મળ્યું નથી. નામ ચકાસો. કંઈ ઉમેરાયું નથી.');
+  }
+  say(`"${f}" નામના પિતા (દાદા વગરના) મળ્યા નથી. દાદાનું નામ લખો. કંઈ ઉમેરાયું નથી.`);
+}
+const pendHtml=()=>pend?`<div class="card"><b>${esc(pend.title)}</b>${pend.items.map((it,i)=>`<div class="pi" data-p="${i}">${it.html}</div>`).join('')}<button id="pc">રદ કરો</button></div>`:'';
+const addForm=()=>`<div class="card"><b>નવી વ્યક્તિ ઉમેરો</b>
+<div style="margin-bottom:8px"><label class="mu" style="display:block;margin-bottom:3px">નામ</label><input id="nn" value="${esc(form.n)}" placeholder="નવી વ્યક્તિનું નામ"></div>
+<div class="g"><div><label>પિતાનું નામ</label><input id="fn" value="${esc(form.f)}"${form.root?' disabled':''}></div><div><label>દાદાનું નામ</label><input id="gn" value="${esc(form.g)}"${form.root?' disabled':''}></div></div>
+<label class="mu" style="display:flex;gap:6px;align-items:center;margin:8px 0 2px"><input type="checkbox" id="rt" style="width:auto"${form.root?' checked':''}>મૂળ પુરુષ (પિતા/દાદા નોંધાયેલા નથી)</label>
+<div class="mu" style="margin-bottom:8px">પિતાના પિતા ન હોય તો દાદાનું નામ ખાલી રાખો.</div>
+<button class="p" id="add">+ ઉમેરો</button></div>${pendHtml()}`;
+function bindAdd(){
+  const sync=()=>{form.n=$('#nn').value;form.f=$('#fn').value;form.g=$('#gn').value};
+  ['#nn','#fn','#gn'].forEach(k=>{$(k).oninput=sync;$(k).onkeydown=e=>{if(e.key==='Enter'){sync();addNew()}}});
+  $('#rt').onchange=e=>{sync();form.root=e.target.checked;$('#fn').disabled=$('#gn').disabled=form.root};
+  $('#add').onclick=()=>{sync();addNew()};
+  app.querySelectorAll('[data-p]').forEach(d=>d.onclick=()=>pend.items[+d.dataset.p].act());
+  const pc=$('#pc');if(pc)pc.onclick=()=>{pend=null;render()};
+  const f0=app.querySelector('[data-p]');if(f0)f0.scrollIntoView({block:'center'});
+}
+function chg(){
+  const adds=changes.filter(c=>c.k==='add'&&byId(c.id));
+  const rens=[...orig].filter(([id,o])=>{const r=byId(id);return r&&nm(r).g!==o&&!adds.some(a=>a.id===id)});
+  const dels=changes.filter(c=>c.k==='del');
+  const moves=changes.filter(c=>c.k==='move'&&byId(c.id));
+  return {adds,rens,dels,moves};
+}
+const chgN=()=>{const c=chg(),n=c.adds.length+c.rens.length+c.dels.length+c.moves.length;return n?` (${n})`:''};
+function logHtml(){
+  const {adds,rens,dels,moves}=chg();
+  const tm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const sub=t=>t?`<br><span class="mu">${esc(t)}</span>`:'';
+  const sec=(t,n,b)=>n?`<div class="card"><b>${t} (${n})</b>${b}</div>`:'';
+  const head=`<div class="card"><b>આ સત્રમાં તમે કરેલા સુધારા</b><div class="mu">ફાઇલમાં તમે ઉમેરેલી, નામ બદલેલી અને કાઢી નાખેલી વ્યક્તિઓની યાદી. આ યાદી ફક્ત હાલના સત્ર માટે છે; પેજ રિફ્રેશ કરવાથી ભૂંસાઈ જશે, એટલે ફેરફાર ડાઉનલોડ કરવાનું ભૂલશો નહીં.</div></div>`;
+  const empty=(adds.length+rens.length+dels.length+moves.length)?'':'<p class="mu">હજી સુધી કોઈ સુધારો કર્યો નથી.</p>';
+  return head+empty+
+    sec('➕ ઉમેરેલી વ્યક્તિઓ',adds.length,adds.slice().reverse().map(c=>{const r=byId(c.id);return `<div class="li" data-id="${esc(c.id)}"><span>${esc(full(r))}${sub(lin(r)||'મૂળ પુરુષ / પિતા જોડાયેલા નથી')}</span><span class="mu">${tm(c.t)}</span></div>`}).join(''))+
+    sec('✎ નામ બદલ્યા',rens.length,rens.map(([id,o])=>{const r=byId(id);return `<div class="li" data-id="${esc(id)}"><span><s class="mu">${esc(o)}</s> → ${esc(full(r))}${sub(lin(r))}</span></div>`}).join(''))+
+    sec('↪ વંશ ખસેડ્યા',moves.length,moves.slice().reverse().map(c=>{const r=byId(c.id);return `<div class="li" data-id="${esc(c.id)}"><span>${esc(full(r))}${sub('પહેલાં: '+c.from)}${sub('હવે: '+(c.to||'મૂળ પુરુષ / પિતા જોડાયેલા નથી'))}</span><span class="mu">${tm(c.t)}</span></div>`}).join(''))+
+    sec('🗑 કાઢી નાખેલી વ્યક્તિઓ',dels.length,dels.slice().reverse().map(c=>`<div class="li" style="cursor:default"><span>${esc(c.name)}${sub(c.lin)}</span><span class="mu">${tm(c.t)}</span></div>`).join(''));
+}
+
+function descSet(r){const o=new Set([r.id]),k=[r];while(k.length){const x=k.pop();kids(x).forEach(id=>{if(!o.has(id)){o.add(id);const c=byId(id);if(c)k.push(c)}})}return o}
+function detach(r){
+  const fids=L1(r,'FAMC').map(L=>L.v);
+  r.lines=r.lines.filter(L=>!(L.l===1&&L.t==='FAMC'));
+  fids.forEach(fid=>{const f=byId(fid);if(f)f.lines=f.lines.filter(L=>!(L.l===1&&L.t==='CHIL'&&L.v===r.id))});
+  recs=recs.filter(x=>!(x.type==='FAM'&&fids.includes(x.id)&&!x.lines.some(L=>L.l===1&&['HUSB','WIFE','CHIL'].includes(L.t))));
+}
+function moveUnder(r,p){
+  const before=lin(r)||'મૂળ પુરુષ / પિતા જોડાયેલા નથી';
+  detach(r);
+  if(p){
+    let f=famsOf(p)[0];
+    if(!f){f=newFam();f.lines.push({l:1,x:'',t:slot(p),v:p.id});p.lines.push({l:1,x:'',t:'FAMS',v:f.id})}
+    f.lines.push({l:1,x:'',t:'CHIL',v:r.id});r.lines.push({l:1,x:'',t:'FAMC',v:f.id});
+  }
+  changes.push({k:'move',id:r.id,from:before,to:lin(r),t:Date.now()});touch();
+}
+const rootsOf=()=>indis().filter(r=>!famc(r)&&!(slot(r)==='WIFE'&&famsOf(r).some(f=>byId(val(f,'HUSB')))));
+function chartTree(id,maxD){
+  const seen=new Set();
+  const b=(id,d)=>{const r=byId(id);if(!r||seen.has(id))return null;seen.add(id);
+    const nd={id,d,name:full(r),ch:[],more:0},ks=kids(r);
+    if(maxD&&d+1>=maxD)nd.more=ks.length;else ks.forEach(c=>{const x=b(c,d+1);if(x)nd.ch.push(x)});
+    return nd};
+  return b(id,0);
+}
+const PAL_UI={box:'var(--sf)',st:'var(--bd)',tx:'var(--tx)',ln:'var(--mu)',rf:'var(--ac2)',rs:'var(--ac)'};
+const PAL_EX={box:'#ffffff',st:'#bdb6a6',tx:'#1f2328',ln:'#8a8f96',rf:'#e8f1ee',rs:'#2f6f5e'};
+const FONT='system-ui,"Noto Sans Gujarati",sans-serif';
+function chartBuild(t,pal,inter){
+  const ctx=document.createElement('canvas').getContext('2d');ctx.font='14px '+FONT;
+  const tw=x=>Math.ceil(ctx.measureText(x).width*1.06);
+  const H=30,GY=10,PX=10,GX=34,PAD=16,TOP=PAD+30;
+  const colW=[];let leaf=0,count=0;
+  const walk=n=>{count++;n.t=n.name+(n.more?' ＋'+n.more:'');colW[n.d]=Math.max(colW[n.d]||0,tw(n.t)+PX*2);
+    if(!n.ch.length){n.y=leaf*(H+GY);leaf++}else{n.ch.forEach(walk);n.y=(n.ch[0].y+n.ch[n.ch.length-1].y)/2}};
+  walk(t);
+  const colX=[];let x=PAD;colW.forEach((w,i)=>{colX[i]=x;x+=w+GX});
+  const title=t.name+' નો આંબો';
+  ctx.font='bold 16px '+FONT;
+  const W=Math.max(x-GX+PAD,tw(title)+PAD*2),Ht=TOP+leaf*(H+GY)-GY+PAD;
+  let lines='',boxes='';const NA=[],LA=[];
+  const draw=n=>{
+    const nx=colX[n.d],ny=TOP+n.y;
+    n.ch.forEach(c=>{const cx=colX[c.d],cy=TOP+c.y+H/2,sx=nx+colW[n.d],sy=ny+H/2,mx=sx+GX/2;
+      LA.push({sx,sy,mx,cx,cy});
+      lines+=`<path d="M${sx} ${sy}H${mx}V${cy}H${cx}" style="fill:none;stroke:${pal.ln};stroke-width:1.2"/>`;draw(c)});
+    const isR=n===t;NA.push({t:n.t,x:nx,y:ny,w:colW[n.d],h:H,r:isR,tw:tw(n.t)});
+    boxes+=`<g${inter?` class="nd" data-id="${esc(n.id)}"`:''}><rect x="${nx}" y="${ny}" width="${colW[n.d]}" height="${H}" rx="6" style="fill:${isR?pal.rf:pal.box};stroke:${isR?pal.rs:pal.st};stroke-width:${isR?1.6:1}"/><text x="${nx+PX}" y="${ny+H/2+5}" font-size="14" style="fill:${pal.tx}">${esc(n.t)}</text></g>`;
+  };
+  draw(t);
+  const inner=`<text x="${PAD}" y="${PAD+16}" font-size="16" font-weight="bold" style="fill:${pal.tx}">${esc(title)}</text>`+lines+boxes;
+  return {inner,W:Math.ceil(W),H:Math.ceil(Ht),count,NA,LA,title,PAD,PX,tw:tw(title)};
+}
+const svgDoc=(g,w,h,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${g.W} ${g.H}" font-family='${FONT}'>${bg?`<rect width="${g.W}" height="${g.H}" fill="${bg}"/>`:''}${g.inner}</svg>`;
+function svgToPng(svg,w,h){
+  return new Promise((res,rej)=>{
+    const sc=Math.min(2,8000/w,8000/h,Math.sqrt(24e6/(w*h)));
+    const img=new Image();
+    img.onload=()=>{try{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      res(c.toDataURL('image/png').split(',')[1])}catch(e){rej(e)}};
+    img.onerror=()=>rej(new Error('image'));
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  });
+}
+function maskBits(text,w,h,px,bold,baseY,S){
+  const pw=Math.max(1,Math.round(w*S)),ph=Math.max(1,Math.round(h*S));
+  const c=document.createElement('canvas');c.width=pw;c.height=ph;
+  const x=c.getContext('2d');x.font=(bold?'bold ':'')+(px*S)+'px '+FONT;x.fillStyle='#000';x.textBaseline='alphabetic';x.fillText(text,2*S,baseY*S);
+  const d=x.getImageData(0,0,pw,ph).data,rb=(pw+7)>>3,out=new Uint8Array(rb*ph).fill(255);
+  for(let j=0;j<ph;j++)for(let i=0;i<pw;i++){if(d[(j*pw+i)*4+3]>100)out[j*rb+(i>>3)]&=~(128>>(i&7))}
+  return {pw,ph,data:out};
+}
+async function deflateU8(u8){
+  if(typeof CompressionStream==='undefined')return null;
+  try{const cs=new CompressionStream('deflate'),w=cs.writable.getWriter();w.write(u8);w.close();return new Uint8Array(await new Response(cs.readable).arrayBuffer())}catch(e){return null}
+}
+const hex3=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255).toFixed(3)).join(' ');
+async function chartPdf(g,maskFn){
+  maskFn=maskFn||maskBits;
+  const S=6,enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=u=>{parts.push(u);len+=u.length},str=x=>push(enc.encode(x));
+  const f=n=>(+n).toFixed(2);
+  const k=Math.min(1,14400/Math.max(g.W,g.H));
+  const imgs=[],cache=new Map();
+  const getImg=async(text,w,h,px,bold,baseY)=>{
+    const key=[text,w,h,px,bold].join('|');
+    if(cache.has(key))return cache.get(key);
+    const m=maskFn(text,w,h,px,bold,baseY,S),z=await deflateU8(m.data);
+    imgs.push({pw:m.pw,ph:m.ph,data:z||m.data,z:!!z});
+    const id=imgs.length-1;cache.set(key,id);return id;
+  };
+  const rr=(x,y,w,h,r)=>{const c=r*.5523;
+    return `${f(x+r)} ${f(y)} m ${f(x+w-r)} ${f(y)} l ${f(x+w-r+c)} ${f(y)} ${f(x+w)} ${f(y+r-c)} ${f(x+w)} ${f(y+r)} c ${f(x+w)} ${f(y+h-r)} l ${f(x+w)} ${f(y+h-r+c)} ${f(x+w-r+c)} ${f(y+h)} ${f(x+w-r)} ${f(y+h)} c ${f(x+r)} ${f(y+h)} l ${f(x+r-c)} ${f(y+h)} ${f(x)} ${f(y+h-r+c)} ${f(x)} ${f(y+h-r)} c ${f(x)} ${f(y+r)} l ${f(x)} ${f(y+r-c)} ${f(x+r-c)} ${f(y)} ${f(x+r)} ${f(y)} c h`};
+  const P=PAL_EX;
+  let cs=`q\n${f(k)} 0 0 ${f(-k)} 0 ${f(g.H*k)} cm\n1 j 1 J\n${hex3(P.ln)} RG 1.2 w\n`;
+  g.LA.forEach(l=>{cs+=`${f(l.sx)} ${f(l.sy)} m ${f(l.mx)} ${f(l.sy)} l ${f(l.mx)} ${f(l.cy)} l ${f(l.cx)} ${f(l.cy)} l S\n`});
+  g.NA.forEach(n=>{cs+=`${hex3(n.r?P.rf:P.box)} rg ${hex3(n.r?P.rs:P.st)} RG ${n.r?1.6:1} w ${rr(n.x,n.y,n.w,n.h,6)} B\n`});
+  const ops=[];
+  for(const n of g.NA){const mw=Math.min(n.w-g.PX+2,n.tw+4),id=await getImg(n.t,mw,n.h,14,false,n.h/2+5);ops.push({id,x:n.x+g.PX-2,y:n.y,w:mw,h:n.h,c:P.tx})}
+  {const mw=g.tw+4,id=await getImg(g.title,mw,24,16,true,16);ops.push({id,x:g.PAD-2,y:g.PAD,w:mw,h:24,c:P.tx})}
+  ops.forEach(o=>{cs+=`${hex3(o.c)} rg q ${f(o.w)} 0 0 ${f(-o.h)} ${f(o.x)} ${f(o.y+o.h)} cm /M${o.id} Do Q\n`});
+  cs+='Q\n';
+  const cb=enc.encode(cs);
+  const obj=(n,dict,stream)=>{offs[n]=len;str(`${n} 0 obj\n<< ${dict}${stream?` /Length ${stream.length}`:''} >>\n`);if(stream){str('stream\n');push(stream);str('\nendstream\n')}str('endobj\n')};
+  push(new Uint8Array([37,80,68,70,45,49,46,52,10,37,226,227,207,211,10]));
+  obj(1,'/Type /Catalog /Pages 2 0 R');
+  obj(2,'/Type /Pages /Kids [3 0 R] /Count 1');
+  obj(3,`/Type /Page /Parent 2 0 R /MediaBox [0 0 ${f(g.W*k)} ${f(g.H*k)}] /Contents 4 0 R /Resources << /XObject << ${imgs.map((_,i)=>`/M${i} ${5+i} 0 R`).join(' ')} >> >>`);
+  obj(4,'',cb);
+  imgs.forEach((m,i)=>obj(5+i,`/Type /XObject /Subtype /Image /Width ${m.pw} /Height ${m.ph} /ImageMask true /BitsPerComponent 1${m.z?' /Filter /FlateDecode':''}`,m.data));
+  const xr=len,N=5+imgs.length;
+  str(`xref\n0 ${N}\n0000000000 65535 f \n`);
+  for(let i=1;i<N;i++)str(String(offs[i]).padStart(10,'0')+' 00000 n \n');
+  str(`trailer\n<< /Size ${N} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`);
+  const all=new Uint8Array(len);let o=0;parts.forEach(u=>{all.set(u,o);o+=u.length});
+  let b='';for(let i=0;i<all.length;i+=0x8000)b+=String.fromCharCode.apply(null,all.subarray(i,i+0x8000));
+  return {b64:btoa(b),bytes:all};
+}
+function renderChart(tabs,tools){
+  const roots=rootsOf();
+  if(!byId(chartRoot))chartRoot=roots[0]?roots[0].id:'';
+  const cur=byId(chartRoot);
+  if(!cur){app.innerHTML=tabs+'<p class="mu">આંબો બનાવવા માટે પહેલા વ્યક્તિઓ ઉમેરો.</p>'+tools;return}
+  const ropt=(roots.some(r=>r.id===cur.id)?'':`<option value="${esc(cur.id)}" selected>${esc(full(cur))}</option>`)+roots.map(r=>`<option value="${esc(r.id)}"${r.id===cur.id?' selected':''}>${esc(full(r))}</option>`).join('');
+  const dopt=[2,3,4,5,6,8,10,0].map(n=>`<option value="${n}"${chartD===n?' selected':''}>${n?n+' પેઢી સુધી':'બધી પેઢી'}</option>`).join('');
+  app.innerHTML=tabs+`<div class="card"><b>🌳 આંબો (વંશ ચિત્ર)</b>
+  <div class="mu" style="margin-bottom:8px">કોઈપણ વ્યક્તિ પસંદ કરો, તેના વંશનું ચિત્ર બનશે. ચિત્ર PNG અથવા SVG તરીકે સેવ કરી શકાય. નામ પર ટેપ કરવાથી એડિટ ખુલશે.</div>
+  <input id="cq" type="search" placeholder="વ્યક્તિનું નામ શોધો…" lang="gu" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(cq)}"><div id="cres"></div>
+  <div class="g" style="margin-top:8px"><div><label>મૂળ વ્યક્તિ</label><select id="cr">${ropt}</select></div><div><label>પેઢી</label><select id="cd">${dopt}</select></div></div>
+  <div class="mu" style="margin-top:8px">હાલ પસંદ: <b>${esc(full(cur))}</b>${lin(cur)?` (${esc(lin(cur))})`:''}</div>
+  <div class="bar" style="margin-top:8px"><button id="zo">−</button><button id="zi">+</button><button id="zf">ફિટ</button><button class="p" id="png">⬇ PNG</button><button id="svg">⬇ SVG</button><button class="p" id="pdf">⬇ PDF</button></div>
+  <div id="cinfo" class="mu" style="margin-bottom:6px"></div><div class="cv" id="cv"></div></div>`+tools;
+  let last=null;
+  const draw=()=>{
+    last=chartBuild(chartTree(chartRoot,chartD),PAL_UI,true);
+    const z=chartZ;
+    $('#cv').innerHTML=svgDoc(last,Math.round(last.W*z),Math.round(last.H*z),'');
+    $('#cinfo').textContent=`${last.count} વ્યક્તિઓ બતાવી.`+(last.count>400?' ચિત્ર ઘણું મોટું છે; પેઢી ઓછી કરો.':'');
+    $('#cv').querySelectorAll('[data-id]').forEach(n=>n.onclick=()=>{sel=n.dataset.id;render()});
+  };
+  const fillRes=()=>{
+    const ql=nz(cq);if(!ql){$('#cres').innerHTML='';return}
+    const rows=srch(cq,true).slice(0,30);
+    $('#cres').innerHTML=(rows.map(r=>`<div class="li" data-c="${esc(r.id)}"><span>${esc(full(r))}${lin(r)?`<br><span class="mu">${esc(lin(r))}</span>`:''}</span><span class="mu">પુત્રો: ${kids(r).length}</span></div>`).join('')||'<p class="mu">કંઈ મળ્યું નથી.</p>');
+    $('#cres').querySelectorAll('[data-c]').forEach(d=>d.onclick=()=>{chartRoot=d.dataset.c;cq='';chartZ=1;render()});
+  };
+  $('#cq').oninput=e=>{cq=e.target.value;fillRes()};
+  $('#cr').onchange=e=>{chartRoot=e.target.value;chartZ=1;render()};
+  $('#cd').onchange=e=>{chartD=+e.target.value;chartZ=1;render()};
+  $('#zo').onclick=()=>{chartZ=Math.max(.2,chartZ*.8);draw()};
+  $('#zi').onclick=()=>{chartZ=Math.min(3,chartZ*1.25);draw()};
+  $('#zf').onclick=()=>{chartZ=Math.min(1.5,Math.max(.1,($('#cv').clientWidth-4)/last.W));draw()};
+  const slug=chartRoot.replace(/[^A-Za-z0-9]/g,'')||'x';
+  $('#png').onclick=async()=>{
+    const g=chartBuild(chartTree(chartRoot,chartD),PAL_EX,false);
+    say('PNG તૈયાર થાય છે…');
+    try{const b64=await svgToPng(svgDoc(g,g.W,g.H,'#ffffff'),g.W,g.H);const fn='family-tree-'+slug+'.png';outMsg(await saveOut(fn,'image/png',b64,true),fn)}
+    catch(e){say('PNG બની શક્યું નથી. પેઢી ઓછી કરી ફરી પ્રયત્ન કરો અથવા SVG વાપરો.')}
+  };
+  $('#pdf').onclick=async()=>{
+    const g=chartBuild(chartTree(chartRoot,chartD),PAL_EX,false);
+    say('PDF તૈયાર થાય છે…');
+    try{const r=await chartPdf(g);const fn='family-tree-'+slug+'.pdf';outMsg(await saveOut(fn,'application/pdf',r.b64,true),fn)}
+    catch(e){say('PDF બની શક્યું નથી. પેઢી ઓછી કરી ફરી પ્રયત્ન કરો.')}
+  };
+  $('#svg').onclick=async()=>{
+    const g=chartBuild(chartTree(chartRoot,chartD),PAL_EX,false),fn='family-tree-'+slug+'.svg';
+    outMsg(await saveOut(fn,'image/svg+xml',svgDoc(g,g.W,g.H,'#ffffff'),false),fn);
+  };
+  draw();fillRes();
+}
+
+let saved=[];
+const st=(t,c)=>{const e=$('#st');e.textContent=t;e.style.color=c||''};
+function touch(){dirty=true;st('● ફેરફાર થયા છે, હજી ડાઉનલોડ થયા નથી','var(--dn)')}
+function boot(){$("#pubBtn").onclick=publishPanel;gate()}
+const isNative=()=>{const c=window.Capacitor;return !!(c&&c.isNativePlatform&&c.isNativePlatform())};
+async function saveOut(name,mime,payload,isB64){
+  const cap=window.Capacitor,P=cap&&cap.Plugins;
+  if(isNative()&&P&&P.Filesystem){
+    const o=isB64?{data:payload}:{data:payload,encoding:'utf8'};
+    try{
+      const w=await P.Filesystem.writeFile({path:name,directory:'CACHE',...o});
+      if(P.Share){await P.Share.share({title:name,dialogTitle:'ફાઇલ સેવ કરો',files:[w.uri]});return {s:'ok'}}
+      await P.Filesystem.writeFile({path:name,directory:'DOCUMENTS',...o});return {s:'docs'};
+    }catch(e){
+      const m=String((e&&e.message)||e);
+      if(/cancel/i.test(m))return {s:'cancel'};
+      try{await P.Filesystem.writeFile({path:name,directory:'DOCUMENTS',...o});return {s:'docs'}}
+      catch(e2){return {s:'err',m:String((e2&&e2.message)||e2)}}
+    }
+  }
+  try{
+    let blob;
+    if(isB64){const bin=atob(payload),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);blob=new Blob([u],{type:mime})}
+    else blob=new Blob([payload],{type:mime});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    return {s:'web'};
+  }catch(e){return {s:'err',m:String((e&&e.message)||e)}}
+}
+function outMsg(r,fn,extra){
+  if(r.s==='cancel')return say('સેવ રદ કર્યું.');
+  if(r.s==='err')return say('સેવ ન થયું: '+r.m);
+  say(({ok:'ફાઇલ તૈયાર: ',docs:'Documents ફોલ્ડરમાં સેવ થયું: ',web:'ડાઉનલોડ શરૂ થયું: '}[r.s]||'')+fn+(extra||''));
+}
+async function download(){
+  const base=fname.replace(/\.[^.]+$/,'').replace(/-edited$/,'');
+  const nat=isNative(),fn=base+'-edited.ged'+(nat?'.txt':'');
+  const r=await saveOut(fn,'application/octet-stream',ser(),false);
+  if(r.s==='ok'||r.s==='docs'||r.s==='web'){dirty=false;st('✓ ફાઇલ તૈયાર થઈ','var(--ac)')}
+  outMsg(r,fn,nat?' — નામ .txt થી .ged કરી લેજો.':'');
+}
+
+function start(){
+  app.innerHTML=`<div class="drop"><p>તમારી <b>.ged</b> ફાઇલ પસંદ કરો</p><input type="file" id="fi"><p class="mu">ફાઇલ તમારા બ્રાઉઝરમાં જ ખુલે છે.</p></div>
+  <p style="text-align:center"><button id="nw">નવી ખાલી ફાઇલ શરૂ કરો</button></p>`;
+  $('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;fname=f.name.replace(/\.[^.]+$/,'')+'.ged';
+    const rd=new FileReader();rd.onload=()=>{parse(rd.result);if(!recs.length){say('કોઈ રેકોર્ડ મળ્યા નથી. ફાઇલ UTF-8 GEDCOM હોવી જોઈએ.');return}started=true;say(`${indis().length} વ્યક્તિઓ લોડ થઈ.`);dirty=false;st('');render()};rd.readAsText(f,'utf-8')};
+  $('#nw').onclick=()=>{head=[{id:'',type:'HEAD',v:'',lines:[{l:1,x:'',t:'GEDC',v:''},{l:2,x:'',t:'VERS',v:'5.5.1'},{l:1,x:'',t:'CHAR',v:'UTF-8'}]}];recs=[];trailer=[];changes=[];orig=new Map();started=true;say('નવી ફાઇલ શરૂ થઈ.');touch();render()};
+}
+function render(){
+  armed=false;
+  if(!started)return start();
+  if(sel)return renderEdit();
+  hist=[];
+  const tabs=`<div class="tabs"><button data-v="list" class="${view==='list'?'on':''}">વ્યક્તિઓ (${indis().length})</button><button data-v="tree" class="${view==='tree'?'on':''}">ક્રમબદ્ધ વંશ</button><button data-v="chart" class="${view==='chart'?'on':''}">🌳 આંબો</button><button data-v="log" class="${view==='log'?'on':''}">સુધારાની વિગતો${chgN()}</button></div>`;
+  const tools=`<div class="bar"><button class="p" id="dl">⬇ અધ્યતન .ged ડાઉનલોડ</button><button id="cp">કોપી</button></div>`;
+  if(view==='list'){
+    app.innerHTML=tabs+`${addForm()}
+    <div class="bar"><input type="search" id="q" placeholder="શોધો…" lang="gu" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(q)}"></div><div id="lres"></div>`+tools;
+    const fillList=()=>{
+      const ql=nz(q);
+      const rows=ql?srch(q,true):indis();
+      $('#lres').innerHTML=(rows.slice(0,300).map(r=>`<div class="li" data-id="${esc(r.id)}"><span>${esc(full(r))}${lin(r)?`<br><span class="mu">${esc(lin(r))}</span>`:''}</span><span class="mu">${esc(r.id)}</span></div>`).join('')||'<p class="mu">કંઈ મળ્યું નથી.</p>')+
+      (rows.length>300?'<p class="mu">પહેલા 300 બતાવ્યા છે. શોધ વડે ફિલ્ટર કરો.</p>':'');
+      app.querySelectorAll('.li').forEach(d=>d.onclick=()=>{sel=d.dataset.id;render()});
+    };
+    fillList();
+    $('#q').oninput=e=>{q=e.target.value;fillList()};
+    bindAdd();
+  }else if(view==='log'){
+    app.innerHTML=tabs+logHtml()+tools;
+    app.querySelectorAll('.li[data-id]').forEach(d=>d.onclick=()=>{sel=d.dataset.id;render()});
+  }else if(view==='chart'){
+    renderChart(tabs,tools);
+  }else{
+    const isRoot=r=>!famc(r)&&!(slot(r)==='WIFE'&&famsOf(r).some(f=>byId(val(f,'HUSB'))));
+    app.innerHTML=tabs+`<div class="bar"><input type="search" id="tq" placeholder="વંશમાં નામ શોધો…" lang="gu" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(tq)}"></div><div id="tres"></div>`+tools;
+    const fillTree=()=>{
+      const roots=indis().filter(isRoot);
+      if(!treeInit){roots.forEach(r=>open.add(r.id));treeInit=true}
+      const opts=`<option value="all">બધા મૂળ પુરુષ/વ્યક્તિ (${roots.length})</option>`+indis().map(r=>`<option value="${esc(r.id)}"${root===r.id?' selected':''}>${esc(full(r)+(lin(r)?' — '+lin(r):''))}</option>`).join('');
+      const seen=new Set();
+      const build=(id,d,num)=>{const r=byId(id);if(!r||seen.has(id))return null;seen.add(id);const nd={id,d,num,name:full(r),lin:lin(r),ch:[]};kids(r).forEach((c,i)=>{const x=build(c,d+1,num+'.'+(i+1));if(x)nd.ch.push(x)});return nd};
+      const list=root==='all'?roots:[byId(root)].filter(Boolean);
+      const trees=list.map((r,i)=>build(r.id,0,String(i+1))).filter(Boolean);
+      const tl=nz(tq);
+      let total=0,found=0;
+      const hit=nd=>{nd.m=!!tl&&fsc(byId(nd.id),tq,false)>0;nd.s=nd.m;nd.ch.forEach(c=>{if(hit(c))nd.s=true});return nd.s};
+      const cnt=nd=>1+nd.ch.reduce((a,c)=>a+cnt(c),0);
+      trees.forEach(t=>{total+=cnt(t);if(tl)hit(t)});
+      const draw=nd=>{
+        if(tl&&!nd.s)return '';
+        if(nd.m)found++;
+        const has=nd.ch.length>0,isOpen=tl?true:open.has(nd.id);
+        let h=`<div class="tr${nd.m?' hit':''}" style="margin-left:${Math.min(nd.d,10)*14}px">`+
+          (has?`<button class="tg" data-t="${esc(nd.id)}" title="${isOpen?'બંધ કરો':'ખોલો'}"${tl?' disabled':''}>${isOpen?'▾':'▸'}</button>`:'<span class="tg0"></span>')+
+          `<span class="n">${nd.num}</span><span class="nm" data-id="${esc(nd.id)}">${esc(nd.name)}</span>`+(nd.m&&nd.lin?`<span class="mu">(${esc(nd.lin)})</span>`:'')+
+          (has?`<span class="mu">(${nd.ch.length})</span>`:'')+`<span class="mu">પેઢી ${nd.d+1}</span></div>`;
+        if(has&&isOpen)nd.ch.forEach(c=>{h+=draw(c)});
+        return h;
+      };
+      const body=trees.map(draw).join('')||`<p class="mu">${tl?'કોઈ પરિણામ મળ્યું નથી.':'કોઈ વ્યક્તિ નથી.'}</p>`;
+      $('#tres').innerHTML=`<div class="bar"><select id="rs" style="flex:1">${opts}</select></div>
+      <div class="bar"><button id="ea">▾ બધા ખોલો</button><button id="ca">▸ બધા બંધ કરો</button></div>
+      <p class="mu">${tl?`${found} પરિણામ`:`કુલ ${total} વ્યક્તિઓ`}. ▸/▾ થી ખોલ-બંધ કરો, નામ પર ક્લિક કરી એડિટ કરો.</p>`+body;
+      $('#rs').onchange=e=>{root=e.target.value;fillTree()};
+      $('#ea').onclick=()=>{const w=n=>{if(n.ch.length)open.add(n.id);n.ch.forEach(w)};trees.forEach(w);fillTree()};
+      $('#ca').onclick=()=>{open.clear();fillTree()};
+      app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=b.dataset.t,y=scrollY;open.has(i)?open.delete(i):open.add(i);fillTree();scrollTo(0,y)});
+      app.querySelectorAll('.nm').forEach(d=>d.onclick=()=>{sel=d.dataset.id;render()});
+    };
+    fillTree();
+    $('#tq').oninput=e=>{tq=e.target.value;fillTree()};
+  }
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;pend=null;render()});
+  $('#dl').onclick=download;$('#cp').onclick=()=>navigator.clipboard.writeText(ser()).then(()=>say('ટેક્સ્ટ કોપી થયો.'),()=>say('કોપી ન થઈ.'));
+}
+const chips=(ids,a)=>ids.map(id=>`<span class="chip" data-o="${esc(id)}">${esc(full(byId(id)))}</span>`).join('')||'<span class="mu">કોઈ નથી</span>';
+function renderEdit(){
+  const r=byId(sel);if(!r){sel=null;return render()}
+  const n=nm(r),ks=kids(r),bs=brothers(r);
+  const fa=dad(r),gr=fa?dad(fa):null,elder=(l,p)=>`<span class="chip" data-o="${esc(p.id)}">${l}: <b style="display:inline;margin:0">${esc(full(p))}</b> ↗</span>`;
+  app.innerHTML=`<div class="bar"><button id="bk">← પાછા</button><button id="dl2">⬇ .ged</button><button id="ch">🌳 આંબો</button><button class="d" id="del">કાઢી નાખો</button></div>
+  <div class="card"><b>નામ</b><div><label class="mu" style="display:block;margin-bottom:3px">નામ</label><input id="g" value="${esc(n.g)}"></div>${lin(r)?`<div class="mu" style="margin-top:8px">${esc(lin(r))}</div>`:''}</div>
+  <div class="card"><b>પિતા અને દાદા</b>${fa?elder('પિતા',fa):'<span class="mu">પિતા જોડાયેલા નથી (મૂળ પુરુષ)</span>'}${gr&&gr!==r?elder('દાદા',gr):''}<div class="mu" style="margin-top:6px">નામ પર ટેપ કરો — તેમની પ્રોફાઇલ ખુલશે, ત્યાં વિગતો સુધારી કે ઉમેરી શકાશે.</div></div>
+  <div class="card"><b>પુત્રો</b>${chips(ks)}<div class="bar" style="margin-top:8px"><input id="sn" placeholder="પુત્રનું નામ"><button class="p" id="as">+ પુત્ર ઉમેરો</button></div></div>
+  <div class="card"><b>ભાઈઓ</b>${chips(bs)}<div class="bar" style="margin-top:8px"><input id="bn" placeholder="ભાઈનું નામ"><button class="p" id="ab">+ ભાઈ ઉમેરો</button></div></div>
+  <div class="card"><b>↪ વંશવેલો ખસેડો (પિતા બદલો)</b>
+  <div class="mu" style="margin-bottom:8px">હાલ: ${lin(r)?esc(lin(r)):'પિતા જોડાયેલા નથી (મૂળ પુરુષ)'}.<br>ભૂલથી ખોટા પિતા નીચે ગયા હોય તો અહીં સાચા પિતા પસંદ કરો. આ વ્યક્તિ અને તેમના બધા વંશજો નવા પિતા હેઠળ સાથે ખસેડાશે.</div>
+  <input id="mq" type="search" placeholder="નવા પિતાનું નામ શોધો…" lang="gu" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="mres"></div>
+  ${dad(r)?'<button id="mroot" style="margin-top:8px">પિતા દૂર કરો (મૂળ પુરુષ બનાવો)</button>':''}</div>`;
+  const upd=()=>{if(!orig.has(r.id))orig.set(r.id,nm(r).g);setName(r,$('#g').value,n.s);touch()};
+  $('#g').oninput=upd;
+  app.querySelectorAll('[data-o]').forEach(c=>c.onclick=()=>{hist.push(sel);sel=c.dataset.o;render();scrollTo(0,0)});
+  $('#bk').onclick=()=>{sel=hist.length?hist.pop():null;render();scrollTo(0,0)};$('#dl2').onclick=download;
+  $('#ch').onclick=()=>{chartRoot=r.id;view='chart';sel=null;render()};
+  const mres=$('#mres');
+  const showRes=()=>{
+    const ql=nz($('#mq').value);if(!ql){mres.innerHTML='';return}
+    const ban=descSet(r);
+    const rows=srch($('#mq').value,true,p=>val(p,'SEX')!=='F'&&!ban.has(p.id)).slice(0,30);
+    mres.innerHTML=rows.map(p=>`<div class="li" data-m="${esc(p.id)}">${itemHtml(p)}</div>`).join('')||'<p class="mu">કોઈ મળ્યું નથી.</p>';
+    mres.querySelectorAll('[data-m]').forEach(d=>d.onclick=()=>askMove(d.dataset.m));
+  };
+  const askMove=id=>{
+    const p=byId(id);if(!p)return;
+    if(dad(r)===p)return say('આ વ્યક્તિ પહેલેથી આ જ પિતાના પુત્ર છે.');
+    const cnt=descSet(r).size-1;
+    mres.innerHTML=`<div class="card" style="margin-top:8px"><b>"${esc(full(r))}"${cnt?` અને તેમના ${cnt} વંશજો`:''} ને "${esc(full(p))}"${lin(p)?` (${esc(lin(p))})`:''} ના પુત્ર તરીકે ખસેડવા?</b><div class="bar"><button class="p" id="mok">હા, ખસેડો</button><button id="mno">રદ</button></div></div>`;
+    $('#mok').onclick=()=>{moveUnder(r,p);say(`✓ "${full(r)}"${cnt?` અને ${cnt} વંશજો`:''} "${full(p)}" હેઠળ ખસેડાયા.`);render()};
+    $('#mno').onclick=showRes;
+  };
+  $('#mq').oninput=showRes;
+  const mr=$('#mroot');
+  if(mr){let a=false;mr.onclick=()=>{if(!a){a=true;mr.textContent='ખરેખર પિતા દૂર કરવા? ફરી દબાવો';return}moveUnder(r,null);say(`✓ "${full(r)}" હવે મૂળ પુરુષ છે (વંશજો સાથે).`);render()}}
+  const add=(inp,fn)=>()=>{const v=$(inp).value.trim();if(!v)return say('નામ લખો.');fn(r,v);say('ઉમેરાયું.');render()};
+  $('#as').onclick=add('#sn',addSon);$('#ab').onclick=add('#bn',addBrother);
+  $('#sn').onkeydown=e=>{if(e.key==='Enter')$('#as').click()};$('#bn').onkeydown=e=>{if(e.key==='Enter')$('#ab').click()};
+  $('#del').onclick=()=>{
+    if(!armed){armed=true;$('#del').textContent=`ખરેખર કાઢવું?${ks.length?` (${ks.length} પુત્રોના જોડાણ તૂટશે)`:''} ફરી દબાવો`;return}
+    delPerson(r);sel=null;say('કાઢી નાખ્યું.');render();
+  };
+}
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+/* ===== PIN, GitHub પરથી ડેટા લોડ અને પ્રકાશન ===== */
+const ADMIN_PIN="202627"; /* અહીં તમારો PIN બદલો. આ સાચી સુરક્ષા નથી; સુરક્ષા token થી છે. */
+const REPO_FIXED=""; /* ખાલી રાખો તો github.io લિંક પરથી આપોઆપ. નહીં તો "username/repository" */
+const GED_PATH="data/family.ged";
+const REPO=(()=>{if(REPO_FIXED)return REPO_FIXED;const h=location.hostname;if(!h.endsWith(".github.io"))return"";const o=h.split(".")[0],s=location.pathname.split("/").filter(Boolean);return s.length>1||(s[0]&&!s[0].includes("."))?o+"/"+s[0]:o+"/"+o+".github.io"})();
+let baseSha="",baseCount=0,token="";
+const api=(path,opt={},tk="")=>fetch("https://api.github.com/repos/"+REPO+path,{cache:"no-store",...opt,headers:{Accept:"application/vnd.github+json",...(tk?{Authorization:"Bearer "+tk}:{}),...(opt.headers||{})}});
+async function latestSha(tk){const r=await api("/contents/"+GED_PATH.split("/")[0],{},tk);if(!r.ok)throw{status:r.status};const f=(await r.json()).find(x=>x.path===GED_PATH);if(!f)throw{status:404};return f.sha}
+async function loadRemote(){
+  app.innerHTML='<p class="mu">ડેટા લોડ થાય છે…</p>';
+  try{const sha=await latestSha(),r=await api("/git/blobs/"+sha,{headers:{Accept:"application/vnd.github.raw+json"}});if(!r.ok)throw{status:r.status};
+    parse(await r.text());if(!indis().length)throw{status:"ખાલી ફાઇલ"};
+    baseSha=sha;baseCount=indis().length;fname="family.ged";started=true;dirty=false;st('');say(`${baseCount} વ્યક્તિઓ લોડ થઈ.`);$('#pubBtn').hidden=false;render();
+  }catch(e){app.innerHTML=`<div class="card"><p>GitHub પરથી ડેટા લોડ ન થયો (${esc(String(e.status||e.message))}). થોડી વાર પછી ફરી પ્રયત્ન કરો.</p><button class="p" id="retry">ફરી પ્રયત્ન</button></div>`;$('#retry').onclick=loadRemote}
+}
+function gate(){
+  app.innerHTML='<div class="card"><b>એડમિન PIN</b><input type="password" id="pin" inputmode="numeric" autocomplete="off"><div class="bar" style="margin-top:8px"><button class="p" id="pinOk">ખોલો</button></div><p id="pinErr" style="color:var(--dn)"></p></div>';
+  let tries=0;
+  const go=()=>{if($('#pin').value!==ADMIN_PIN){$('#pin').value='';$('#pinErr').textContent='PIN ખોટો છે.';if(++tries>=5){$('#pinOk').disabled=true;$('#pinErr').textContent='વધુ પ્રયત્ન થયા. પેજ ફરી ખોલો.'}return}
+    if(REPO)loadRemote();else{render();say('આ github.io લિંક નથી, એટલે ફાઇલ હાથથી પસંદ કરો. પ્રકાશિત બટન અહીં નહીં દેખાય.')}};
+  $('#pinOk').onclick=go;$('#pin').onkeydown=e=>{if(e.key==='Enter'&&!$('#pinOk').disabled)go()};
+}
+const b64=s=>{const u=new TextEncoder().encode(s);let o='';for(let i=0;i<u.length;i+=32768)o+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(o)};
+function publishPanel(){
+  const c=chg(),n=indis().length,d=document.createElement('div');
+  if(!(c.adds.length+c.rens.length+c.dels.length+c.moves.length)&&!dirty)return say('પ્રકાશિત કરવા માટે કોઈ ફેરફાર નથી.');
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;overflow:auto;padding:16px';
+  d.innerHTML=`<div class="card" style="max-width:420px;margin:0 auto;background:#fff;color:#222"><b>ડેટા પ્રકાશિત કરવો</b><p>વ્યક્તિઓ: ${baseCount} → <b>${n}</b><br>ઉમેરા: ${c.adds.length} · નામ સુધારા: ${c.rens.length} · કાઢેલ: ${c.dels.length} · ખસેડેલ: ${c.moves.length}</p>${n<baseCount?'<p style="color:#b00020"><b>ધ્યાન આપો: વ્યક્તિઓ ઘટી રહી છે.</b></p>':''}
+  <input type="password" id="tk" placeholder="GitHub token પેસ્ટ કરો" autocomplete="off" style="width:100%;box-sizing:border-box"><p id="pm" style="color:#b00020"></p><div class="bar"><button class="p" id="pok">હા, પ્રકાશિત કરો</button><button id="pno">રદ</button></div></div>`;
+  document.body.appendChild(d);
+  const q=s=>d.querySelector(s),msg=t=>q('#pm').textContent=t;q('#tk').value=token;
+  q('#pno').onclick=()=>d.remove();
+  q('#pok').onclick=async()=>{
+    const tk=q('#tk').value.trim();if(!tk)return msg('Token નાખો.');
+    q('#pok').disabled=q('#pno').disabled=true;msg('પ્રકાશિત થાય છે…');
+    try{
+      if(await latestSha(tk)!==baseSha)throw{status:409};
+      const text=ser(),r=await api("/contents/"+GED_PATH,{method:"PUT",body:JSON.stringify({message:`આંબો સુધારો: ${baseCount} → ${n} વ્યક્તિ`,content:b64(text),sha:baseSha})},tk);
+      if(!r.ok)throw{status:r.status};
+      baseSha=(await r.json()).content.sha;baseCount=n;token=tk;changes=[];orig=new Map();dirty=false;st('✓ પ્રકાશિત થયું');d.remove();render();
+      say('✓ પ્રકાશિત થયું. થોડી મિનિટ પછી આંબામાં નવો ડેટા દેખાશે (પેજ refresh કરો).');
+    }catch(e){
+      if(e.status===401)token='';
+      msg({401:'Token ખોટો છે અથવા મુદત પૂરી થઈ છે.',403:'આ token ને લખવાની પરવાનગી નથી (Contents: Read and write).',404:'Repository કે ફાઇલ મળી નથી, અથવા token ને પરવાનગી નથી.',409:'તમે લોડ કર્યા પછી બીજા કોઈએ ફાઇલ બદલી છે. .ged ડાઉનલોડ કરી તમારું કામ સાચવો, પછી પેજ ફરી ખોલો.'}[e.status]||'પ્રકાશિત ન થયું ('+(e.status||e.message)+').');
+      q('#pok').disabled=q('#pno').disabled=false;
+    }
+  };
+}
+boot();
+</script></body></html>
