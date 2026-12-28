@@ -47,7 +47,7 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 </head>
 <body>
 <header><h1>🌳 કણસાગરા પરિવાર વંશ વૃક્ષ</h1>
-<nav><button data-t="intro" class="on">પરિચય</button><button data-t="search">શોધ</button><button data-t="tree">વૃક્ષ</button><button data-t="gen">પેઢી</button><button data-t="rel">સંબંધ</button><button data-t="frame">ફોટો ફ્રેમ</button><button data-t="fb">પ્રતિભાવ</button></nav></header>
+<nav><button data-t="intro" class="on">પરિચય</button><button data-t="search">શોધ</button><button data-t="tree">વૃક્ષ</button><button data-t="gen">પેઢી</button><button data-t="rel">સંબંધ</button><button data-t="frame">ફોટો ફ્રેમ</button><button data-t="fb">પ્રતિભાવ</button><button data-t="admin">🔒 એડમિન</button></nav></header>
 <main>
 <div id="status" class="card" style="text-align:center">ડેટા લોડ થઈ રહ્યો છે…</div>
 <section id="person" class="card dyn" hidden></section>
@@ -97,6 +97,7 @@ a[data-p]{color:var(--acc);cursor:pointer;text-decoration:underline;text-decorat
 <a class="btn" id="fbSend" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">WhatsApp પર મોકલો</a>
 <div class="mut" id="fbHint" style="font-size:13px;margin-top:6px"></div></div></section>
 
+<section id="t-admin" hidden></section>
 </main>
 <footer style="text-align:center;padding:6px 14px 28px;font-size:13px;color:var(--mut)">સંકલન : કણસાગરા પરિવાર દેવભૂવન સમિતિ<br>Designed by Naimish Chandrakant Kansagara<br><span id="gdate"></span></footer>
 <script type="module">
@@ -636,10 +637,12 @@ const go=f=>{const pl=SF.plan();amboPDF(pl.center,{m:"#fM",b:"#fB,#fBj",kids:SF.
 $("#fB").onclick=()=>go("pdf");$("#fBj").onclick=()=>go("jpg")}
 /* tabs */
 const built={};
-function tab(t){["intro","search","tree","gen","rel","frame","fb"].forEach(k=>{$("#t-"+k).hidden=k!==t});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+function tab(t){["intro","search","tree","gen","rel","frame","fb","admin"].forEach(k=>{$("#t-"+k).hidden=k!==t});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
 if(t==="tree"&&!built.tree){buildTree();built.tree=1}if(t==="gen"&&!built.gen){buildGen();built.gen=1}if(t==="frame"&&!built.frame){buildFrame();built.frame=1}}
 $$("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $("#person").hidden=true;tab("intro");
+/* એડમિન: admin.html પહેલી વાર ટેબ ખોલતાં જ લોડ થાય */
+$('nav button[data-t="admin"]').addEventListener("click",()=>{const s=$("#t-admin");if(!s.firstChild){const f=document.createElement("iframe");f.src="admin.html";f.title="એડમિન";f.style.cssText="width:100%;height:calc(100vh - 140px);min-height:520px;border:0";s.appendChild(f)}});
 /* પ્રતિભાવ */
 function fbUpd(){const v=id=>$(id).value.trim(),type=$('input[name="fbType"]:checked').value,
 mob=v("#fbMob").replace(/[૦-૯]/g,d=>d.charCodeAt(0)-0x0AE6).replace(/[\s-]/g,"").replace(/^(\+91|0)/,""),need=[];
